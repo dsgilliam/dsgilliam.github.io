@@ -1,0 +1,197 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Example 2.3 · Tracking a periodic triangle</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f3;color:#163448;font:16px/1.45 system-ui;margin:0}main{max-width:1200px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;font-size:13px;letter-spacing:1px;color:#11665e;font-weight:650}h1,h2{font-family:Georgia;margin:10px 0;font-weight:400}h1{font-size:36px}h2{font-size:23px}p{margin:6px 0 16px}section,form,details{background:white;border:1px solid #d8e1df;border-radius:14px;padding:14px 20px;margin-bottom:14px}article{display:grid;grid-template-columns:285px 1fr;gap:16px}aside,div{min-width:0}label{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin:11px 0}input,button,select{font:inherit;color:inherit;border:1px solid #bacbc9;background:white;border-radius:7px;padding:7px}input[type=number],select{width:83px}button,summary{cursor:pointer;font-weight:600}button{font-size:14px;padding:9px 13px}button:hover{filter:brightness(.93);background:#ebf5f3}button.primary{background:#08695f;color:white;border-color:#08695f}canvas{width:100%;height:200px;display:block}.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}input[type=range]{flex:1;min-width:100px;accent-color:#08695f}small,summary{font-size:14px}small{color:#456174}#values,#check{font-variant-numeric:tabular-nums;font-size:14px}#check{line-height:1.8}#play{min-width:78px}#clock{min-width:88px}#pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}#pair canvas{height:152px}#status{color:#a44327}summary{padding:5px 0} @media(max-width:820px){article,#pair{display:block}main{padding:10px}section,form{padding:10px}h1{font-size:29px}}
+textarea,input[type=text]{width:100%;padding:6px;font:14px monospace}#extra label{display:block}#extra{font-size:14px}#mode{width:100%;margin-bottom:10px}hr{border:0;border-top:1px solid #ddd}</style>
+<main><nav style="margin-bottom:14px"><a href="index.html">All examples</a> &nbsp; / &nbsp; <a href="Example_2_3.html">Example 2.3</a> &nbsp; / &nbsp; Simulation</nav><header><span>COMPUTATIONAL COMPANION</span><span>EXAMPLE 2.3</span></header>
+<h1>Tracking a periodic triangle</h1><p>The right boundary control tracks a finite Fourier series. Change the number of terms to compare the series with the original triangle.</p><article><aside><form id=params><h2>Experiment</h2>
+<small>Edit any field, then press Compute.</small><details style="padding:0;border:none"><summary>Equation and boundaries</summary>
+ <label>Length L<input type=number name=L value=1 min=.05 max=50 step=any required></label>
+ <label>Reaction a<input type=number name=a value=0 step=any required></label><b>Boundary pairs (α, β)</b><br>αz + β ∂ₙz = 0<br>1 0 fixed · 0 1 insulated<br>k 1 Robin
+<label>Left end<input type=text name=left value="1 1"></label>
+<label>Right end<input type=text name=right value="0 1"></label>
+</details><details style="padding:0;border:none"><summary>Initial data and locations</summary><small>Use x, L, pi, sin, cos, exp, abs, sqrt, ^ and explicit * for products.</small><label style="display:block">Initial profile<input type=text name=phi value="cos(pi*x/L)"></label><label style="display:block">Observation point<input type=text name=obs value="0.25"></label></details><b>Signals</b><br>Each row gives ω, sine amplitude, cosine amplitude. Leave blank for constants alone.
+<label>Odd harmonics<input name=terms type=number value=5 min=1 max=20 required></label><label>Disturbance harmonics<textarea name=D></textarea></label>
+<label>Constant d<input name=d type=number value=0 min=-10 max=10 step=any required></label>
+<label>Diffusivity ν<input name=v type=number value=1 min=.1 max=5 step=any required></label>
+<label>Final time<input name=T type=number value=8 min=1 max=30 step=any required></label>
+<label>Elements N<select name=N><option>48<option>96<option selected>192<option>384</select></label>
+<label>Apply control<input name=on type=checkbox checked></label>
+<div class=bar><button class=primary>Compute</button><button type=button id=reset>Book defaults</button></div><small id=status role=status></small></form>
+<section><h2>Numerical checks</h2><div id=check></div></section>
+<button id=save>Download data ↓ CSV</button></aside>
+<div><section><div class=bar><button id=play class=primary>▶ Play</button><input aria-label="Time" id=time type=range min=0 value=0><b id=clock></b><select id=speed aria-label="Playback speed"><option value=.25>¼×<option value=.5>½×<option value=1 selected>1×<option value=2>2×</select></div>
+<h2>Temperature along the rod</h2><small id=legend></small><canvas id=rod></canvas><div id=values></div></section>
+<section><h2>Reference tracking</h2><small style="color:#087353">● Measured output y</small> &nbsp; <small style="color:#ba392d">◯ Fourier target r</small> · <small style="color:#465a90">Original triangle</small> &nbsp; <small>Click the graph to move in time.</small><canvas id=track></canvas></section>
+<div id=pair><section><h2>Tracking error &nbsp; y − r</h2><canvas id=err></canvas></section><section><h2>Control &nbsp; u(t)</h2><canvas id=ctrl></canvas></section></div>
+</div></article>
+<details><summary>Equations and numerical method</summary><p>zₜ = ν zₓₓ + a z plus the applied loads. Boundary pairs impose αz + β∂ₙz = 0 before endpoint loads. A boundary force F gives ν∂ₙz + ναz/β = F.</p><p>The left boundary load is d and the right boundary load is u. Initial profiles are sampled at free nodes.</p><p>Linear finite elements on two uniform meshes give a symmetric generalized eigenproblem. Each frequency is solved separately and the remaining transient is evolved analytically. Both meshes must exhibit decay. The mesh difference compares two computed outputs. Tracking error compares the finer output with its reference.</p></details></main>
+<script>
+const $=id=>document.getElementById(id),form=$('params'),green='#087353',red='#c44336',blue='#245a92';
+let data,i,frame,playing=false;
+const wave=false,area=false,triangle=true;
+// Real symmetric eigensystem by Householder reduction and implicit QL.
+function eig(A){
+ const n=A.length,vec=()=>new Float64Array(n),Q=A.map((_,i)=>{let r=vec();r[i]=1;return r}),e=vec(),d=vec();
+ for(let k=0;k<n-1;k++){
+ let u=A[k].slice(),a=k+1;u.fill(0,0,a);let len=Math.hypot(...u);if(!len)continue;
+ e[k]=u[a]>=0?-len:len;u[a]-=e[k];let norm=Math.hypot(...u);for(let j=a;j<n;j++)u[j]/=norm;
+ let p=vec(),dot=0;
+ for(let i=a;i<n;i++){for(let j=a;j<n;j++)p[i]+=A[i][j]*u[j];dot+=p[i]*u[i]}
+ for(let i=a;i<n;i++)p[i]-=dot*u[i];
+ for(let i=a;i<n;i++)for(let j=a;j<n;j++)A[i][j]-=2*(u[i]*p[j]+p[i]*u[j]);
+ for(let r of Q){let z=0;for(let j=a;j<n;j++)z+=r[j]*u[j];for(let j=a;j<n;j++)r[j]-=2*z*u[j]}
+ }
+ for(let i=0;i<n;i++)d[i]=A[i][i];
+ for(let l=0;l<n;l++)for(let iter=0;;iter++){
+ let m=l;while(m<n-1&&Math.abs(e[m])>2e-16*(Math.abs(d[m])+Math.abs(d[m+1])))m++;
+ if(m===l)break;if(iter>60)throw Error('Eigenvalue iteration failed.');
+ let g=(d[l+1]-d[l])/(2*e[l]);g=d[m]-d[l]+e[l]/(g+(g>=0?1:-1)*Math.hypot(1,g));
+ let s=1,c=1,p=0;
+ for(let i=m-1;i>=l;i--){
+ let f=s*e[i],b=c*e[i],r=Math.hypot(f,g);e[i+1]=r;s=r?f/r:0;c=r?g/r:1;
+ g=d[i+1]-p;r=(d[i]-g)*s+2*c*b;p=s*r;d[i+1]=g+p;g=c*r-b;
+ for(let row of Q){let x=row[i],y=row[i+1];row[i+1]=s*x+c*y;row[i]=c*x-s*y}
+ }
+ d[l]-=p;e[l]=g;e[m]=0
+ }
+ return {Q,d}
+}
+function numbers(str,k){
+ let a=str.trim().split(/[,\s]+/).map(Number);if(a.length!==k||!a.every(Number.isFinite))throw Error('Expected '+k+' numbers per row.');return a
+}
+// Restricted arithmetic for spatial profiles.
+function expression(str,L){
+ let t=str.match(/\d*\.?\d+(?:[eE][+-]?\d+)?|[a-zA-Z]+|<=|>=|\S/g)||[],i=0;
+ function parse(min=0){
+ let a=t[i++],f;
+ if(a==='-'||a==='+'){let y=parse(4);f=x=>a==='-'?-y(x):y(x)}
+ else if(a==='x')f=x=>x;else if(a==='L')f=()=>L;else if(a==='pi')f=()=>Math.PI;
+ else if(Number.isFinite(+a))f=()=>+a;
+ else if(a==='('||['sin','cos','exp','sqrt','abs'].includes(a)){
+ if(a!=='('&&t[i++]!=='(')throw Error('Missing (');let y=parse();if(t[i++]!==')')throw Error('Missing )');f=a==='('?y:x=>Math[a](y(x))
+ }else throw Error('Check spatial formula near '+(a||'end'));
+ while(true){let o=t[i],p=({'<':1,'>':1,'<=':1,'>=':1,'+':2,'-':2,'*':3,'/':3,'^':4})[o];if(!Number.isInteger(p)||p<min)break;
+ i++;let left=f,right=parse(p+(o==='^'?0:1));f=x=>{let u=left(x),v=right(x);return o==='+'?u+v:o==='-'?u-v:o==='*'?u*v:o==='/'?u/v:o==='^'?u**v:o==='<'?+(u<v):o==='>'?+(u>v):o==='<='?+(u<=v):+(u>=v)}}
+ return f}
+ let f=parse();if(i!==t.length)throw Error('Check multiplication signs in '+str);return f
+}
+function setup(a){
+ let field=k=>form.elements[k].value;
+ a.bc=['left','right'].map(k=>numbers(field(k),2));a.func=['phi',...(area?['b','bd','c']:[]),...(wave?['psi']:[])].map(k=>expression(field(k),a.L));
+ if(!area){
+ let pos=k=>{let x=expression(field(k),a.L)(0);if(!(x>=0&&x<=a.L))throw Error('Location must lie on the rod or string.');return x};
+ a.obs=pos('obs');a.act=wave?pos('act'):a.L;
+ }
+ a.freq=new Map([[0,[0,triangle?.5:a.r0,0,a.d]]]);
+ if(triangle)for(let k=1;k<=a.terms;k++){let w=(2*k-1)*Math.PI;a.freq.set(w,[0,-4/(w*w),0,0])}
+ for(let name of (triangle?['D']:['R','D']))for(let line of field(name).split(/[;\n]/).filter(x=>x.trim())){
+ let [w,s,c]=numbers(line,3);if(!(w>0&&w<=125))throw Error('Use frequencies in (0,125].');
+ let r=a.freq.get(w)||[0,0,0,0],offset=name==='R'?0:2;r[offset]+=s;r[offset+1]+=c;a.freq.set(w,r)}
+ if(a.freq.size>32)throw Error('Use at most 31 distinct frequencies.');
+  a.w=Math.max(...a.freq.keys())
+}
+function general(n,a,steps,fine){
+ let {L,v,bc,func,T}=a,h=L/n,start=+(bc[0][1]===0),end=n-+(bc[1][1]===0),m=end-start+1;
+ let vec=()=>new Float64Array(m),diag=vec(),sub=vec(),K=Array.from({length:m},vec),F=func.map(vec);
+ for(let j=0;j<m;j++){
+ let k=j+start,edge=k===0||k===n,weight=edge?1:2;
+ sub[j]=j?h/6/diag[j-1]:0;diag[j]=Math.sqrt(weight*h/3-sub[j]**2);
+ K[j][j]=v*weight/h;if(j)K[j][j-1]=K[j-1][j]=-v/h;
+ if(edge){let [x,y]=bc[+(k===n)];K[j][j]+=v*x/y}
+ }
+ if(bc.some(([x,y])=>!x&&!y))throw Error('Each boundary needs a nonzero coefficient.');
+ for(let k=0;k<n;k++)for(let p of [-.861136311594053,-.339981043584856,.339981043584856,.861136311594053]){
+ let t=(1+p)/2,x=(k+t)*h,j=k-start;
+ func.forEach((f,i)=>{let z=f(x)*h*(Math.abs(p)>.5?.347854845137454:.652145154862546)/2;
+ if(!Number.isFinite(z))throw Error('Nonfinite profile at x = '+x);if(j>=0)F[i][j]+=(1-t)*z;if(j+1<m)F[i][j+1]+=t*z})
+ }
+ // M = LLᵀ. Form L⁻¹ K L⁻ᵀ.
+ for(let i=0;i<m;i++)for(let j=0;j<m;j++)K[i][j]=(K[i][j]-(i?sub[i]*K[i-1][j]:0))/diag[i];
+ for(let r of K)for(let j=0;j<m;j++)r[j]=(r[j]-(j?sub[j]*r[j-1]:0))/diag[j];
+ let {Q,d}=eig(K),lambda=a.a-Math.min(...d);
+ if(!(lambda < -Math.max(1e-10,1e-13*Math.max(...d))))throw Error(n+' elements: λmax = '+lambda.toPrecision(6)+'. Stable decay could not be verified.');
+ let modes=Array.from(d,(val,k)=>{
+ let V=new Float64Array(n+1);for(let j=m-1;j>=0;j--)V[start+j]=(Q[j][k]-(j<m-1?sub[j+1]*V[start+j+1]:0))/diag[j];
+ let [f,B,D,C,vel]=F.map(r=>r.reduce((s,x,j)=>s+x*V[start+j],0));if(!area){
+ let point=x=>{let q=x*n/L,j=Math.min(n-1,Math.floor(q));return V[j]*(1-q+j)+V[j+1]*(q-j)};
+ let proj=fn=>{let sum=0;for(let j=start;j<=end;j++)sum+=fn(j*h)*h*((j===0||j===n?2:4)*V[j]+(V[j-1]||0)+(V[j+1]||0))/6;return sum};
+ B=point(a.act)*(wave?-1:1);D=wave?-V[n]:V[0];C=point(a.obs);f=proj(func[0]);vel=wave?proj(func[1]):0
+ }
+ return {V,f,B,D,C,vel,l:val-a.a,terms:[]}
+ });
+ if(!area&&['B','C','D'].some(key=>modes.every(o=>!o[key])))throw Error('A load or observation is at a fixed endpoint. Change the boundary or location.');
+ let controls=[];
+ for(let [w,[rs,rc,ds,dc]] of a.freq){
+ let g=0,b=0,u=0,vv=0;
+ for(let {B,D,C,l} of modes){let h=wave?l-w*w:l,k=wave?2*a.gamma*w:w,p=C/(h*h+k*k);g+=p*h*B;b-=p*k*B;u+=p*h*D;vv-=p*k*D}
+ let x=rs-u*ds+vv*dc,y=rc-u*dc-vv*ds,q=g*g+b*b,S=0,H=0;
+ if(a.on&&Math.hypot(x,y)>1e-13){if(q<1e-24)throw Error('Insufficient control response at ω = '+w);S=(g*x+b*y)/q;H=(g*y-b*x)/q}
+ controls.push({w,S,H,rs,rc,ds,dc});
+ for(let o of modes){let X=o.B*S+o.D*ds,Y=o.B*H+o.D*dc,l=wave?o.l-w*w:o.l,k=wave?2*a.gamma*w:w,q=l*l+k*k,c=(Y*l-k*X)/q,s=(X*l+k*Y)/q;o.terms.push([s,c]);o.f-=c;if(wave)o.vel-=w*s}
+ }
+ let rows=[],z=[],lo=0,hi=0;
+ for(let j=0;j<=steps;j++){
+ let t=T*j/steps,r=0,u=0,y=0,dist=0,p=new Float64Array(n+1);
+ let trig=controls.map(({w,S,H,rs,rc,ds,dc})=>{let s=Math.sin(w*t),c=Math.cos(w*t);r+=s*rs+c*rc;u+=s*S+c*H;dist+=s*ds+c*dc;return [s,c]});
+ for(let o of modes){let val=o.f*Math.exp(-o.l*t);if(wave){let g=a.gamma,b=o.vel+g*o.f,q=o.l-g*g,r=Math.sqrt(Math.abs(q)),m=Math.exp(-g*t);
+ val=r<1e-7?m*(o.f+t*b):q>0?m*(o.f*Math.cos(r*t)+b*Math.sin(r*t)/r):((o.f+b/r)*Math.exp(-o.l*t/(g+r))+(o.f-b/r)*Math.exp(-(g+r)*t))/2}
+ for(let k=0;k<trig.length;k++)val+=trig[k][0]*o.terms[k][0]+trig[k][1]*o.terms[k][1];
+ y+=o.C*val;if(fine)for(let k=0;k<=n;k++)p[k]+=val*o.V[k]}
+ if(!Number.isFinite(y+u))throw Error('Numerical overflow. Reduce the parameters.');
+ if(fine){z.push(p);lo=Math.min(lo,...p);hi=Math.max(hi,...p)}
+ rows.push([t,r,y,y-r,u,dist,...(triangle?[Math.abs((t+1)%2-1)]:[])])
+ }
+ return {rows,z,lo,hi,T,steps,obs:a.obs,lambda:wave?-a.gamma+Math.sqrt(Math.max(0,a.gamma**2+lambda)):lambda,controls,L,custom:true}
+}
+
+function compute(){
+ try{run()}catch(e){$('status').textContent=e.message+' Previous results retained.'}
+}
+function run(){
+ pause();let a=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,Number(v)]));a.on=form.elements.on.checked;
+ let custom=true,solver=general;setup(a);
+ let steps=Math.max(area?1200:1600,Math.ceil((area?40:50)*a.T*a.w/(2*Math.PI))),coarse=solver(a.N/2,a,steps,false);
+  data=solver(a.N,a,steps,true);let {rows,S,H,U}=data,gaps=rows.map((r,j)=>Math.abs(r[2]-coarse.rows[j][2])),f=x=>x.toExponential(4);
+ $('check').innerHTML=custom?'Largest real part of eigenvalues<br><b>'+data.lambda.toPrecision(7)+'</b><br>Control by frequency<br>'+data.controls.map(o=>'ω = '+o.w+'<br>'+(o.w?o.S.toPrecision(6)+' sin, '+o.H.toPrecision(6)+' cos':o.H.toPrecision(6)+' constant')).join('<br>'):'Control coefficients<br><b>'+[S,H,U].map(x=>x.toFixed(6)).join('<br>')+'</b><br><small>sin(ωt), cos(ωt), constant</small>'; $('check').innerHTML+='<hr>Initial output &nbsp; '+rows[0][2].toFixed(7)+'<br>Final error &nbsp; '+f(rows[steps][3])+'<hr>Max |y<sub>'+a.N+'</sub> − y<sub>'+a.N/2+'</sub>|<br>'+f(Math.max(...gaps))+'<br>From t = '+a.T/2+' &nbsp; '+f(Math.max(...gaps.slice(rows.findIndex(r=>r[0]>=a.T/2))));
+ if(triangle)$('check').innerHTML+='<hr>Max Fourier truncation error<br>'+f(Math.max(...rows.map(r=>Math.abs(r[1]-r[6]))))+'<br>Final y − triangle<br>'+f(rows[steps][2]-rows[steps][6]);
+ $('legend').textContent=area?'Output is the integral of c(x)z(x,t).':'Green dot · observation at x = '+Number(a.obs.toPrecision(5));
+  $('status').textContent='';$('time').max=steps;i=0;draw()
+}
+function plot(id,lines,lo,hi,xmax){
+ let el=$(id),W=el.clientWidth,H=el.clientHeight,L=56,R=W-13,B=H-29,c=el.getContext('2d'),scale=devicePixelRatio||1;
+ el.width=W*scale;el.height=H*scale;c.scale(scale,scale);
+ let pad=(hi-lo||1)*.09;hi+=pad;lo-=pad;
+ let X=x=>L+x*(R-L)/xmax,Y=y=>B-(B-12)*(y-lo)/(hi-lo),rod=id==='rod';
+ function line(x,y,u,v,col){c.strokeStyle=col;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+ if(rod&&!data.custom){c.fillStyle='#edf7f3';c.fillRect(L,10,(R-L)/2,B-10);c.fillStyle='#fff6e9';c.fillRect(X(.5),10,(R-L)/2,B-10)}
+ c.font='12px system-ui';c.fillStyle='#44596b';c.textAlign='right';
+ for(let j=0;j<=4;j++){let y=lo+(hi-lo)*j/4;line(L,Y(y),R,Y(y),'#dce4e8');c.fillText(Number(y.toPrecision(3)),L-6,Y(y)+4)}
+ line(L,Y(0),R,Y(0),'#92a6ae');c.textAlign='center';
+ for(let j=0;j<=4;j++){let x=xmax*j/4;c.fillText(+x.toFixed(3),X(x),B+17)}
+ c.fillText(rod?'x':'t',22,B+17);
+ let [t,r,y]=data.rows[i];
+ if(rod&&!data.custom){let p=data.z[i],n=p.length-1;
+ for(let j=0;j<n/2;j++){c.fillStyle=p[j]+p[j+1]>=0?'#93d6ba':'#f0ae83';c.beginPath();c.moveTo(X(j/n),Y(0));c.lineTo(X(j/n),Y(p[j]));c.lineTo(X((j+1)/n),Y(p[j+1]));c.lineTo(X((j+1)/n),Y(0));c.fill()}
+ line(L,Y(y),X(.5),Y(y),green);line(X(.5),10,X(.5),B,'#94a6ad')
+ }else if(!rod)line(X(t),10,X(t),B,'#8e9da5');
+ for(let [p,color,dash] of lines){c.strokeStyle=color;c.lineWidth=2.2;c.setLineDash(dash?[6,5]:[]);c.beginPath();p.forEach((v,j)=>c.lineTo(X(xmax*j/(p.length-1)),Y(v)));c.stroke()}c.setLineDash([]);
+ function dot(v,color,ring){c.beginPath();c.arc(X(rod?.25:t),Y(v),ring?7:4,0,7);c.strokeStyle=c.fillStyle=color;ring?c.stroke():c.fill()}
+ if(rod&&data.custom){if(!area){c.fillStyle=green;c.beginPath();c.arc(X(data.obs),Y(y),5,0,7);c.fill()}return;}if(rod||id==='track'){dot(y,green);dot(r,red,true)}else dot(lines[0][0][i],lines[0][1])
+}
+function draw(){
+ let {rows,z,T,lo,hi}=data,[t,r,y,e,u]=rows[i];$('clock').textContent='t = '+t.toFixed(3);$('time').value=i;
+ $('values').textContent=(data.custom?'Output  ':'Average  ')+y.toFixed(5)+'     ·     Target  '+r.toFixed(5)+'     ·     Error  '+e.toExponential(3);
+ plot('rod',[[z[i],blue]],lo,hi,data.L||1);
+ for(let [id,k,col] of [['track',2,green],['err',3,'#a45126'],['ctrl',4,blue]]){
+ let lines=[[rows.map(r=>r[k]),col]];if(k===2)lines.push([rows.map(r=>r[1]),red,true]);if(k===2&&triangle)lines.unshift([rows.map(r=>r[6]),blue]);let p=lines.flatMap(l=>l[0]);plot(id,lines,Math.min(0,...p),Math.max(0,...p),T)}
+}
+function pause(){playing=false;cancelAnimationFrame(frame);$('play').textContent='▶ Play'}
+$('play').onclick=()=>{if(playing)return pause();if(i===data.steps)i=0;playing=true;$('play').textContent='Ⅱ Pause';let last=performance.now(),pos=i;
+ function tick(now){pos+=(now-last)*+$('speed').value*data.steps/data.T/1000;last=now;i=Math.min(data.steps,Math.floor(pos));draw();if(i===data.steps)pause();else frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)};
+$('time').oninput=e=>{pause();i=+e.target.value;draw()};
+$('track').onclick=e=>{pause();i=Math.round(data.steps*Math.max(0,Math.min(1,(e.offsetX-56)/(e.target.clientWidth-69))));draw()};
+form.oninput=()=>{$('status').textContent='Inputs changed. Press Compute to update plots and data.'};
+form.onsubmit=e=>{e.preventDefault();compute()};$('reset').onclick=()=>{HTMLFormElement.prototype.reset.call(form);compute()};
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([(data.custom?'t,r,y,error,u,d,triangle\n':'t,r,y,error,u\n')+data.rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download='Example_2_3.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+window.onresize=draw;compute();
+</script></html>

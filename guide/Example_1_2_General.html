@@ -1,0 +1,236 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Example 1.2 · Heat equation</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f3;color:#163448;font:16px/1.45 system-ui;margin:0}main{max-width:1200px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;font-size:13px;letter-spacing:1px;color:#11665e;font-weight:650}h1,h2{font-family:Georgia;margin:10px 0;font-weight:400}h1{font-size:36px}h2{font-size:23px}p{margin:6px 0 16px}section,form,details{background:white;border:1px solid #d8e1df;border-radius:14px;padding:14px 20px;margin-bottom:14px}article{display:grid;grid-template-columns:285px 1fr;gap:16px}aside,div{min-width:0}label{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin:11px 0}input,button,select{font:inherit;color:inherit;border:1px solid #bacbc9;background:white;border-radius:7px;padding:7px}input[type=number],select{width:83px}button,summary{cursor:pointer;font-weight:600}button{font-size:14px;padding:9px 13px}button:hover{filter:brightness(.93);background:#ebf5f3}button.primary{background:#08695f;color:white;border-color:#08695f}canvas{width:100%;height:200px;display:block}.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}input[type=range]{flex:1;min-width:100px;accent-color:#08695f}small,summary{font-size:14px}small{color:#456174}#values,#check{font-variant-numeric:tabular-nums;font-size:14px}#check{line-height:1.8}#play{min-width:78px}#clock{min-width:88px}#pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}#pair canvas{height:152px}#status{color:#a44327}summary{padding:5px 0} @media(max-width:820px){article,#pair{display:block}main{padding:10px}section,form{padding:10px}h1{font-size:29px}}
+textarea,input[type=text]{width:100%;padding:6px;font:14px monospace}#extra label{display:block}#extra{font-size:14px}#mode{width:100%;margin-bottom:10px}hr{border:0;border-top:1px solid #ddd}</style>
+<main><nav style="margin-bottom:14px"><a href="index.html">All examples</a> &nbsp; / &nbsp; <a href="Example_1_2.html">Example 1.2</a> &nbsp; / &nbsp; Simulation</nav><header><span>COMPUTATIONAL COMPANION</span><span>EXAMPLE 1.2</span></header>
+<h1 id=title>Tracking the average temperature of a rod</h1>
+<p id=intro>Heat enters through the right half of the rod. Can the average temperature on the left follow a sine wave despite a constant disturbance?</p>
+<article><aside><form id=params><h2>Experiment</h2>
+<select id=mode aria-label="Problem"><option>Book example</option><option>General problem</option></select>
+<div id=extra hidden>
+<label>Rod length L<input type=number name=L value=1 min=.05 max=50 step=any required></label>
+<label>Reaction a<input type=number name=a value=0 step=any required></label>
+<b>Boundary pairs (α, β)</b><br>αz + β ∂ₙz = 0<br>1 0 fixed · 0 1 insulated<br>k 1 Robin
+<label>Left end<input type=text name=left value="1 0"></label>
+<label>Right end<input type=text name=right value="0 1"></label>
+<b>Spatial profiles</b><br>Use x, L, pi, + − * / ^, sin, cos, exp, sqrt, abs and comparisons.
+<label>Initial φ(x)<input type=text name=phi value="4*cos(pi*x/L)"></label>
+<label>Actuator b(x)<input type=text name=b value="2/L*(x>=L/2)"></label>
+<label>Disturbance b_d(x)<input type=text name=bd value="1"></label>
+<label>Sensor c(x)<input type=text name=c value="2/L*(x<=L/2)"></label>
+<b>Signals</b><br>Each row gives ω, sine amplitude, cosine amplitude. Leave blank for constants alone.
+<label>Constant reference<input name=r0 type=number step=any value=0 required></label>
+<label>Reference harmonics<textarea name=R>2 1 0</textarea></label>
+<label>Disturbance harmonics<textarea name=D></textarea></label>
+</div><div id=simple><small>Reference &nbsp; r(t) = A sin(ωt)</small>
+<label>Amplitude A<input name=A type=number value=1 min=-10 max=10 step=any required></label>
+<label>Frequency ω<input name=w type=number value=2 min=.1 max=20 step=any required></label>
+<label>Initial  P cos(πx)<input name=P type=number value=4 min=-10 max=10 step=any required></label>
+</div><label>Constant d<input name=d type=number value=1 min=-10 max=10 step=any required></label>
+<label>Diffusivity ν<input name=v type=number value=1 min=.1 max=5 step=any required></label>
+<label>Final time<input name=T type=number value=6 min=1 max=30 step=any required></label>
+<label>Elements N<select name=N><option>40<option>100<option selected>200<option>400</select></label>
+<label>Apply control<input name=on type=checkbox checked></label>
+<div class=bar><button class=primary>Compute</button><button type=button id=reset>Book defaults</button></div><small id=status role=status></small></form>
+<section><h2>Numerical checks</h2><div id=check></div></section>
+<button id=save>Download data ↓ CSV</button></aside>
+<div><section><div class=bar><button id=play class=primary>▶ Play</button><input aria-label="Time" id=time type=range min=0 value=0><b id=clock></b><select id=speed aria-label="Playback speed"><option value=.25>¼×<option value=.5>½×<option value=1 selected>1×<option value=2>2×</select></div>
+<h2>Temperature along the rod</h2><small id=legend>Left half · measured average &nbsp; | &nbsp; Right half · heat input</small>
+<canvas id=rod></canvas><div id=values></div></section>
+<section><h2>Reference tracking</h2><small style="color:#087353">● Measured average y</small> &nbsp; <small style="color:#ba392d">◯ Reference r</small> &nbsp; <small>Click the graph to move in time.</small><canvas id=track></canvas></section>
+<div id=pair><section><h2>Tracking error &nbsp; y − r</h2><canvas id=err></canvas></section><section><h2>Control &nbsp; u(t)</h2><canvas id=ctrl></canvas></section></div>
+</div></article>
+<details><summary>Book equations and numerical method · pp. 21–24</summary>
+<p>zₜ = ν zₓₓ + 2 𝟙<sub>[½,1]</sub> u(t) + d, &nbsp; z(0,t) = 0, &nbsp; zₓ(1,t) = 0, &nbsp; z(x,0) = P cos(πx).</p>
+<p>y(t) = 2 ∫₀<sup>½</sup> z(x,t) dx. Green and orange shading show positive and negative contributions to this average. The dot on the rod graph shows the average height over the entire sensor.</p>
+<p>The solver projects the initial profile onto continuous linear elements satisfying the fixed left boundary. For P ≠ 0 the initial profile disagrees with that boundary at x = 0. The exact initial average is 2P/π. The projection explains the initial mesh discrepancy.</p>
+<p>On each uniform mesh the solver diagonalizes the mass and stiffness matrices using half-integer sine modes. It computes the sine and cosine coefficients of the control by inverting the discrete frequency response and cancels the constant disturbance at zero frequency. Each mode evolves as a periodic solution plus a decaying exponential. The mesh check compares two independently regulated outputs at the sampled times. It estimates sensitivity to spatial resolution, independently of tracking error.</p></details><details><summary>General problem · numerical method</summary><p>The general solver assembles linear finite elements using four-point Gauss integration. Robin terms add να/β to the corresponding stiffness diagonal. With β = 0 the endpoint is removed. Cholesky reduction of the mass matrix gives a symmetric eigenproblem solved by Householder reduction and QL iteration.</p><p>Both meshes must have negative generator eigenvalues to numerical tolerance. This checks the discretizations only. Align profile jumps with both grids for best accuracy. The control is computed separately at each frequency. Changing the constant reference or disturbance changes the constant part of the control. General mode shows the temperature without the book’s fixed sensor shading.</p></details></main>
+<script>
+const $=id=>document.getElementById(id),form=$('params'),green='#087353',red='#c44336',blue='#245a92';
+let data,i,frame,playing=false;
+function solve(n,{A,w,d,P,v,T,on},steps,fine){
+ // M-normalized finite element eigenvectors. Integrate shape functions exactly.
+ const modes=[];let re=0,im=0,g=0,gd=0,h=1/n;
+ for(let k=0;k<n;k++){
+ let a=(k+.5)*Math.PI*h,l=6*v*(1-Math.cos(a))/(h*h*(2+Math.cos(a))),s=Math.sqrt(6/(2+Math.cos(a)));
+ let V=Array.from({length:n+1},(_,j)=>s*Math.sin(j*a)),B=0,C=0,F=0;
+ for(let j=0;j<n;j++){
+ let b=h*(V[j]+V[j+1]);if(j<n/2)C+=b;else B+=b;
+ F+=V[j+1]*Math.cos(Math.PI*h*(j+1))*(j===n-1?.5:1)
+ }
+ F*=P*h*(Math.sin(Math.PI*h/2)/(Math.PI*h/2))**2;
+ let D=(B+C)/2;re+=C*B*l/(l*l+w*w);im-=C*B*w/(l*l+w*w);g+=C*B/l;gd+=C*D/l;
+ modes.push({B,C,D,l,V,F})
+ }
+ let S=on?A*re/(re*re+im*im):0,H=on?-A*im/(re*re+im*im):0,U=on?-gd*d/g:0;
+ for(let m of modes){let {B,D,l,F}=m;m.s=B*(l*S+w*H)/(l*l+w*w);m.c=B*(l*H-w*S)/(l*l+w*w);m.b=(B*U+D*d)/l;m.f=F-m.c-m.b}
+ let rows=[],z=[],lo=0,hi=0;
+ for(let j=0;j<=steps;j++){
+ let t=T*j/steps,s=Math.sin(w*t),c=Math.cos(w*t),r=A*s,y=0,p=new Float64Array(n+1);
+ for(let m of modes){let q=m.s*s+m.c*c+m.b+m.f*Math.exp(-m.l*t);y+=q*m.C;if(fine)for(let x=1;x<=n;x++)p[x]+=q*m.V[x]}
+ if(fine){z.push(p);lo=Math.min(lo,...p,r);hi=Math.max(hi,...p,r)}
+ rows.push([t,r,y,y-r,S*s+H*c+U])
+ }
+ return {rows,z,lo,hi,S,H,U,T,steps}
+}
+// Real symmetric eigensystem by Householder reduction and implicit QL.
+function eig(A){
+ const n=A.length,vec=()=>new Float64Array(n),Q=A.map((_,i)=>{let r=vec();r[i]=1;return r}),e=vec(),d=vec();
+ for(let k=0;k<n-1;k++){
+ let u=A[k].slice(),a=k+1;u.fill(0,0,a);let len=Math.hypot(...u);if(!len)continue;
+ e[k]=u[a]>=0?-len:len;u[a]-=e[k];let norm=Math.hypot(...u);for(let j=a;j<n;j++)u[j]/=norm;
+ let p=vec(),dot=0;
+ for(let i=a;i<n;i++){for(let j=a;j<n;j++)p[i]+=A[i][j]*u[j];dot+=p[i]*u[i]}
+ for(let i=a;i<n;i++)p[i]-=dot*u[i];
+ for(let i=a;i<n;i++)for(let j=a;j<n;j++)A[i][j]-=2*(u[i]*p[j]+p[i]*u[j]);
+ for(let r of Q){let z=0;for(let j=a;j<n;j++)z+=r[j]*u[j];for(let j=a;j<n;j++)r[j]-=2*z*u[j]}
+ }
+ for(let i=0;i<n;i++)d[i]=A[i][i];
+ for(let l=0;l<n;l++)for(let iter=0;;iter++){
+ let m=l;while(m<n-1&&Math.abs(e[m])>2e-16*(Math.abs(d[m])+Math.abs(d[m+1])))m++;
+ if(m===l)break;if(iter>60)throw Error('Eigenvalue iteration failed.');
+ let g=(d[l+1]-d[l])/(2*e[l]);g=d[m]-d[l]+e[l]/(g+(g>=0?1:-1)*Math.hypot(1,g));
+ let s=1,c=1,p=0;
+ for(let i=m-1;i>=l;i--){
+ let f=s*e[i],b=c*e[i],r=Math.hypot(f,g);e[i+1]=r;s=r?f/r:0;c=r?g/r:1;
+ g=d[i+1]-p;r=(d[i]-g)*s+2*c*b;p=s*r;d[i+1]=g+p;g=c*r-b;
+ for(let row of Q){let x=row[i],y=row[i+1];row[i+1]=s*x+c*y;row[i]=c*x-s*y}
+ }
+ d[l]-=p;e[l]=g;e[m]=0
+ }
+ return {Q,d}
+}
+function numbers(str,k){
+ let a=str.trim().split(/[,\s]+/).map(Number);if(a.length!==k||!a.every(Number.isFinite))throw Error('Expected '+k+' numbers per row.');return a
+}
+// Restricted arithmetic for spatial profiles.
+function expression(str,L){
+ let t=str.match(/\d*\.?\d+(?:[eE][+-]?\d+)?|[a-zA-Z]+|<=|>=|\S/g)||[],i=0;
+ function parse(min=0){
+ let a=t[i++],f;
+ if(a==='-'||a==='+'){let y=parse(4);f=x=>a==='-'?-y(x):y(x)}
+ else if(a==='x')f=x=>x;else if(a==='L')f=()=>L;else if(a==='pi')f=()=>Math.PI;
+ else if(Number.isFinite(+a))f=()=>+a;
+ else if(a==='('||['sin','cos','exp','sqrt','abs'].includes(a)){
+ if(a!=='('&&t[i++]!=='(')throw Error('Missing (');let y=parse();if(t[i++]!==')')throw Error('Missing )');f=a==='('?y:x=>Math[a](y(x))
+ }else throw Error('Check spatial formula near '+(a||'end'));
+ while(true){let o=t[i],p=({'<':1,'>':1,'<=':1,'>=':1,'+':2,'-':2,'*':3,'/':3,'^':4})[o];if(!Number.isInteger(p)||p<min)break;
+ i++;let left=f,right=parse(p+(o==='^'?0:1));f=x=>{let u=left(x),v=right(x);return o==='+'?u+v:o==='-'?u-v:o==='*'?u*v:o==='/'?u/v:o==='^'?u**v:o==='<'?+(u<v):o==='>'?+(u>v):o==='<='?+(u<=v):+(u>=v)}}
+ return f}
+ let f=parse();if(i!==t.length)throw Error('Check multiplication signs in '+str);return f
+}
+function setup(a){
+ let field=k=>form.elements[k].value;
+ a.bc=['left','right'].map(k=>numbers(field(k),2));a.func=['phi','b','bd','c'].map(k=>expression(field(k),a.L));
+ a.freq=new Map([[0,[0,a.r0,0,a.d]]]);
+ for(let [name,offset] of [['R',0],['D',2]])for(let line of field(name).split(/[;\n]/).filter(x=>x.trim())){
+ let [w,s,c]=numbers(line,3);if(!(w>0&&w<=100))throw Error('Use frequencies in (0, 100].');
+ let r=a.freq.get(w)||[0,0,0,0];r[offset]+=s;r[offset+1]+=c;a.freq.set(w,r)}
+ if(a.freq.size>21)throw Error('Use at most 20 distinct positive frequencies.');
+ a.w=Math.max(...a.freq.keys())
+}
+function general(n,a,steps,fine){
+ let {L,v,bc,func,T}=a,h=L/n,start=+(bc[0][1]===0),end=n-+(bc[1][1]===0),m=end-start+1;
+ let vec=()=>new Float64Array(m),diag=vec(),sub=vec(),K=Array.from({length:m},vec),F=func.map(vec);
+ for(let j=0;j<m;j++){
+ let k=j+start,edge=k===0||k===n,weight=edge?1:2;
+ sub[j]=j?h/6/diag[j-1]:0;diag[j]=Math.sqrt(weight*h/3-sub[j]**2);
+ K[j][j]=v*weight/h;if(j)K[j][j-1]=K[j-1][j]=-v/h;
+ if(edge){let [x,y]=bc[+(k===n)];K[j][j]+=v*x/y}
+ }
+ if(bc.some(([x,y])=>!x&&!y))throw Error('Each boundary needs a nonzero coefficient.');
+ for(let k=0;k<n;k++)for(let p of [-.861136311594053,-.339981043584856,.339981043584856,.861136311594053]){
+ let t=(1+p)/2,x=(k+t)*h,j=k-start;
+ func.forEach((f,i)=>{let z=f(x)*h*(Math.abs(p)>.5?.347854845137454:.652145154862546)/2;
+ if(!Number.isFinite(z))throw Error('Nonfinite profile at x = '+x);if(j>=0)F[i][j]+=(1-t)*z;if(j+1<m)F[i][j+1]+=t*z})
+ }
+ // M = LLᵀ. Form L⁻¹ K L⁻ᵀ.
+ for(let i=0;i<m;i++)for(let j=0;j<m;j++)K[i][j]=(K[i][j]-(i?sub[i]*K[i-1][j]:0))/diag[i];
+ for(let r of K)for(let j=0;j<m;j++)r[j]=(r[j]-(j?sub[j]*r[j-1]:0))/diag[j];
+ let {Q,d}=eig(K),lambda=a.a-Math.min(...d);
+ if(!(lambda < -Math.max(1e-10,1e-13*Math.max(...d))))throw Error(n+' elements: λmax = '+lambda.toPrecision(6)+'. Stable decay could not be verified.');
+ let modes=Array.from(d,(val,k)=>{
+ let V=new Float64Array(n+1);for(let j=m-1;j>=0;j--)V[start+j]=(Q[j][k]-(j<m-1?sub[j+1]*V[start+j+1]:0))/diag[j];
+ let [f,B,D,C]=F.map(r=>r.reduce((s,x,j)=>s+x*V[start+j],0));return {V,f,B,D,C,l:val-a.a,terms:[]}
+ });
+ let controls=[];
+ for(let [w,[rs,rc,ds,dc]] of a.freq){
+ let g=0,b=0,u=0,vv=0;
+ for(let {B,D,C,l} of modes){let p=C/(l*l+w*w);g+=p*l*B;b-=p*w*B;u+=p*l*D;vv-=p*w*D}
+ let x=rs-u*ds+vv*dc,y=rc-u*dc-vv*ds,q=g*g+b*b,S=0,H=0;
+ if(a.on&&Math.hypot(x,y)>1e-13){if(q<1e-24)throw Error('Insufficient control response at ω = '+w);S=(g*x+b*y)/q;H=(g*y-b*x)/q}
+ controls.push({w,S,H,rs,rc,ds,dc});
+ for(let o of modes){let X=o.B*S+o.D*ds,Y=o.B*H+o.D*dc,l=o.l,q=l*l+w*w,c=(Y*l-w*X)/q;o.terms.push([(X*l+w*Y)/q,c]);o.f-=c}
+ }
+ let rows=[],z=[],lo=0,hi=0;
+ for(let j=0;j<=steps;j++){
+ let t=T*j/steps,r=0,u=0,y=0,dist=0,p=new Float64Array(n+1);
+ let trig=controls.map(({w,S,H,rs,rc,ds,dc})=>{let s=Math.sin(w*t),c=Math.cos(w*t);r+=s*rs+c*rc;u+=s*S+c*H;dist+=s*ds+c*dc;return [s,c]});
+ for(let o of modes){let val=o.f*Math.exp(-o.l*t);for(let k=0;k<trig.length;k++)val+=trig[k][0]*o.terms[k][0]+trig[k][1]*o.terms[k][1];
+ y+=o.C*val;if(fine)for(let k=0;k<=n;k++)p[k]+=val*o.V[k]}
+ if(!Number.isFinite(y+u))throw Error('Numerical overflow. Reduce the parameters.');
+ if(fine){z.push(p);lo=Math.min(lo,...p);hi=Math.max(hi,...p)}
+ rows.push([t,r,y,y-r,u,dist])
+ }
+ return {rows,z,lo,hi,T,steps,lambda,controls,L,custom:true}
+}
+
+function mode(){
+ let custom=$('mode').selectedIndex===1;
+ $('simple').hidden=custom;$('extra').hidden=!custom;
+ for(let el of document.querySelectorAll('#simple input,#extra input,#extra textarea'))el.disabled=el.closest('div').hidden
+}
+$('mode').onchange=mode;mode();
+function compute(){
+ try{run()}catch(e){$('status').textContent=e.message+' Previous results retained.'}
+}
+function run(){
+ pause();let a=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,Number(v)]));a.on=form.elements.on.checked;
+ let custom=$('mode').selectedIndex===1,solver=custom?general:solve;
+ if(custom)setup(a);
+ let steps=Math.max(1200,Math.ceil(40*a.T*a.w/(2*Math.PI))),coarse=solver(a.N/2,a,steps,false);
+ data=solver(a.N,a,steps,true);let {rows,S,H,U}=data,gaps=rows.map((r,j)=>Math.abs(r[2]-coarse.rows[j][2])),f=x=>x.toExponential(4);
+ $('check').innerHTML=custom?'Largest generator eigenvalue<br><b>'+data.lambda.toPrecision(7)+'</b><br>Control by frequency<br>'+data.controls.map(o=>'ω = '+o.w+'<br>'+(o.w?o.S.toPrecision(6)+' sin, '+o.H.toPrecision(6)+' cos':o.H.toPrecision(6)+' constant')).join('<br>'):'Control coefficients<br><b>'+[S,H,U].map(x=>x.toFixed(6)).join('<br>')+'</b><br><small>sin(ωt), cos(ωt), constant</small>'; $('check').innerHTML+='<hr>Initial average &nbsp; '+rows[0][2].toFixed(7)+'<br>Final error &nbsp; '+f(rows[steps][3])+'<hr>Max |y<sub>'+a.N+'</sub> − y<sub>'+a.N/2+'</sub>|<br>'+f(Math.max(...gaps))+'<br>From t = 1 &nbsp; '+f(Math.max(...gaps.slice(rows.findIndex(r=>r[0]>=1))));
+ $('title').textContent=custom?'Heat equation on a rod':'Tracking the average temperature of a rod';
+ $('intro').textContent=custom?'zₜ = ν zₓₓ + a z + b(x)u(t) + b_d(x)d(t)     ·     y(t) = ∫ c(x)z(x,t) dx':'Heat enters through the right half of the rod. Can the average temperature on the left follow a sine wave despite a constant disturbance?';
+ $('legend').textContent=custom?'Temperature z(x,t) over 0 ≤ x ≤ '+a.L+' · The output below uses the selected sensor.':'Left half · measured average | Right half · heat input';
+ $('status').textContent='';$('time').max=steps;i=0;draw()
+}
+function plot(id,lines,lo,hi,xmax){
+ let el=$(id),W=el.clientWidth,H=el.clientHeight,L=56,R=W-13,B=H-29,c=el.getContext('2d'),scale=devicePixelRatio||1;
+ el.width=W*scale;el.height=H*scale;c.scale(scale,scale);
+ let pad=(hi-lo||1)*.09;hi+=pad;lo-=pad;
+ let X=x=>L+x*(R-L)/xmax,Y=y=>B-(B-12)*(y-lo)/(hi-lo),rod=id==='rod';
+ function line(x,y,u,v,col){c.strokeStyle=col;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+ if(rod&&!data.custom){c.fillStyle='#edf7f3';c.fillRect(L,10,(R-L)/2,B-10);c.fillStyle='#fff6e9';c.fillRect(X(.5),10,(R-L)/2,B-10)}
+ c.font='12px system-ui';c.fillStyle='#44596b';c.textAlign='right';
+ for(let j=0;j<=4;j++){let y=lo+(hi-lo)*j/4;line(L,Y(y),R,Y(y),'#dce4e8');c.fillText(Number(y.toPrecision(3)),L-6,Y(y)+4)}
+ line(L,Y(0),R,Y(0),'#92a6ae');c.textAlign='center';
+ for(let j=0;j<=4;j++){let x=xmax*j/4;c.fillText(+x.toFixed(3),X(x),B+17)}
+ c.fillText(rod?'x':'t',22,B+17);
+ let [t,r,y]=data.rows[i];
+ if(rod&&!data.custom){let p=data.z[i],n=p.length-1;
+ for(let j=0;j<n/2;j++){c.fillStyle=p[j]+p[j+1]>=0?'#93d6ba':'#f0ae83';c.beginPath();c.moveTo(X(j/n),Y(0));c.lineTo(X(j/n),Y(p[j]));c.lineTo(X((j+1)/n),Y(p[j+1]));c.lineTo(X((j+1)/n),Y(0));c.fill()}
+ line(L,Y(y),X(.5),Y(y),green);line(X(.5),10,X(.5),B,'#94a6ad')
+ }else if(!rod)line(X(t),10,X(t),B,'#8e9da5');
+ for(let [p,color,dash] of lines){c.strokeStyle=color;c.lineWidth=2.2;c.setLineDash(dash?[6,5]:[]);c.beginPath();p.forEach((v,j)=>c.lineTo(X(xmax*j/(p.length-1)),Y(v)));c.stroke()}c.setLineDash([]);
+ function dot(v,color,ring){c.beginPath();c.arc(X(rod?.25:t),Y(v),ring?7:4,0,7);c.strokeStyle=c.fillStyle=color;ring?c.stroke():c.fill()}
+ if(rod&&data.custom)return;if(rod||id==='track'){dot(y,green);dot(r,red,true)}else dot(lines[0][0][i],lines[0][1])
+}
+function draw(){
+ let {rows,z,T,lo,hi}=data,[t,r,y,e,u]=rows[i];$('clock').textContent='t = '+t.toFixed(3);$('time').value=i;
+ $('values').textContent=(data.custom?'Output  ':'Average  ')+y.toFixed(5)+'     ·     Target  '+r.toFixed(5)+'     ·     Error  '+e.toExponential(3);
+ plot('rod',[[z[i],blue]],lo,hi,data.L||1);
+ for(let [id,k,col] of [['track',2,green],['err',3,'#a45126'],['ctrl',4,blue]]){
+ let lines=[[rows.map(r=>r[k]),col]];if(k===2)lines.push([rows.map(r=>r[1]),red,true]);let p=lines.flatMap(l=>l[0]);plot(id,lines,Math.min(0,...p),Math.max(0,...p),T)}
+}
+function pause(){playing=false;cancelAnimationFrame(frame);$('play').textContent='▶ Play'}
+$('play').onclick=()=>{if(playing)return pause();if(i===data.steps)i=0;playing=true;$('play').textContent='Ⅱ Pause';let last=performance.now(),pos=i;
+ function tick(now){pos+=(now-last)*+$('speed').value*data.steps/data.T/1000;last=now;i=Math.min(data.steps,Math.floor(pos));draw();if(i===data.steps)pause();else frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)};
+$('time').oninput=e=>{pause();i=+e.target.value;draw()};
+$('track').onclick=e=>{pause();i=Math.round(data.steps*Math.max(0,Math.min(1,(e.offsetX-56)/(e.target.clientWidth-69))));draw()};
+form.oninput=()=>{$('status').textContent='Inputs changed. Press Compute to update plots and data.'};
+form.onsubmit=e=>{e.preventDefault();compute()};$('reset').onclick=()=>{HTMLFormElement.prototype.reset.call(form);mode();compute()};
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([(data.custom?'t,r,y,error,u,d\n':'t,r,y,error,u\n')+data.rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download='Example_1_2.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+window.onresize=draw;compute();
+</script></html>
