@@ -1,0 +1,231 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Example 2.5 · Point control of a heated rod</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f3;color:#163448;font:16px/1.45 system-ui;margin:0}main{max-width:1200px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;font-size:13px;letter-spacing:1px;color:#11665e;font-weight:650}h1,h2{font-family:Georgia;margin:10px 0;font-weight:400}h1{font-size:36px}h2{font-size:23px}p{margin:6px 0 16px}section,form,details{background:white;border:1px solid #d8e1df;border-radius:14px;padding:14px 20px;margin-bottom:14px}article{display:grid;grid-template-columns:285px 1fr;gap:16px}aside,div{min-width:0}label{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin:11px 0}input,button,select{font:inherit;color:inherit;border:1px solid #bacbc9;background:white;border-radius:7px;padding:7px}input[type=number],select{width:83px}button,summary{cursor:pointer;font-weight:600}button{font-size:14px;padding:9px 13px}button:hover{filter:brightness(.93);background:#ebf5f3}button.primary{background:#08695f;color:white;border-color:#08695f}canvas{width:100%;height:200px;display:block}.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}input[type=range]{flex:1;min-width:100px;accent-color:#08695f}small,summary{font-size:14px}small{color:#456174}#values,#check{font-variant-numeric:tabular-nums;font-size:14px}#check{line-height:1.8}#play{min-width:78px}#clock{min-width:88px}#pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}#pair canvas{height:152px}#status{color:#a44327}summary{padding:5px 0} @media(max-width:820px){article,#pair{display:block}main{padding:10px}section,form{padding:10px}h1{font-size:29px}}
+textarea,input[type=text]{width:100%;padding:6px;font:14px monospace}#extra label{display:block}#extra{font-size:14px}#mode{width:100%;margin-bottom:10px}hr{border:0;border-top:1px solid #ddd}</style>
+<style>form details{padding:0 10px;margin:8px 0;background:#f1f8f6}summary{padding:10px 0;color:#00665c}input[type=text]{width:123px}textarea{display:block;font:14px monospace}nav a{color:#08695f}#clock{min-width:95px}canvas{height:185px}.tracks{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}.tracks small{font-size:13px}#check{overflow-wrap:anywhere}</style><main><nav><a href="index.html">All examples</a> &nbsp; / &nbsp; <a href="Example_2_5.html">Example 2.5</a> &nbsp; / &nbsp; Simulation</nav><h1>Point control of a heated rod</h1><p>Two point sources regulate the temperatures at two other points. The control and disturbance loads enter with a minus sign, as in the MATLAB example.</p><article><aside><form id=params><h2>Experiment</h2><details><summary>Equation and boundaries</summary><label>Length L<input required name="L" value="1.2" type=number min=0.1 max=10 step=any></label><label>Diffusivity ν<input required name="v" value="1" type=number min=0.001 max=100 step=any></label><label>Reaction a<input required name="a" value="0" type=number min=-50 max=50 step=any></label><small>αz + β∂ₙz = 0. Enter α β. Use 1 0 for fixed, 0 1 for insulated, or k 1 for Robin.</small><label>Left end<input required name="left" value="1 1" type=text></label><label>Right end<input required name="right" value="1 1" type=text></label><label>Initial φ(x)<input required name="phi" value="cos(pi*x/L)" type=text></label><small>Use x, L, pi, sin, cos, exp, abs, sqrt, ^ and explicit *.</small></details><details><summary>Locations and widths</summary><small>Enter center and half-width. Zero width gives a point.</small><label>Control 1<input required name="u1" value="0.2 0" type=text></label><label>Sensor 1<input required name="y1" value="0.4 0" type=text></label><label>Control 2<input required name="u2" value="0.6 0" type=text></label><label>Sensor 2<input required name="y2" value="0.8 0" type=text></label><label>Disturbance<input required name="dist" value="1 0" type=text></label><label>Load multiplier<input required name="sign" value="-1" type=number min=-10 max=10 step=any></label></details><details><summary>Signals</summary><small>Each row gives frequency, sine amplitude and cosine amplitude. For a constant use 0 0 value. Leave blank for zero.</small><label style="display:block">Reference 1<textarea rows=2 name=R0>0 0 0.5
+1 0.25 0</textarea></label><label style="display:block">Reference 2<textarea rows=2 name=R1>0 0 0.25
+2 0.5 0</textarea></label><label style="display:block">Disturbance<textarea rows=2 name=D>0 0 1
+0.5 0.75 0</textarea></label></details><label>Elements<input required name="N" value="192" type=number min=4 max=288 step=1></label><label>Final time<input required name="T" value="20" type=number min=1 max=80 step=any></label><label>Apply control<input name=on type=checkbox checked></label>
+<div class=bar><button class=primary>Compute</button><button type=button id=reset>Book defaults</button></div><small id=status role=status></small></form>
+<section><h2>Numerical checks</h2><div id=check></div></section>
+<button id=save>Download data ↓ CSV</button></aside>
+<div><section><div class=bar><button id=play class=primary>▶ Play</button><input aria-label="Time" id=time type=range min=0 value=0><b id=clock></b><select id=speed aria-label="Playback speed"><option value=.25>¼×<option value=.5>½×<option value=1 selected>1×<option value=2>2×</select></div>
+<h2>Temperature along the rod</h2><small>Blue · controls &nbsp; Green · sensors &nbsp; Red · disturbance</small><canvas id=rod></canvas></section><div class=tracks><section><h2>Tracking · output 1</h2><small style="color:#087353">● Measured output</small> &nbsp; <small style="color:#ba392d">◯ Reference</small><canvas id=track0></canvas><small id=values0></small></section><section><h2>Tracking · output 2</h2><small style="color:#087353">● Measured output</small> &nbsp; <small style="color:#ba392d">◯ Reference</small><canvas id=track1></canvas><small id=values1></small></section></div><small>Blue solid · channel 1 &nbsp; Brown dashed · channel 2</small><div id=pair><section><h2>Tracking error · y − r</h2><canvas id=err></canvas></section><section><h2>Control</h2><canvas id=ctrl></canvas></section></div></div></article><details><summary>Equations and numerical method</summary><p>Linear finite elements solve zₜ = νzₓₓ + az plus the three loads. Each interval has unit integral before scaling. At each frequency the solver inverts the full two-by-two transfer matrix. It evolves the initial transient in the generalized eigenbasis. The largest discrete eigenvalue must be negative.</p></details></main><script>
+const example='2_5',mimo=1,beam=0,flow=0,stringCase=0,ch=mimo?2:1;
+function eig(A){
+ const n=A.length,vec=()=>new Float64Array(n),Q=A.map((_,i)=>{let r=vec();r[i]=1;return r}),e=vec(),d=vec();
+ for(let k=0;k<n-1;k++){
+ let u=A[k].slice(),a=k+1;u.fill(0,0,a);let len=Math.hypot(...u);if(!len)continue;
+ e[k]=u[a]>=0?-len:len;u[a]-=e[k];let norm=Math.hypot(...u);for(let j=a;j<n;j++)u[j]/=norm;
+ let p=vec(),dot=0;
+ for(let i=a;i<n;i++){for(let j=a;j<n;j++)p[i]+=A[i][j]*u[j];dot+=p[i]*u[i]}
+ for(let i=a;i<n;i++)p[i]-=dot*u[i];
+ for(let i=a;i<n;i++)for(let j=a;j<n;j++)A[i][j]-=2*(u[i]*p[j]+p[i]*u[j]);
+ for(let r of Q){let z=0;for(let j=a;j<n;j++)z+=r[j]*u[j];for(let j=a;j<n;j++)r[j]-=2*z*u[j]}
+ }
+ for(let i=0;i<n;i++)d[i]=A[i][i];
+ for(let l=0;l<n;l++)for(let iter=0;;iter++){
+ let m=l;while(m<n-1&&Math.abs(e[m])>2e-16*(Math.abs(d[m])+Math.abs(d[m+1])))m++;
+ if(m===l)break;if(iter>60)throw Error('Eigenvalue iteration failed.');
+ let g=(d[l+1]-d[l])/(2*e[l]);g=d[m]-d[l]+e[l]/(g+(g>=0?1:-1)*Math.hypot(1,g));
+ let s=1,c=1,p=0;
+ for(let i=m-1;i>=l;i--){
+ let f=s*e[i],b=c*e[i],r=Math.hypot(f,g);e[i+1]=r;s=r?f/r:0;c=r?g/r:1;
+ g=d[i+1]-p;r=(d[i]-g)*s+2*c*b;p=s*r;d[i+1]=g+p;g=c*r-b;
+ for(let row of Q){let x=row[i],y=row[i+1];row[i+1]=s*x+c*y;row[i]=c*x-s*y}
+ }
+ d[l]-=p;e[l]=g;e[m]=0
+ }
+ return {Q,d}
+}
+function numbers(str,k){
+ let a=str.trim().split(/[,\s]+/).map(Number);if(a.length!==k||!a.every(Number.isFinite))throw Error('Expected '+k+' numbers per row.');return a
+}
+function expression(str,L){
+ let t=str.match(/\d*\.?\d+(?:[eE][+-]?\d+)?|[a-zA-Z]+|<=|>=|\S/g)||[],i=0;
+ function parse(min=0){
+ let a=t[i++],f;
+ if(a==='-'||a==='+'){let y=parse(4);f=x=>a==='-'?-y(x):y(x)}
+ else if(a==='x')f=x=>x;else if(a==='L')f=()=>L;else if(a==='pi')f=()=>Math.PI;
+ else if(Number.isFinite(+a))f=()=>+a;
+ else if(a==='('||['sin','cos','exp','sqrt','abs'].includes(a)){
+ if(a!=='('&&t[i++]!=='(')throw Error('Missing (');let y=parse();if(t[i++]!==')')throw Error('Missing )');f=a==='('?y:x=>Math[a](y(x))
+ }else throw Error('Check spatial formula near '+(a||'end'));
+ while(true){let o=t[i],p=({'<':1,'>':1,'<=':1,'>=':1,'+':2,'-':2,'*':3,'/':3,'^':4})[o];if(!Number.isInteger(p)||p<min)break;
+ i++;let left=f,right=parse(p+(o==='^'?0:1));f=x=>{let u=left(x),v=right(x);return o==='+'?u+v:o==='-'?u-v:o==='*'?u*v:o==='/'?u/v:o==='^'?u**v:o==='<'?+(u<v):o==='>'?+(u>v):o==='<='?+(u<=v):+(u>=v)}}
+ return f}
+ let f=parse();if(i!==t.length)throw Error('Check multiplication signs in '+str);return f
+}
+
+const $=id=>document.getElementById(id),pi=Math.PI,arr=(n,f)=>Array.from({length:n},(_,k)=>f(k)),zeros=n=>new Float64Array(n),dot=(a,b)=>a.reduce((s,x,k)=>s+x*b[k],0)
+const mul=([a,b],[c,d])=>[a*c-b*d,a*d+b*c],add=([a,b],[c,d])=>[a+c,b+d],scale=([a,b],v)=>[a*v,b*v],sub=(x,y)=>add(x,scale(y,-1)),div=(x,[a,b])=>{let q=a*a+b*b;if(!(q>1e-28))throw Error('Singular response. Check the frequencies and locations.');return scale(mul(x,[a,-b]),1/q)},sum=v=>v.reduce(add,[0,0]),combine=(a,b)=>sum(a.map((v,i)=>mul(v,b[i]))),real=([x,y],c,s)=>x*c-y*s
+function requireOk(x,msg){if(!x)throw Error(msg)}
+function heat(a){
+ let {N:n,L,v,bc}=a,h=L/n,start=+(bc[0][1]===0),end=n-+(bc[1][1]===0),m=end-start+1,vec=()=>zeros(m),diag=vec(),sub=vec(),K=arr(m,vec)
+ for(let j=0;j<m;j++){
+ let k=j+start,edge=k===0||k===n,weight=edge?1:2;
+ sub[j]=j?h/6/diag[j-1]:0;diag[j]=Math.sqrt(weight*h/3-sub[j]**2);
+ K[j][j]=v*weight/h;if(j)K[j][j-1]=K[j-1][j]=-v/h;
+ if(edge){let [x,y]=bc[+(k===n)];K[j][j]+=v*x/y}
+ }
+ if(bc.some(([x,y])=>!x&&!y))throw Error('Each boundary needs a nonzero coefficient.');
+ // M = LLᵀ. Form L⁻¹ K L⁻ᵀ.
+ for(let i=0;i<m;i++)for(let j=0;j<m;j++)K[i][j]=(K[i][j]-(i?sub[i]*K[i-1][j]:0))/diag[i];
+ for(let r of K)for(let j=0;j<m;j++)r[j]=(r[j]-(j?sub[j]*r[j-1]:0))/diag[j];
+ let {Q,d}=eig(K),lambda=a.a-Math.min(...d);
+ if(!(lambda < -Math.max(1e-10,1e-13*Math.max(...d))))throw Error(n+' elements: λmax = '+lambda.toPrecision(6)+'. Stable decay could not be verified.');
+ let modes=Array.from(d,(val,k)=>{
+ let V=new Float64Array(n+1);for(let j=m-1;j>=0;j--)V[start+j]=(Q[j][k]-(j<m-1?sub[j+1]*V[start+j+1]:0))/diag[j];
+ let f=0;for(let j=start;j<=end;j++)f+=a.phi(j*h)*h/6*((j===0||j===n?2:4)*V[j]+(V[j-1]||0)+(V[j+1]||0))
+ let weights=a.loc.map(([p,w])=>{
+ if(!w){let j=Math.min(n-1,Math.floor(p/h)),r=p/h-j;return (1-r)*V[j]+r*V[j+1]}
+ let z=0;for(let j=0;j<n;j++){let lo=Math.max(j*h,p-w),hi=Math.min((j+1)*h,p+w);if(hi>lo){let r=(lo+hi)/(2*h)-j;z+=(hi-lo)/(2*w)*((1-r)*V[j]+r*V[j+1])}}return z})
+ return {V,f,l:val-a.a,B:weights.slice(0,3).map(x=>x*a.sign),C:weights.slice(3)}
+ })
+ for(let k=0;k<3;k++)requireOk(modes.some(o=>Math.abs(o.B[k])>1e-11),'Move the load away from the fixed endpoint.')
+ return {modes,lambda}
+}
+function modal(a){
+ let {N:n}=a,modes,lambda
+ if(mimo)({modes,lambda}=heat(a))
+ else if(beam)modes=arr(n,k=>{let j=k+1,m=1+a.a*j*j;return {l:a.c*j**4/m,g:a.b*j*j/(2*m),B:[2*a.c*j/(pi*m),0],C:[j],V:arr(151,i=>Math.sin(pi*j*i/150)),f:0}})
+ else modes=arr(3*n,k=>{let j=2*(k%n)+1,b=Math.floor(k/n);return {l:a.mu/a.rho*(pi*j/a.width)**2,B:[1,0].map(i=>((i===b?1:0)-1/3)*4/(pi*j*a.rho*a.L)),C:[b===2?-2*a.width*a.scale/(pi*j):0],V:arr(81,i=>Math.sin(pi*j*i/80)),f:0,branch:b}})
+ for(let m of modes){m.terms=[];m.vel=0}
+ let residual=0
+ for(let h of a.freq){
+ let w=h.w
+ let W=modes.map(o=>o.B.map(b=>div([b,0],beam?[o.l-w*w,2*w*o.g]:[o.l,w])))
+ let G=arr(ch,i=>arr(ch+1,j=>sum(modes.map((o,k)=>scale(beam?mul([0,w],W[k][j]):W[k][j],o.C[i])))))
+ let rhs=h.r.map((r,i)=>sub(r,mul(G[i][ch],h.d)))
+ let u=arr(ch,()=>[0,0])
+ if(a.on){
+ if(mimo){
+ let [[p,q],[r,s]]=G,det=sub(mul(p,s),mul(q,r))
+ requireOk(Math.hypot(...det)>1e-10*Math.max(...[p,q,r,s].map(x=>Math.hypot(...x)))**2,'The two channels are nearly dependent. Separate the sensors and the controls.')
+ u=[div(sub(mul(s,rhs[0]),mul(q,rhs[1])),det),div(sub(mul(p,rhs[1]),mul(r,rhs[0])),det)]
+ }else u=[div(rhs[0],G[0][0])]
+ h.r.forEach((r,i)=>residual=Math.max(residual,Math.hypot(...sub(combine(G[i],[...u,h.d]),r))))
+ }
+ h.u=u
+ modes.forEach((o,k)=>{let z=combine(W[k],[...u,h.d]);o.terms.push(z);o.f-=z[0];o.vel+=w*z[1]})
+ }
+ return {lambda,residual,frame(t,tr){
+ let y=arr(ch,()=>0),profiles=arr(flow?3:1,()=>zeros(modes[0].V.length))
+ for(let o of modes){
+ let z=o.f*Math.exp(-o.l*t),vel=0
+ if(beam){
+ let g=o.g,r=Math.sqrt(Math.abs(o.l-g*g)),E=Math.exp(-g*t),P,Q
+ if(r<1e-8){P=E;Q=t*E}else if(o.l>g*g){P=E*Math.cos(r*t);Q=E*Math.sin(r*t)/r}else{let A=Math.exp(-o.l*t/(g+r)),B=Math.exp(-(g+r)*t);P=(A+B)/2;Q=(A-B)/(2*r)}
+ z=o.f*P+(o.vel+g*o.f)*Q;vel=o.vel*P-(o.l*o.f+g*o.vel)*Q
+ }
+ for(let j=0;j<tr.length;j++){let [x,b]=o.terms[j],[c,s]=tr[j];z+=x*c-b*s;if(beam)vel-=a.freq[j].w*(x*s+b*c)}
+ for(let j=0;j<ch;j++)y[j]+=o.C[j]*(beam?vel:z)
+ let p=profiles[o.branch||0];for(let j=0;j<p.length;j++)p[j]+=o.V[j]*z
+ }
+ return {profiles,y}
+ }}
+}
+// String with attached mass. Propagate its transient using exp(A dt).
+function stringModel(a){
+ let n=a.N,h=pi/n,m=arr(n,j=>j?h:h/2+a.mass),d=arr(n,j=>a.beta*(j?h:h/2+1)),k=arr(n,j=>(1+a.stiff*((j+.5)*h)**2)/h)
+ let N=2*n,A=arr(N,()=>zeros(N)),e=zeros(N),slope=x=>(-3*x[0]+4*x[1]-x[2])/(2*h)
+ for(let i=0;i<n;i++){let row=A[n+i];A[i][n+i]=1;row[i]=-((k[i-1]||0)+k[i])/m[i];row[n+i]=-d[i]/m[i];if(i)row[i-1]=k[i-1]/m[i];if(i<n-1)row[i+1]=k[i]/m[i]}
+ for(let r of a.freq){
+ let w=r.w,t=[],b=[]
+ for(let i=0;i<n;i++){
+ let v=add([(k[i-1]||0)+k[i]-w*w*m[i],w*d[i]],i?scale(t[i-1],k[i-1]):[0,0])
+ t.push(div([-k[i],0],v));b.push(div(i?scale(b[i-1],k[i-1]):[1,0],v))
+ }
+ for(let i=n-2;i>=0;i--)b[i]=sub(b[i],mul(t[i],b[i+1]))
+ let G=[0,1].map(j=>slope(b.map(z=>z[j])))
+ r.u=[a.on?div(r.r[0],G):[0,0]];r.z=b.map((v,i)=>{let z=mul(v,r.u[0]);e[i]-=z[0];e[i+n]+=w*z[1];return z})
+ }
+ let dt=a.T/a.steps,pow=Math.max(0,Math.ceil(Math.log2(dt*Math.max(...A.map(row=>row.reduce((s,x)=>s+Math.abs(x),0))))))
+ let I=()=>arr(N,i=>{let v=zeros(N);v[i]=1;return v}),E=I(),term=I()
+ function times(B,C,f){return B.map(row=>{let v=zeros(N);for(let i=0;i<N;i++){let x=f*row[i];if(!x)continue;let y=C[i];for(let j=0;j<N;j++)v[j]+=x*y[j]}return v})}
+ for(let r=1;r<=16;r++){term=times(A,term,dt/2**pow/r);for(let i=0;i<N;i++)for(let j=0;j<N;j++)E[i][j]+=term[i][j]}
+ for(let r=0;r<pow;r++)E=times(E,E,1)
+ return {frame(t,tr){let z=zeros(n+1);for(let i=0;i<n;i++){z[i]=e[i];a.freq.forEach((r,j)=>z[i]+=real(r.z[i],...tr[j]))}
+ e=E.map(row=>dot(row,e));return {profiles:[z],y:[slope(z)]}}}
+}
+function calculate(){
+ let form=$('params'),a=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,+v])),val=k=>form.elements[k].value.trim()
+ a.on=form.elements.on.checked
+ if(mimo){
+ a.bc=['left','right'].map(k=>numbers(val(k),2));a.phi=expression(val('phi'),a.L)
+ a.loc=['u1','u2','dist','y1','y2'].map(k=>numbers(val(k),2))
+ for(let [x,w] of a.loc)requireOk(w>=0&&x>=w&&x+w<=a.L,'Each interval must lie inside the rod.')
+ }
+ let F=new Map()
+ for(let i=0;i<=ch;i++){
+ let name=i===ch?'D':'R'+i;if(!form.elements[name])continue
+ for(let line of val(name).split(/[;\n]/).filter(s=>s.trim())){
+ let [w,s,c]=numbers(line,3);requireOk(w>=0&&w<=40&&(!w?!s:true),'Use ω between 0 and 40. For constants enter 0 0 value.')
+ let r=F.get(w)||{w,r:arr(ch,()=>[0,0]),d:[0,0]}
+ if(i===ch)r.d=add(r.d,[c,-s]);else r.r[i]=add(r.r[i],[c,-s]);F.set(w,r)
+ }}
+ a.freq=[...F.values()].filter(h=>[...h.r,h.d].some(x=>x[0]||x[1]))
+ requireOk(a.freq.length<=16,'Use at most 16 frequencies.')
+ if(beam)requireOk(!a.freq.some(h=>!h.w&&a.on),'A steady torque cannot produce a nonzero steady angular velocity.')
+ a.steps=Math.max(mimo?1600:500,Math.ceil(a.T*Math.max(0,...F.keys())*50/(2*pi)))
+ let M=stringCase?stringModel(a):modal(a),rows=[],z=[],lo=0,hi=0
+ for(let j=0;j<=a.steps;j++){
+ let t=a.T*j/a.steps,tr=a.freq.map(h=>[Math.cos(h.w*t),Math.sin(h.w*t)]),{profiles,y}=M.frame(t,tr)
+ let get=f=>a.freq.reduce((s,h,k)=>s+real(f(h),...tr[k]),0)
+ let row=[t];for(let k=0;k<ch;k++){let r=get(h=>h.r[k]);row.push(r,y[k],y[k]-r,get(h=>h.u[k]))}row.push(get(h=>h.d))
+ rows.push(row);z.push(profiles);for(let p of profiles){lo=Math.min(lo,...p);hi=Math.max(hi,...p)}
+ requireOk(row.every(Number.isFinite)&&Number.isFinite(hi+lo),'Check parameter values. Computation exceeded numerical range.')
+ }
+ return {...a,z,rows,lo,hi,lambda:M.lambda,residual:M.residual}
+}
+
+const green='#087353',red='#c44336',blue='#245a92',colors=[blue,'#9a4c20','#7454ae']
+let data,i=0,frame,playing=false
+function plot(id,lines,lo,hi,xmax,track=false){
+ let el=$(id),W=el.clientWidth,H=el.clientHeight,L=62,R=W-19,B=H-28,c=el.getContext('2d'),ratio=devicePixelRatio||1
+ el.width=W*ratio;el.height=H*ratio;c.scale(ratio,ratio)
+ let pad=(hi-lo||1)*.1;hi+=pad;lo-=pad
+ let X=x=>L+x*(R-L)/xmax,Y=y=>B-(B-12)*(y-lo)/(hi-lo)
+ function line(x,y,u,v,col){c.strokeStyle=col;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+ c.font='12px system-ui';c.fillStyle='#405b6b';c.textAlign='right'
+ for(let j=0;j<=4;j++){let y=lo+(hi-lo)*j/4;line(L,Y(y),R,Y(y),'#dde5e6');c.fillText(+y.toPrecision(3),L-6,Y(y)+4)}
+ line(L,Y(0),R,Y(0),'#91a8ad');c.textAlign='center'
+ for(let j=0;j<=4;j++){let x=xmax*j/4;c.fillText(+x.toFixed(3),X(x),B+16)}
+ c.fillText(id==='rod'?'x':'t',20,B+16)
+ if(id==='rod'&&mimo)data.loc.forEach(([x,w],j)=>{let col=j<2?blue:j===2?red:green;c.fillStyle=col;c.globalAlpha=.13;c.fillRect(X(x-w)-1,12,X(x+w)-X(x-w)+2,B-12);c.globalAlpha=1;c.fillText(['u₁','u₂','d','y₁','y₂'][j],X(x),11)})
+ if(id!=='rod')line(X(data.rows[i][0]),12,X(data.rows[i][0]),B,'#758d95')
+ lines.forEach(([p,color,dash])=>{c.strokeStyle=color;c.lineWidth=2;c.setLineDash(dash?[6,4]:[]);c.beginPath();p.forEach((v,j)=>c.lineTo(X(xmax*j/(p.length-1)),Y(v)));c.stroke()})
+ c.setLineDash([])
+ if(track)lines.forEach(([p,col],j)=>{c.fillStyle=c.strokeStyle=col;c.beginPath();c.arc(X(data.rows[i][0]),Y(p[i]),j?7:4,0,2*pi);j?c.stroke():c.fill()})
+}
+function draw(){
+ let {rows,z,T,lo,hi}=data
+ $('clock').textContent='t = '+rows[i][0].toFixed(3);$('time').value=i
+ plot('rod',z[i].map((p,k)=>[p,colors[k]]),lo,hi,mimo?data.L:flow?1:pi)
+ let series=k=>rows.map(r=>r[k])
+ let timePlot=(id,lines,track=false)=>{let p=lines.flatMap(l=>l[0]);plot(id,lines,Math.min(0,...p),Math.max(0,...p),T,track)}
+ for(let j=0;j<ch;j++){let k=1+4*j;timePlot('track'+j,[[series(k+1),green],[series(k),red,true]],true)
+ $('values'+j).textContent='Output '+rows[i][k+1].toFixed(5)+'  ·  Target '+rows[i][k].toFixed(5)+'  ·  Error '+rows[i][k+2].toExponential(3)}
+ for(let [id,k] of [['err',3],['ctrl',4]])timePlot(id,arr(ch,j=>[series(k+4*j),colors[j],j===1]))
+}
+function pause(){playing=false;cancelAnimationFrame(frame);$('play').textContent='▶ Play'}
+function run(){
+ pause()
+ try{
+ let d=calculate();data=d;i=0;$('time').max=d.steps
+ let msg=d.on?'Control on':'Control off'
+ if(mimo)msg+='<br>Largest eigenvalue '+d.lambda.toPrecision(6)
+ for(let j=0;j<ch;j++){let k=3+j*4;msg+='<hr>Output '+(j+1)+' · final error<br>'+d.rows[d.steps][k].toExponential(5)+'<br>Peak |error| after t = '+ +(d.T/2).toFixed(3)+'<br>'+Math.max(...d.rows.slice(Math.ceil(d.steps/2)).map(r=>Math.abs(r[k]))).toExponential(5)}
+ $('check').innerHTML=msg;$('status').textContent='';draw()
+ }catch(e){$('status').textContent=e.message+' Previous plots retained.'}
+}
+$('play').onclick=()=>{if(playing)return pause();if(i===data.steps)i=0;playing=true;$('play').textContent='Ⅱ Pause';let last=performance.now(),pos=i;
+ function tick(now){pos+=(now-last)*+$('speed').value*data.steps/data.T/1000;last=now;i=Math.min(data.steps,Math.floor(pos));draw();if(i===data.steps)pause();else frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)}
+$('time').oninput=e=>{pause();i=+e.target.value;draw()}
+for(let el of document.querySelectorAll('canvas:not(#rod)'))el.onclick=e=>{pause();i=Math.round(data.steps*Math.max(0,Math.min(1,(e.offsetX-62)/(el.clientWidth-81))));draw()}
+$('params').oninput=()=>{$('status').textContent='Press Compute to update plots and data.'}
+$('params').onsubmit=e=>{e.preventDefault();run()}
+$('reset').onclick=()=>{HTMLFormElement.prototype.reset.call($('params'));run()}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([(mimo?'t,r1,y1,e1,u1,r2,y2,e2,u2,d':'t,r,y,e,u,d')+'\n'+data.rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download='Example_'+example+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+window.onresize=draw;run()
+</script></html>
