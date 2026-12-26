@@ -1,0 +1,224 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Maxwell waves across the ground • Sommerfeld</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f2;color:#153447;font:18px/1.55 Georgia,serif}main,nav div{max-width:1100px;margin:auto;padding:0 20px}nav{background:#102c3a;padding:14px 0;font:15px Arial}nav a{color:#d3f5eb;text-decoration:none}nav span{float:right;color:#fff}h1,h2{line-height:1.14;font-weight:normal;margin:22px 0 10px}h1{font-size:clamp(30px,4vw,47px)}p{max-width:850px;margin:10px 0 16px}label,button,select,.small,output,summary{font:15px/1.35 Arial,sans-serif}button,select{border:1px solid #96abae;border-radius:6px;padding:9px;color:inherit;background:white;cursor:pointer}button{background:#116461;color:white;border-color:#116461;min-width:84px}button:hover{background:#164458}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}#clock{flex:1;min-width:110px;accent-color:#12655d}#view{width:100%;display:block;border-radius:10px;touch-action:pan-y;cursor:grab}#message{font-size:16px;margin:6px 0}article{max-width:860px;margin:30px auto 80px}details{border-top:1px solid #bdcbc8;padding:15px 0}summary{font-weight:bold;cursor:pointer}a{color:#10645e}output{font-variant-numeric:tabular-nums}#status{color:#3d6367}code{font-size:.86em} @media(max-width:640px){nav span{display:none}main{padding:0 10px}.row{gap:6px}label,select,button{font-size:14px}#clock{order:5;flex-basis:100%}#view{border-radius:5px}}
+</style>
+<nav><div><a href="waves.html">← Wave guide</a><span>MAXWELL’S EQUATIONS &nbsp; / &nbsp; NUMERICAL STUDY</span></div></nav>
+<main><h1>What happens when a pulse meets the ground?</h1>
+<p>Start with a localized field and let it evolve freely. Drag the 3D view to turn the field. The second view cuts straight through the center of the experiment.</p>
+<div class="row"><label>Initial field &nbsp;<select id="preset"><option>Pulse in air</option><option>Buried pulse</option><option>Three overlapping fields</option><option>Pulse with two charge clouds</option><option>Static field in air</option><option>Relaxing field in soil</option></select></label>
+<label>Conductivity σ &nbsp;<select id="cond"><option>0</option><option>0.2</option><option selected>1</option><option>2</option></select></label>
+<label><input id="cut" type="checkbox" checked> Cut away front half</label></div>
+<canvas width="1100" height="560" id="view" aria-label="Rotatable projection of electromagnetic energy, central slice and energy budget"></canvas>
+<div class="row"><button id="play">Pause</button><button id="reset">Restart</button><input id="clock" aria-label="Time" type="range" min="0" max="48" value="0"><output id="time">t = 0.0</output><select aria-label="Playback speed" id="speed"><option value="2">Slow</option><option value="4" selected>Normal</option><option value="8">Fast</option></select></div>
+<div class="small" id="status" role="status"></div>
+<p id="message"></p>
+<article><h2>Reading the two views</h2>
+<p>The horizontal plane is the ground. Blue shows field energy in air and amber shows field energy below ground. The 3D image displays the brightest depth-shaded sample along each line of sight. The second image shows the fixed plane x₂ = 0. Both use a compressed brightness scale, fixed throughout each run, so weak fields remain visible. Color does not indicate a sign or a direction of flow.</p>
+<p>The three numbers use the <em>whole</em> computational volume, even in cutaway view. The first two measure stored field energy. The third accumulates the energy converted to heat by conduction. A region can gain energy while a wave enters it. In the absence of external work the total field energy decreases at the rate ∫<sub>soil</sub> σ|E|² dx.</p>
+<h2>From a starting field to a wave</h2>
+<p>A compact initial field has finite energy. Once released, it needs no continuing transmitter. A changing magnetic field generates an electric field and conversely. Some of the arriving wave reflects into the air, some enters the lower medium, and currents there dissipate energy. Compare σ = 1 with σ = 0. Even at zero conductivity the different permittivities cause reflection.</p>
+<p>An ideal point dipole is a useful mathematical source. Its singular self-field generally lies outside the finite-energy space used for this initial-value problem. These examples begin with compact, continuously differentiable profiles of nonzero width.</p>
+<h2>How this relates to the spectral solution</h2>
+<p>The <a href="spectral.html">surface and AH contributions</a> select individual branches. This experiment advances all six field components together. An initial field can excite several parts of the solution. Their presence and size depend on the data. A bright patch near the plane alone cannot identify a Zenneck wave or an AH wave.</p>
+<p>At positive conductivity the last two examples isolate static and charge-relaxation fields. The other views do not separate the propagating, surface and AH contributions. In particular, the plotted energy includes interference. The spectral representation can require grouping terms for general finite-energy data.</p>
+<details><summary>Equations, units and numerical boundaries</summary>
+<p>In dimensionless variables, ε E<sub>t</sub> = curl H − σ E and H<sub>t</sub> = −curl E. Here μ = 1 everywhere. Above ground ε = 1 and σ = 0. Below ground ε = 3, with adjustable σ. The lossless speeds are 1 and 1/√3. The model has no terrain, dispersion of material parameters, antenna forcing or Earth curvature.</p>
+<p>A three-dimensional staggered Yee grid uses 88³ cells, spacing 1 and time step 0.5. The plane passes through tangential electric edges with half-cell averages of ε and σ. Centered conduction and a half-step magnetic start give the specified fields at time zero. Periodic boundaries approximate open space for this short experiment only. The guard region reports the largest fraction of initial energy present in the outer three cell layers. Small values do not prove absence of numerical dispersion or boundary error.</p>
+<p>The budget uses the discrete invariant ∑(ε|Eⁿ|² + Hⁿ⁻½ · Hⁿ⁺½)/2 and cumulative midpoint Joule loss ∑ Δt σ |(Eⁿ⁺¹ + Eⁿ)/2|². Interface samples are split by material volume. Images use the positive density with time-centered H and neighboring staggered samples grouped by cell index. Small differences in placement are of order one cell. Brightness is derived from the square root of density relative to the initial peak, quantized to 8 bits and displayed with a logarithmic stretch.</p></details>
+<details><summary>How much do the grid and interface matter?</summary>
+<p>For σ = 1 at t = 24 the pulse in air gave 23.82% heat on the displayed grid and 23.55% on a 132³ grid with spacing 2/3 and time step 1/3. For the buried pulse the same comparison gave 99.37% and 98.95%. For the pulse in air the fraction still stored below ground changed from 3.76% to 2.19%. The pulse has a finite width and the grid resolves it only approximately. The energy budget checks conservation, not accuracy of the individual waves.</p>
+<p>The colored views show a central window. The 3D view is a projection and may conceal structures behind brighter ones. For quantitative comparisons use the totals, which include all cells. The different examples are normalized separately.</p></details>
+<details><summary>Initial data and how to change them</summary>
+<p>Write B<sub>R</sub>(x;a) = max(1 − |x−a|²/R², 0)⁵. The code forms H = curl A and E = ε⁻¹ curl B + grad φ with staggered differences. Here A and B are auxiliary vector potentials. Their curls enforce divergence constraints. The gradient terms prescribe charge through div(εE). No magnetic charges are introduced.</p>
+<div id="data"></div>
+<p>To make other finite-energy examples, edit <code>potential</code>, <code>magneticPotential</code> and <code>phi</code> in a copy of this HTML file. They specify A, B and φ. Keep support away from the exterior and respect tangential continuity at the interface. The presets avoid jumps by using potentials supported separately in each medium or a smooth magnetic field across the plane. A general field crossing the boundary requires checking the transmission conditions. Each run must have positive initial energy.</p></details>
+<p class="small">New numerical illustration for the Schulenberger retrospective. The calculations run locally in your browser. No data are uploaded.</p></article></main>
+<script>
+// Yee lattice. Unit spacing, z=0 through a plane of tangential E edges.
+// E at n, H at n-1/2. The centered start prescribes both E,H at t=0.
+function experiment(mode,conduct,N=88,dt=.5,scale=1){
+const S=N*N,L=N*S, arr=()=>new Float32Array(L), [ex,ey,ez,hx,hy,hz,ax,ay,az,p]=Array.from({length:10},arr)
+const eps=[],sig=[],vert=[],sv=[],z0=N/2
+for(let k=0;k<N;k++){
+ let g=k<z0?1:k===z0?.5:0
+ eps.push(1+2*g);sig.push(conduct*g);vert.push(k<z0?3:1);sv.push(k<z0?conduct:0)
+}
+// Edit these compact potentials to prescribe other data.
+// Coordinates in coarse cells. A makes H=curl A, B makes D=curl B.
+// phi contributes grad phi to E, allowing a charge distribution.
+function bump(x,y,z,R){let q=1-(x*x+y*y+z*z)/(R*R);return q>0?q**5:0}
+function potential(x,y,z,j){
+ let air=bump(x,y,z-11,10),earth=bump(x,y,z+10,9)
+ if(mode===0)return j===0?air:0
+ if(mode===1)return j===1?earth:0
+ if(mode===2)return j===0?bump(x+6,y,z-10,9):j===2?.7*bump(x-6,y+2,z+8,8):0
+ return 0
+}
+function magneticPotential(x,y,z,j){
+ if(mode===2)return j===1?1.5*bump(x-6,y-1,z-6,9):0
+ if(mode===3)return j===1?bump(x,y,z-10,9):0
+ return 0
+}
+function phi(x,y,z){
+ let a=bump(x+7,y,z-10,9),b=bump(x-7,y,z+9,8)
+ return mode===3?.85*a+.53*b:mode===4?a:mode===5?b:0
+}
+function fill(f,face){
+ for(let k=0;k<N;k++)for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+ let l=k*S+j*N+i,x=(i-z0)/scale,y=(j-z0)/scale,z=(k-z0)/scale,h=.5/scale
+ ax[l]=f(x+(face?0:h),y+(face?h:0),z+(face?h:0),0)
+ ay[l]=f(x+(face?h:0),y+(face?0:h),z+(face?h:0),1)
+ az[l]=f(x+(face?h:0),y+(face?h:0),z+(face?0:h),2)
+ if(!face)p[l]=phi(x,y,z)
+ }}
+fill(potential,false)
+for(let l=0;l<L-S;l++){
+ hx[l]=az[l+N]-az[l]-ay[l+S]+ay[l]
+ hy[l]=ax[l+S]-ax[l]-az[l+1]+az[l]
+ hz[l]=ay[l+1]-ay[l]-ax[l+N]+ax[l]
+}
+fill(magneticPotential,true)
+for(let l=S;l<L-S;l++){
+ let k=Math.floor(l/S)
+ ex[l]=(az[l]-az[l-N]-ay[l]+ay[l-S])/eps[k]+p[l+1]-p[l]
+ ey[l]=(ax[l]-ax[l-S]-az[l]+az[l-1])/eps[k]+p[l+N]-p[l]
+ ez[l]=(ay[l]-ay[l-1]-ax[l]+ax[l-N])/vert[k]+p[l+S]-p[l]
+}
+let heat=0,start=0,peak=0,edge=0
+function step(n,save=true){
+ let air=0,soil=0,outer=0,vol=save?new Uint8Array(L):null
+ for(let k=0;k<N;k++){
+ let kp=k===N-1?S-L:S,a=eps[k],b=vert[k],up=0,dn=0
+ for(let j=0;j<N;j++){
+ let jp=j===N-1?N-S:N
+ for(let i=0,l=k*S+j*N;i<N;i++,l++){
+ let ip=i===N-1?1-N:1
+ let x=hx[l],y=hy[l],z=hz[l],dx=dt*(ez[l+jp]-ez[l]-ey[l+kp]+ey[l]),dy=dt*(ex[l+kp]-ex[l]-ez[l+ip]+ez[l]),dz=dt*(ey[l+ip]-ey[l]-ex[l+jp]+ex[l])
+ if(n===0){x+=dx/2;y+=dy/2;z+=dz/2}
+ hx[l]=x-dx;hy[l]=y-dy;hz[l]=z-dz
+ let t=ex[l]**2+ey[l]**2,v=ez[l]**2,h=x*hx[l]+y*hy[l],w=z*hz[l],u=a*t+b*v+h+w
+ if(k===z0){up+=.5*(t+w)+v+h;dn+=1.5*t+.5*w}
+ else if(k<z0)dn+=u;else up+=u
+ let density=a*t+b*v+(x-dx/2)**2+(y-dy/2)**2+(z-dz/2)**2
+ if(n===0)peak=Math.max(peak,density)
+ if(i<3||j<3||k<3||i>=N-3||j>=N-3||k>=N-3)outer+=density
+ if(save)ax[l]=density
+ }}
+ air+=up;soil+=dn
+ }
+ if(!n)start=air+soil
+ if(save)for(let l=0;l<L;l++)vol[l]=Math.min(255,Math.round(255*Math.sqrt(ax[l]/peak)))
+ edge=Math.max(edge,outer/start)
+ let result={air:air/start,soil:soil/start,heat:heat/start,err:Math.abs(air+soil+heat-start)/start,edge,vol,t:n*dt/scale}
+ for(let k=0;k<N;k++){
+ let km=k? -S:L-S,a=eps[k],b=vert[k],s=sig[k],v=sv[k],f=dt/(a+dt*s/2),g=dt/(b+dt*v/2)
+ for(let j=0;j<N;j++){
+ let jm=j?-N:S-N
+ for(let i=0,l=k*S+j*N;i<N;i++,l++){
+ let im=i?-1:N-1,x=ex[l],y=ey[l],z=ez[l]
+ ex[l]=x+f*(hz[l]-hz[l+jm]-hy[l]+hy[l+km]-s*x)
+ ey[l]=y+f*(hx[l]-hx[l+km]-hz[l]+hz[l+im]-s*y)
+ ez[l]=z+g*(hy[l]-hy[l+im]-hx[l]+hx[l+jm]-v*z)
+ heat+=dt*.5*(s*((ex[l]+x)**2+(ey[l]+y)**2)+v*(ez[l]+z)**2)
+ }}}
+ return result
+}
+return step
+}
+
+const $=s=>document.getElementById(s),cv=$('view'),c=cv.getContext('2d'),N=88,S=N*N
+const info=[
+['Watch the lower part of the expanding pulse reach the interface. Try σ = 0 to see the transmitted wave more clearly.','A₁ = B₁₀ centered at (0,0,11).'],
+['The pulse starts underground. Compare σ = 1 and 0.2 to see how much of it reaches air.','A₂ = B₉ centered at (0,0,−10).'],
+['Two magnetic curls and an electric curl interact. Rotate the view to see the asymmetry.','A₁ = B₉ at (−6,0,10), A₃ = 0.7 B₈ at (6,−2,−8) and B₂ = 1.5 B₉ at (6,1,6).'],
+['A radiating field accompanies two charge distributions. One persists above ground while the other relaxes below.','B₂ = B₉ at (0,0,10), φ = 0.85 B₉ at (−7,0,10) + 0.53 B₈ at (7,0,−9).'],
+['A curl-free electric field in air remains still. Its charge distribution supports a static field.','φ = B₉ at (−7,0,10).'],
+['The curl-free field below ground decays in place for σ > 0. This is charge relaxation, distinct from John’s AH wave.','φ = B₈ at (7,0,−9).']]
+$('data').innerHTML=info.map((v,i)=>'<p><b>'+$('preset').options[i].text+'</b> — '+v[1]+'</p>').join('')
+let frames=[],n=0,run=true,serial=0,angle=.55,anchor=null,last=0
+const off=document.createElement('canvas');off.width=off.height=400
+const ctx=off.getContext('2d'),im=ctx.createImageData(400,400),buf=new Float32Array(400*400)
+const air='#75dafa',soil='#ffb56f',white='#ebf4f5',mint='#8bdfb1'
+function label(s,x,y,size=16,col=white,align='left'){c.fillStyle=col;c.font=size+'px Arial';c.textAlign=align;c.fillText(s,x,y)}
+function line(x,y,X,Y,color){c.strokeStyle=color;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()}
+function paint(){
+let f=frames[n];if(!f)return
+let mobile=innerWidth<680,W=mobile?620:1100,H=mobile?1000:560
+if(cv.width!==W){cv.width=W;cv.height=H}
+c.fillStyle='#091f30';c.fillRect(0,0,W,H)
+let v=f.vol,cs=Math.cos(angle),sn=Math.sin(angle),cut=$('cut').checked
+function project(slice){
+buf.fill(0)
+for(let j=slice?44:5;j<(slice?45:84);j++)for(let i=5;i<84;i++){
+let x=i-44,y=j-44,d=x*sn+y*cs;if(!slice&&cut&&d<-.01)continue
+let X=Math.round(200+5*(slice?x:x*cs-y*sn)),Y=200-(slice?0:1.65*d)
+for(let k=5,l=i+j*N+5*S;k<84;k++,l+=S){
+let a=v[l];if(!a)continue
+let pos=X+400*Math.round(Y-(k-44)*(slice?5:4.72))
+if(X<3||X>396||pos<1200||pos>=158800)continue;let power=a*(slice?1:1-.008*d)
+for(let q=-2;q<=2;q++)for(let h=-2;h<=2;h++){
+let t=pos+q*400+h,b=power*(slice?1:1-.052*(q*q+h*h))
+if(b>Math.abs(buf[t]))buf[t]=k>=44?b:-b
+}
+}}
+for(let i=0;i<buf.length;i++){
+let b=buf[i],w=Math.log1p(Math.abs(b)*.16)/3.7,ii=i*4
+im.data[ii]=Math.min(255,w*(b>0?80:280)+Math.max(0,w-.75)*330)
+im.data[ii+1]=w*(b>0?214:149);im.data[ii+2]=w*(b>0?270:64)+Math.max(0,w-.78)*260;im.data[ii+3]=255
+}
+ctx.putImageData(im,0,0);c.globalCompositeOperation='lighter';c.drawImage(off,slice?606:53,40,400,400);c.globalCompositeOperation='source-over'
+}
+label('01    /    '+(cut?'3D CUTAWAY':'3D FULL VOLUME'),26,32,17,air)
+label('t = '+f.t.toFixed(1),545,32,20,white,'right')
+for(let i=-4;i<=4;i++){let w=Math.sqrt(16-i*i)*43;line(253-w,240+i*14,253+w,240+i*14,'#254555');line(253+i*43,240-w*.33,253+i*43,240+w*.33,'#254555')}
+c.strokeStyle='#487482';c.beginPath();c.ellipse(253,240,172,57,0,0,7);c.stroke()
+paintAxis()
+function paintAxis(){for(let [a,b,s] of [[cs,sn,'x₁'],[-sn,cs,'x₂']]){line(253,240,253+172*a,240-57*b,'#527784');label(s,253+195*a,245-69*b,17,'#aecbd5','center')}}
+project(false)
+label('Air',520,155,18,air,'right');label('Soil',520,325,18,soil,'right')
+if(mobile){c.save();c.translate(-510,412)}else line(555,22,555,422,'#365465')
+label('02    /    CENTRAL SLICE',593,32,17,air)
+project(true)
+line(605,240,1007,240,'#8db0b9')
+for(let v of [-30,-15,0,15,30]){label(v,1029,245-5*v,14,'#b3c9d1','center');label(v,806+5*v,434,14,'#b3c9d1','center')}
+label('x₃',1030,66,16,white,'center');label('x₁',1004,434)
+if(mobile)c.restore()
+let y=H-92
+let x=26;for(let [s,u,color,i] of [['Air',f.air,air,0],['Soil',f.soil,soil,1],['Heat',f.heat,mint,2]]){
+let w=(W-52)*Math.max(0,u);c.fillStyle=color;c.fillRect(x,y,w,8);x+=w
+label(s+'   '+(100*Math.max(0,u)).toFixed(2)+'%',26+i*(W-30)/3,y+51,mobile?20:23,color)
+}
+$('time').textContent='t = '+f.t.toFixed(1);$('clock').value=n
+}
+function toggle(b){run=b;$('play').textContent=b?'Pause':n===48?'Replay':'Play'}
+function conductivityNote(mode){
+if(+$('cond').value===0)return 'Both media are lossless. No energy becomes heat. The two curl-free fields remain static in this limit.'
+return info[mode][0]
+}
+function begin(){
+ const id=++serial,mode=$('preset').selectedIndex
+ frames=[];n=0;toggle(true);$('message').textContent=(conductivityNote(mode));$('status').textContent='Preparing fields…';$('clock').max=0
+ let step=experiment(mode,+$('cond').value),err=0
+ function next(){
+ if(id!==serial)return
+ let r=step(frames.length);frames.push(r);err=Math.max(err,r.err);$('clock').max=frames.length-1
+ if(frames.length===1)paint()
+ $('status').textContent=frames.length<49?'Computing in this browser  ·  '+frames.length+' / 49 frames':'49 frames ready   ·   Largest energy balance error '+err.toExponential(1)+'   ·   Outer layer peak '+(100*r.edge).toFixed(3)+'% of initial energy'
+ if(frames.length<49)setTimeout(next,1)
+ }
+ next()
+}
+function tick(t){
+ if(run&&t-last>=1000/Number($('speed').value)&&n+1<frames.length){n++;paint();last=t;if(n===48)toggle(false)}
+ requestAnimationFrame(tick)
+}
+$('clock').oninput=e=>{n=+e.target.value;toggle(false);paint()}
+$('play').onclick=()=>{if(n===48)n=0;toggle(!run);paint()}
+$('reset').onclick=()=>{n=0;toggle(true);paint()}
+$('cond').onchange=$('preset').onchange=begin;$('cut').onchange=paint
+cv.onpointerdown=e=>{anchor=e.clientX;cv.setPointerCapture(e.pointerId)}
+cv.onpointermove=e=>{if(anchor!==null){angle+=(e.clientX-anchor)*.015;anchor=e.clientX;paint()}}
+cv.onpointerup=cv.onpointercancel=()=>anchor=null
+window.onresize=paint
+begin();requestAnimationFrame(tick)
+</script></html>

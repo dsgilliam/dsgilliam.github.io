@@ -1,0 +1,64 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Two surface waves • A guide to the Maxwell simulations</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:990px;padding:24px 16px 65px;color:#163549;background:#faf8f2;font:19px/1.45 Georgia,serif}h1,h2{font-weight:400;line-height:1.14;margin:15px 0}h1{font-size:clamp(31px,5vw,46px)}header,button,output,.key,nav,summary{font:16px/1.45 Arial,sans-serif}header{color:#13655f;letter-spacing:.12em}nav{display:flex;flex-wrap:wrap;gap:10px}a{color:#12645e}nav a,button{padding:8px 15px;color:white;background:#11635f;border:0;border-radius:6px;cursor:pointer;text-decoration:none}nav a:hover,button:hover{background:#144156}p{margin:12px 0}canvas{width:100%;display:block;border-radius:10px;background:#081c2b}.bar{display:flex;gap:12px;align-items:center;margin:12px 0;flex-wrap:wrap}input{flex:1;min-width:90px;accent-color:#11635f}output{min-width:68px}details{margin:22px 0;padding:16px 0;border-top:1px solid #aac1bd}summary{cursor:pointer;font-weight:bold}strong{color:#11635f}@media(max-width:540px){input{order:5;flex-basis:100%}}
+</style>
+<header>SOMMERFELD &nbsp; / &nbsp; START HERE</header>
+<h1>Two surface waves, one stretch of ground</h1>
+<p>Imagine a row of receivers just above the ground. Each curve shows their readings of the vertical electric field E₃ at one instant. <b>All three rows use the same horizontal positions.</b> The dashed line marks the same receiver at x₁ = 0.</p>
+<div class=bar><button id=play>Play</button><button id=home>Start over</button><input id=slider type=range min=0 max=240 value=0 aria-label="Time"><output id=time></output></div>
+<canvas id=plot width=960 height=532 aria-label="Right-moving and left-moving surface packets on aligned axes, followed by their signed sum"></canvas>
+<p class=key><b>Horizontal arrows</b> show travel. <b>Gold above each baseline</b> means E₃ points upward. <b>Blue below it</b> means E₃ points downward. Curve height is a field reading. Every receiver stays in air.</p>
+<p><strong>Try this.</strong> Press Play, then pause near t = 6. The top packet has moved right and the middle packet left. Look at the bottom row to see their sum in one coordinate system. At any receiver, readings of opposite signs cancel partly or completely.</p>
+<p>Here both packets start at the center by design. In the six-component example, the projections of a different initial field determine the starting shapes. Portions of those fields can overlap or move toward one another. The signs + and − label the two frequency branches. Neither label specifies a medium.</p>
+<h2>Continue to the three-dimensional experiments</h2>
+<nav><a href="spectral.html">One field, six contributions →</a><a href="maxwell.html">Pulses and energy →</a></nav>
+<p><b>One field, six contributions.</b> Gold and blue still give the sign of E₃. In these vertical slices the white horizontal line is the ground. Choose “Surface pair” to add the two projections.</p>
+<p><b>Pulses and energy.</b> This view uses a different key. Blue shows energy in air and amber shows energy in the soil. Green on the bar records the energy converted to heat.</p>
+<details><summary>Which waves are plotted?</summary>
+<p>This introductory example evaluates the upper interface trace of the two surface branches, with ε₀ = μ = 1, ε = 3 and σ = 2.4. The Fourier convention is exp(iξ·x′ − imt). Choose the half-plane ξ₁ &gt; 0 and take real parts, which supplies conjugates at opposite frequencies. For r = |ξ| the time exponents solve 3λ³ + σλ² + 4r²λ + σr² = 0. The two oscillatory roots are λ = d ∓ iω. For the + branch the phase is ξ₁x₁ − ωt at x₂ = 0. For the − branch it is ξ₁x₁ + ωt.</p>
+<p>Both upper E₃ traces have the same initial spectrum. The normalized quadrature uses r [1 − ((r − 1)/0.68)²]₊³ cos⁸ θ on 0.32 ≤ r ≤ 1.68 and |θ| ≤ π/2. It samples 61 radii and 49 angles. The spatial profiles are precomputed on opening the page. This is a new illustrative pair of finite-energy packets. It uses the continuum dispersion relation. Only their upper traces are plotted.</p></details>
+<script>
+const $=s=>document.getElementById(s),cv=$('plot'),c=cv.getContext('2d'),N=640,K=61
+const re=new Float64Array((N+1)*K),im=new Float64Array(re.length),d=[],w=[]
+let norm=0
+for(let j=0;j<K;j++){
+ let r=.32+1.36*j/60,lo=.4,hi=.8
+ for(let q=0;q<56;q++){let u=(lo+hi)/2;if(u*u*(u-.8)+r*r*(4*u/3-.8)>0)hi=u;else lo=u}
+ d.push((lo-.8)/2);w.push(Math.sqrt(.8*r*r/lo-d[j]**2))
+ for(let l=-24;l<=24;l++){
+ let a=Math.cos(l*Math.PI/48),b=r*Math.max(0,1-((r-1)/.68)**2)**3*a**8;norm+=b
+ for(let i=0;i<=N;i++){
+ let p=i*K+j,x=(i/N-.5)*36*r*a;re[p]+=b*Math.cos(x);im[p]+=b*Math.sin(x)
+ }}}
+let n=0,run=false,then=0
+function label(s,x,y,col='#eff6fd',size=20){c.fillStyle=col;c.font=size+'px Arial';c.fillText(s,x,y)}
+function line(x,y,X,Y,col){c.strokeStyle=col;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()}
+function draw(){
+ const t=n/24,f=new Float64Array(N+1)
+ for(let j=0;j<K;j++){
+ let u=Math.exp(t*d[j])/norm,a=u*Math.cos(t*w[j]),b=u*Math.sin(t*w[j])
+ for(let i=0;i<=N;i++)f[i]+=re[i*K+j]*a+im[i*K+j]*b
+ }
+ c.fillStyle='#081c2b';c.fillRect(0,0,960,532)
+ c.lineWidth=1
+ for(let k=-15;k<=15;k+=5){let x=480+k*24;c.setLineDash(k?[]:[5,5]);line(x,42,x,475,k?'#193749':'#b2cfce');c.setLineDash([]);label(String(k),x-8,501,'#c7dadd',17)}
+ label('Receiver position   x₁',392,524,'#dbe8e8',17)
+ for(let j=0;j<3;j++){
+ let y=91+154*j
+ label(['Surface +     →     right','Surface −     ←     left','Sum of the two fields'][j],26,y-62,'#9de5d6',22)
+ label('+',17,y-30);label('−',17,y+44);label('0',17,y+6,'#becdd6',16)
+ line(48,y,912,y,'#698697')
+ for(let i=0;i<=N;i++){
+ let x=48+i*864/N,v=j===0?f[i]:j===1?f[N-i]:f[i]+f[N-i]
+ c.fillStyle=v>0?'#ffb153':'#58befa';c.fillRect(x,y,1.62,-34*v)
+ }
+ }
+ $('time').textContent='t = '+t.toFixed(1);$('slider').value=n
+}
+function toggle(b){run=b;$('play').textContent=run?'Pause':n===240?'Replay':'Play'}
+$('play').onclick=()=>{if(n===240)n=0;toggle(!run);draw()}
+$('home').onclick=()=>{n=0;toggle(false);draw()}
+$('slider').oninput=e=>{n=+e.target.value;toggle(false);draw()}
+function tick(t){if(run&&t-then>=48){then=t;n++;draw();if(n===240)toggle(false)}requestAnimationFrame(tick)}
+draw();requestAnimationFrame(tick)
+</script></html>
