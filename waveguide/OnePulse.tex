@@ -1,0 +1,171 @@
+\documentclass[12pt]{article}
+\synctex=1
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\la}{\Lambda}
+\newcommand{\x}{\xi}
+\newcommand{\z}{\zeta}
+\newcommand{\e}{\varepsilon}
+\newcommand{\s}{\Sigma}
+\newcommand{\p}{\partial}
+\newcommand{\bD}{\widetilde\Delta}
+\newcommand{\F}{\Phi}
+\newcommand{\tr}{{}^{t}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\eq}[2]{\begin{equation}\begin{gathered}#2\end{gathered}\tag{#1}\end{equation}}
+\allowdisplaybreaks
+\raggedbottom\setlength{\emergencystretch}{3em}
+\title{Electromagnetic Waves in a Three-Dimensional Asymmetric Dielectric Slab Waveguide}
+\author{D. S. Gilliam\\\small Department of Mathematics, Texas Tech University\\\small Lubbock, Texas 79409}
+\date{\small Submitted by C. L. Dolph\\Journal of Mathematical Analysis and Applications \textbf{109}, 31--73 (1985)}
+\newcommand{\src}[1]{\par\phantomsection\label{original#1}\marginpar{\raggedright\scriptsize JMAA\\#1}\ignorespaces}
+\newcommand{\dd}{\widetilde\Delta}
+\newcommand{\T}{\mathsf T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\nm}{\mathcal N}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{123B4B}
+\definecolor{sea}{HTML}{11695C}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Dielectric slab waveguide | Working edition and numerical supplement}}
+\begin{document}
+\section*{One pulse, two ways to travel}
+\noindent\textit{Computational supplement to D. S. Gilliam, J. Math. Anal. Appl. \textbf{109} (1985), 31--73. Working notes prepared with ChatGPT, 1 January 2027.}
+
+\paragraph{What is being tested?}
+Theorem 3.3 asserts that a single initial state has orthogonal components which evolve separately. It would be easy to choose two wave packets and add them. Here we start instead with one prescribed electric field supported in the glass. We calculate the projections onto the trapped and continuous spectra independently. The middle panel of the movie is computed by a radiation integral. No subtraction from the total field is used.
+
+\paragraph{Initial data.}
+Take $a=1$, $z=x_3$, $\mu_j=1$ and $\e_j=N_j^2$ with $(N_0,N_1,N_2)=(1,2,1.5)$. The letter $N$ here denotes an optical index, distinct from the speed ratios $n_{ij}$ of the article. In cylindrical coordinates $r=\sqrt{x_1^2+x_2^2}$, let $\mathbf e_\theta$ denote the azimuthal unit vector. For $s=0.27$ put
+\[
+ E(r,z,0)=\mathbf e_\theta\,\frac r s e^{-r^2/(2s^2)}g(z),\quad H(r,z,0)=0,\qquad
+ g(z)=\begin{cases}\cos^4(\pi(z+1/2))&-1<z<0,\\0&\text{elsewhere}.\end{cases}
+\]
+This is a finite-energy three-dimensional field. It vanishes on the axis and has no singularity there since $r\mathbf e_\theta=(-x_2,x_1,0)$. The electric displacement has zero divergence, including across the interfaces, and the magnetic field vanishes initially. Thus the static projection is zero by Theorem 1.5. This is a pure TE example. A static contribution, if desired, can be added as $(\nabla\phi,0)$ with $\phi$ smooth and compactly supported. Its energy adds by orthogonality and its field is independent of time.
+
+\paragraph{Reading the picture.}
+The movie shows $E_2$ on $x_2=0$. On the right this is $E_\theta$, on the left $-E_\theta$. Two visible lobes are opposite sections of a single ring. At $t=0$ each spectral component has exterior tails, which cancel in the sum. Later the radiation spreads into both half-spaces. The glass is lossless. A decrease in brightness at a fixed point is consistent with conservation of total energy. The same nonlinear contrast scale is used for all three panels, after addition of the signed fields.
+
+\clearpage
+\section*{Reduction and spectral coefficients}
+The azimuthal equation obtained by eliminating $H$ is
+\[
+ \e(z)E_{\theta,tt}=(\p_r^2+r^{-1}\p_r-r^{-2}+\p_z^2)E_\theta .
+\]
+Tangential continuity requires $E_\theta$ and $\p_z E_\theta$ to match for the present equal permeabilities. The order-one Hankel transform, with forward measure $r\,dr$ and inverse measure $q\,dq$, turns the initial radial factor into $A(q)=s^3q\exp(-s^2q^2/2)$. At fixed $q$ the vertical operator is
+\[
+ L_q=\e^{-1}(-\p_z^2+q^2),\qquad (f,g)_\e=\int_\R\overline f g\,\e\,dz.
+\]
+Both signs of the frequency in (3.52) combine to give $\cos(t\sqrt{L_q})$, since the initial magnetic field is zero. The inverse transform of the scalar solution $u$ is $\int_0^\infty J_1(qr)A(q)u(q,z,t)q\,dq$.
+
+\paragraph{Guided part.}
+For $q/2<k<q/1.5$ write $h=\sqrt{4k^2-q^2}$, $\gamma_j=\sqrt{q^2-N_j^2k^2}$, $\delta_j=\arctan(\gamma_j/h)$, $j=0,2$. Solve $h=m\pi+\delta_0+\delta_2$ by bisection or a bracketed root solver for each admissible $m\ge0$. Use
+\[
+ F_m(z)=\begin{cases}
+ \cos\delta_0\,e^{-\gamma_0z}&z>0,\\
+ \cos(hz+\delta_0)&-1\le z\le0,\\
+ \cos(\delta_0-h)e^{\gamma_2(z+1)}&z<-1 .
+ \end{cases}
+\]
+Then $u_g=\sum_m F_m(F_m,g)_\e\cos(k_m t)/\|F_m\|_\e^2$. The exact norm is
+\[
+ \frac{\cos^2\delta_0}{2\gamma_0}
+ +4\left(\frac12+\frac{\sin(2\delta_0)-\sin(2\delta_0-2h)}{4h}\right)
+ +\frac{2.25\cos^2(\delta_0-h)}{2\gamma_2}.
+\]
+There is no endpoint mode at cutoff. In computing the integrals over $q$, split at each $q_m=3(m\pi+\arctan\sqrt{5/7})/\sqrt7$. Without these splits a small error in the total can conceal appreciably larger and opposite errors in the individual shares.
+
+\clearpage
+\section*{Radiation and the interface equations}
+For incidence from $j=0$ take depth $y=-z$. For $j=2$ take $y=z+1$. Write $i=2-j$ for the other exterior. For positive incident normal wavenumber $p$ set
+\[
+ k=\sqrt{q^2+p^2}/N_j,\quad h=\sqrt{4k^2-q^2},\quad
+ v=\sqrt{N_i^2k^2-q^2},\qquad\Im v\ge0.
+\]
+Use the positive root for real $v$. The scattering state is
+\[
+ S_{jp}(y)=\begin{cases}
+ e^{ipy}+R e^{-ipy}&y<0,\\
+ B e^{ihy}+C e^{-ihy}&0\le y\le1,\\
+ T e^{iv(y-1)}&y>1 .
+ \end{cases}
+\]
+In general let $w=\mu$ for TE and $w=\e$ for TM. For the corresponding transverse scalar field, put $a_0=p/w_j$, $b=h/w_1$, $d=v/w_i$, $Z=e^{ih}$. Matching the field and its derivative divided by $w$ gives
+\[
+ \begin{pmatrix}
+ 1&-1&-1&0\\-a_0&-b&b&0\\0&Z&1/Z&-1\\0&bZ&-b/Z&-d
+ \end{pmatrix}
+ \begin{pmatrix}R\\B\\C\\T\end{pmatrix}
+ =\begin{pmatrix}-1\\-a_0\\0\\0\end{pmatrix}.
+\]
+With $r_0=(a_0-b)/(a_0+b)$, $r_2=(b-d)/(b+d)$ the solution is
+\[
+ B=\frac{1+r_0}{1+r_0r_2Z^2},\quad C=Br_2Z^2,\quad
+ R=B+C-1,\quad T=B(1+r_2)Z .
+\]
+Thus $R=-\widetilde\Delta_{s0}/\Delta_{s0}$ for upper incidence in (2.50), (2.52), with $s$ now a polarization label. This follows by dividing each interface determinant by the product of its two material weights. Reverse the exterior indices for lower incidence. The flux test is $|R|^2+(\Re d/a_0)|T|^2=1$. With an evanescent exit wave this gives $|R|=1$.
+
+For the TE data of the experiment, the continuous part is
+\[
+ u_c=\Re\sum_{j=0,2}\int_0^\infty
+ S_{jp}(z)(S_{jp},g)_\e\cos(kt)\,\frac{dp}{2\pi\e_j},
+\]
+where $S_{jp}(z)$ denotes composition with the appropriate depth coordinate. Both incidence channels are needed wherever both exterior waves propagate. Their individual weights are not outgoing energy fractions.
+
+\clearpage
+\section*{Normalization and independent checks}
+For fixed $q$, unit incident amplitude and integration in $p$ give normalization $2\pi\e_j$. Indeed the delta terms from the incident and reflected half-line waves have weight $\pi\e_j(1+|R|^2)$. When the other side is open it contributes $\pi\e_i|T|^2/|dv/dp|$. Since $dv/dp=\e_i p/(\e_j v)$ here, the flux identity makes the sum $2\pi\e_j$. This argument checks the diagonal coefficient. It does not prove spectral completeness.
+
+The core overlap can be integrated exactly. Define $\operatorname{sinc}(u)=\sin(\pi u)/(\pi u)$ with its continuous value at zero. For $x=h/(2\pi)$ put
+\[
+ I(h)=\frac{6\operatorname{sinc}(x)+4\sum_{\pm}\operatorname{sinc}(x\pm1)
+ +\sum_{\pm}\operatorname{sinc}(x\pm2)}{16}.
+\]
+Thus $(F_m,g)_\e=4I(h)\cos(\delta_0-h/2)$ and $(S_{jp},g)_\e=4I(h)\overline{(B e^{ih/2}+C e^{-ih/2})}$. The squared energy norm divided by $2\pi$ is
+\[
+ D=\frac{s^2}{2}\cdot4\frac{35}{128}.
+\]
+Integrate the following quantities against $|A(q)|^2q\,dq/D$:
+\[
+ \sum_m\frac{|(F_m,g)_\e|^2}{\|F_m\|_\e^2},\qquad
+ \sum_{j=0,2}\int_0^\infty |(S_{jp},g)_\e|^2\frac{dp}{2\pi\e_j}.
+\]
+The table reports separate calculations, with $q\le24$. The last column is the absolute deviation of their sum from one. The common quadrature order and the $p$ limit are both varied.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+Order&$p_{\max}$&Guided&Radiating&Deviation\\\hline
+6&24&0.62539625&0.37460374&$9.7\,10^{-9}$\\
+10&36&0.62537881&0.37462121&$2.2\,10^{-8}$\\
+14&48&0.62537825&0.37462175&$7.6\,10^{-10}$\\
+20&60&0.62537823&0.37462177&$3.3\,10^{-12}$
+\end{tabular}
+\end{center}
+The movie uses the second row. Its $t=0$ reconstruction on the plotted grid has maximum error $1.74\,10^{-5}$ relative to the peak. This error, evaluated before color mapping, is distinct from the integrated energy deviation.
+
+\clearpage
+\section*{Conservation and the static space}
+The electric field alone need not have constant norm. For a term $F(z)\cos(kt)$ of the transformed electric field, Faraday's law gives the radial and vertical magnetic coefficients $F'(z)\sin(kt)/k$ and $-qF(z)\sin(kt)/k$, respectively. The vertical field uses order zero for Hankel inversion. Add the components before squaring. Hankel Parseval then leaves a physical-depth integral of
+$\e|E_\theta|^2+|H_r|^2+|H_z|^2$. The following check integrates over $-13\le z\le12$ at four times. It uses a separate quadrature with $p\le30$ and no normalization to the computed total.
+\begin{center}
+\begin{tabular}{rrrr}
+$t$&Electric&Magnetic&Sum relative to $D$\\\hline
+0 & 1.000000095 & 0.000000000 & 1.000000095\\
+3 & 0.499543522 & 0.500456573 & 1.000000095\\
+6 & 0.499998876 & 0.500001218 & 1.000000095\\
+10 & 0.500000624 & 0.499999471 & 1.000000095\\
+\end{tabular}
+\end{center}
+
+\paragraph{Independent static projection.}
+For a horizontal Fourier variable $\x$ with $q>0$ let $G=(i\x_1,i\x_2,\p_z)^t$. Use $w=\e$ in the electric block and $w=\mu$ in the magnetic block. The unique potential solves
+\[
+ \int w(Gv)^*Gp\,dz=\int w(Gv)^*f\,dz,\quad v\in H^1(\R).
+\]
+Coercivity follows from $q>0$ and the positive lower bound for $w$. Thus $P=G(G^*wG)^{-1}G^*w$ in the form sense. The residual is weighted orthogonal to every gradient, and potential data are fixed. These facts give both idempotence and weighted self-adjointness. The fiber $q=0$ has measure zero. This provides a direct implementation independent of the expanded matrices in (3.49).
+
+\paragraph{Scope of the tests.}
+The accompanying script checks the static formula in two finite-dimensional examples and tests the interface system with 1,200 combinations of incidence side, polarization, wavenumber and material constants. The largest absolute coefficient discrepancy was below $2\,10^{-15}$, the largest matching residual below $1.1\,10^{-14}$, and the largest flux discrepancy below $1.2\,10^{-15}$. These are numerical checks of these formulas. They do not verify each entry of the printed Green kernel, the limit interchanges, or completeness for arbitrary initial data.
+\end{document}

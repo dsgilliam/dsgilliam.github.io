@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Where does the pulse go? | D. S. Gilliam</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#183442;font:17px/1.5 system-ui}main{max-width:1080px;margin:auto;padding:24px 3% 50px}header{font:600 13px system-ui;letter-spacing:.14em;color:#17695d}h1{font:normal clamp(34px,5vw,54px) Georgia;margin:10px 0}p{margin:9px 0 16px;max-width:900px}nav,section{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}button,select{font:600 15px system-ui;color:inherit;background:transparent;border:1px solid #879da3;padding:10px 14px;border-radius:7px;cursor:pointer}button[aria-pressed=true],#play{color:white;background:#125d56;border-color:#125d56}canvas{width:100%;display:block;background:#081c2c;border-radius:10px}#time{flex:1;min-width:95px;accent-color:#125d56}#play{min-width:86px}aside{padding:12px 16px;border-left:4px solid #cd8838;background:#eee9da;min-height:74px}details{border-top:1px solid #c3cec8;margin-top:15px;padding-top:14px}summary{cursor:pointer;font-weight:600}small{display:block;font-size:14px;margin:9px 0}#view{margin-left:auto}output{min-width:65px;font-variant-numeric:tabular-nums}footer{font:italic 16px Georgia;margin-top:28px} @media(max-width:620px){main{padding:15px 10px}button,select{font-size:13px;padding:8px}#view{margin:0}body{font-size:16px}}
+</style>
+<main><p><a style="color:#125d56" href="index.html">← Waveguide companion</a></p><header>MAXWELL’S EQUATIONS &nbsp; / &nbsp; D. S. GILLIAM &nbsp; · &nbsp; 1985</header>
+<h1>Where does the pulse go?</h1>
+<p id="intro"></p>
+<nav><button id="guided">1 &nbsp; Along the slab</button><button id="rad">2 &nbsp; From above</button><select id="pol" aria-label="Polarization"><option>TE</option><option>TM</option></select><button id="view">3D view</button></nav>
+<canvas id="scene" width="1440" height="736" aria-label="A propagating field in three dielectric layers"></canvas>
+<section><button id="play">Pause</button><button id="back">Replay</button><input type="range" id="time" aria-label="Elapsed time" min="0" max="1000" value="0"><output id="clock"></output><select id="speed" aria-label="Playback rate"><option value=".4">Slow</option><option value="1" selected>Normal</option><option value="2">Fast</option></select></section>
+<aside id="caption"></aside>
+<small>Gold and blue show opposite signs of the same field. Brightness shows magnitude. The two translucent planes are the slab surfaces. Side view shows their edges as white lines.</small>
+<details><summary>What am I looking at?</summary>
+<p>Imagine looking at the edge of a sheet of glass. The middle strip is the glass. The space above it and the material below it have different optical properties. The box is just the portion we can see. The layers extend indefinitely to the left and right and into the picture.</p>
+<p>In experiment 1, follow the bright group of stripes. Individual stripes move through the group. The field has faint tails outside the glass. These tails travel along with the pulse and decay away from the interfaces. There is no outgoing radiation in this superposition of guided modes.</p>
+<p>In experiment 2, look for a faint reflection above the glass and the larger transmitted pulse below. Successive internal reflections also leave the slab. The materials are lossless. A pulse that leaves the picture is still traveling.</p>
+<p>Choose Side view to remove perspective. Pause and drag the time slider to follow a single crossing. TE displays the electric field in the x₂ direction. TM displays the magnetic field in that direction.</p></details>
+<details><summary>How this relates to Theorems 3.1 and 3.3</summary>
+<p>Both experiments use a = 1, relative permeabilities 1, and refractive indices 1, 2 and 1.5 from top to bottom. The interfaces are x₃ = 0 and −1. The perspective view uses nine vertical sections through a three-dimensional packet, spanning −2 ≤ x₂ ≤ 2. The side view isolates x₂ = 0. An angular sum of 25 propagation directions localizes the pulse across the slab. Each direction rotates both the wavevector and the polarization about the vertical axis. The displayed component includes the cosine of the rotation angle.</p>
+<p>Each complex component has factor exp(i(qx₁ − kt)). For TE use w = μ and for TM use w = ε. The scalar field and its x₃ derivative divided by w are continuous. The colors display the real part, with a square-root contrast adjustment to make weak fields visible.</p>
+<p>Guided packet. A Gaussian-weighted sum on a uniform q grid is centered at q = 6.8 with width 1.05. For each q, bisection solves the fundamental branch of (3.4) in phase form. With h² = 4k² − q² and γⱼ² = q² − Nⱼ²k², let δⱼ = atan2(w₁γⱼ, wⱼh). Solve h = δ₀ + δ₂. The depth profile is cos(hx₃ + δ₀) in the slab and has exponential tails. Its initial center is x₁ = 2.5.</p>
+<p>Radiation packet. A two-dimensional Gaussian spectrum is centered at k = 9, q = 3.8. Only |q| &lt; k is included. With hⱼ² = Nⱼ²k² − q² and Yⱼ = hⱼ/wⱼ, the interface reflection coefficient is (Yᵢ − Yⱼ)/(Yᵢ + Yⱼ). The two-interface solution sums all round trips with denominator 1 − r₁₀r₁₂ exp(2ih₁). The incident packet is focused at x₁ = 5, x₃ = 0, t = 4.</p>
+<p>These are numerical quadratures of selected guided and plane-wave terms in the solution group. They do not implement the projection of arbitrary three-dimensional initial data or the static subspace. The finite spectral grids approximate the continuous integrals over the displayed time interval.</p></details>
+<nav><a href="Pulses.mp4">Watch the 24-second movie</a> &nbsp; · &nbsp; <a href="modes.html">Explore the dispersion curves</a></nav><footer>Electromagnetic Waves in a Three-Dimensional Asymmetric Dielectric Slab Waveguide<br>Journal of Mathematical Analysis and Applications 109 (1985), 31–73</footer></main>
+<script>
+const $=id=>document.getElementById(id),c=$('scene').getContext('2d'),W=420,H=210,buf=document.createElement('canvas');buf.width=W;buf.height=H;const bc=buf.getContext('2d'),img=bc.createImageData(W,H),pixels=img.data,field=new Float32Array(W*H),{sin,cos,exp,sqrt,atan2,abs}=Math;
+let rad=false,tm=false,side=true,playing=true,t=0,end=18,spec=[],sum=0,prev=0;
+function build(){
+spec=[];sum=0;end=rad?11:18;
+for(let i=rad?-11:-26;i<=(rad?11:26);i++){
+let q=rad?3.8+.32*i:6.8+.15*i,X=new Float64Array(2*W),modes=[];
+let sections=[];
+for(let layer=0;layer<=4;layer++){
+let P=new Float64Array(2*W),total=0;
+for(let n=-12;n<=12;n++){
+let ang=n*.035,co=cos(ang),weight=exp(-.5*(ang/.13)**2);total+=weight;
+let amp=weight*co*cos(q*layer*.5*sin(ang));
+for(let x=0;x<W;x++){
+let a=q*co*((x+.5)/30-(rad?5:2.5));P[2*x]+=amp*cos(a);P[2*x+1]+=amp*sin(a)}}
+for(let i=0;i<2*W;i++)P[i]/=total;sections.push(P)}
+X=sections[0];
+for(let j=rad?-18:0;j<=(rad?18:0);j++){
+let k=9+j*.30,A=exp(-.5*(((q-(rad?3.8:6.8))/(rad?.94:1.05))**2+(j*.30/1.5)**2)),Z=new Float64Array(2*H);
+if(rad){
+if(k<=abs(q))continue;
+let u=sqrt(k*k-q*q),h=sqrt(4*k*k-q*q),v=sqrt(2.25*k*k-q*q),a=u,b=h/(tm?4:1),d=v/(tm?2.25:1),r=(a-b)/(a+b),s=(b-d)/(b+d),D=1+r*s*cos(2*h),I=r*s*sin(2*h),scale=(1+r)/(D*D+I*I),B=scale*D,C=-scale*I;
+let L=B*s*cos(2*h)-C*s*sin(2*h),M=C*s*cos(2*h)+B*s*sin(2*h),R=B+L-1,S=C+M,T=(1+s)*(B*cos(h)-C*sin(h)),U=(1+s)*(C*cos(h)+B*sin(h));
+for(let y=0;y<H;y++){let z=3-(y+.5)/30,f,g;
+if(z>0){f=(1+R)*cos(u*z)-S*sin(u*z);g=(R-1)*sin(u*z)+S*cos(u*z)}
+else if(z>=-1){f=(B+L)*cos(h*z)+(C-M)*sin(h*z);g=(C+M)*cos(h*z)+(L-B)*sin(h*z)}
+else{let a=v*(z+1);f=T*cos(a)+U*sin(a);g=U*cos(a)-T*sin(a)}
+Z[2*y]=A*f;Z[2*y+1]=A*g}
+}else{
+let l=0,b=q*sqrt(7/9),h,u,v,d;
+for(let n=0;n<55;n++){h=(l+b)/2;k=Math.hypot(q,h)/2;u=sqrt(q*q-k*k);v=sqrt(Math.max(0,q*q-2.25*k*k));d=atan2((tm?4:1)*u,h);if(h>d+atan2((tm?4/2.25:1)*v,h))b=h;else l=h}
+for(let y=0;y<H;y++){let z=3-(y+.5)/30;Z[2*y]=A*(z>0?cos(d)*exp(-u*z):z< -1?cos(d-h)*exp(v*(z+1)):cos(h*z+d))}
+}
+sum+=A;modes.push({Z,k})}
+spec.push({X,modes,sections,profile:new Float64Array(2*H)})}}
+const row=new Float64Array(2*H);
+function evaluate(layer=0){
+field.fill(0);
+for(let {sections,modes,profile:row} of spec){let X=sections[layer];if(!layer){row.fill(0);
+for(let {k,Z} of modes){let a=k*(t-(rad?4:0)),b=cos(a)/sum,d=sin(a)/sum;
+for(let y=0;y<2*H;y+=2){row[y]+=Z[y]*b+Z[y+1]*d;row[y+1]+=Z[y+1]*b-Z[y]*d}}}
+for(let y=0;y<H;y++){let R=row[2*y],S=row[2*y+1];if(abs(R)+abs(S)<.000001)continue;
+for(let x=0,p=y*W;x<W;x++,p++)field[p]+=X[2*x]*R-X[2*x+1]*S}}
+for(let i=0;i<field.length;i++){let v=field[i],a=Math.min(1,sqrt(abs(v))*1.15),p=4*i;pixels[p]=v>0?255:63;pixels[p+1]=v>0?188:201;pixels[p+2]=v>0?77:255;pixels[p+3]=255*a}
+bc.putImageData(img,0,0)}
+function poly(pts,color,stroke=false){c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();if(stroke){c.strokeStyle=color;c.lineWidth=2;c.stroke()}else{c.fillStyle=color;c.fill()}}
+function text(s,x,y,size=25,color='#eef8fa'){c.fillStyle=color;c.font='500 '+size+'px system-ui';c.fillText(s,x,y)}
+function render(){
+evaluate();c.fillStyle='#081c2c';c.fillRect(0,0,1440,736);
+let x=side?65:49,y=side?46:137,w=side?1310:1160,h=side?644:551,dx=side?0:177,dy=side?0:-98;
+let Y=j=>y+j*h/7;
+for(let [a,b,col] of [[0,3,'#0e293d'],[3,4,'#23515c'],[4,7,'#132938']]){
+c.fillStyle=col;c.fillRect(x,Y(a),w,Y(b)-Y(a));
+poly([[x+w,Y(a)],[x+w+dx,Y(a)+dy],[x+w+dx,Y(b)+dy],[x+w,Y(b)]],a===3?'#386671':'#193747')}
+for(let j of [3,4]){
+let pts=[[x,Y(j)],[x+w,Y(j)],[x+w+dx,Y(j)+dy],[x+dx,Y(j)+dy]];
+poly(pts,'#8ed7cf24');poly(pts,'#c4ecebad')}
+if(!side){
+for(let i=8;i>=0;i--){evaluate(Math.abs(i-4));c.globalAlpha=i===4?.96:.13;c.drawImage(buf,x+i*dx/8,y+i*dy/8,w,h)}
+c.globalAlpha=1;for(let j of [3,4]){c.fillStyle='#e2fcff99';c.fillRect(x+dx/2,Y(j)+dy/2,w,1.6)}
+}else{c.drawImage(buf,x,y,w,h)}
+for(let j of [3,4]){c.fillStyle='#e2fcffdd';c.fillRect(x,Y(j)-1,w,2)}
+for(let [s,a] of [['Above',.49],['Slab',3.61],['Below',6.72]]){
+c.fillStyle='#071927ce';c.fillRect(x+12,Y(a)-29,109,40);text(s,x+24,Y(a),25)}
+text((tm?'H₂  ·  TM':'E₂  ·  TE')+'     /     '+(rad?'Radiation':'Guided pulse'),x,side?32:64,24,'#95d8d3');
+text('x₁  →',x+w-72,724,24);
+$('time').value=t/end*1000;$('clock').textContent='t = '+t.toFixed(1);
+$('caption').textContent=rad?(t<3?'Follow the pulse coming down from the upper material. It will reach the first white line near t = 4.':t<5?'At the first surface, part of the wave turns back. Most enters the slab and slows down.':t<7?'The pulse reaches the lower surface near t = 6. Look above the slab for the first reflection.':'The transmitted wave travels away below the slab. A weaker pulse reflects internally and comes back up.'):(t<6?'The bright stripes form one pulse. Follow the whole group to the right. Notice how quickly the color fades above and below the slab.':t<12?'The pulse has moved along the slab. Its faint upper and lower tails move with it. Neither tail travels away vertically.':'The pulse is still confined. Try “From above” to see a wave that can carry energy away from the slab.')}
+function start(b){playing=b;$('play').textContent=b?'Pause':'Play'}
+function reset(){t=0;tm=$('pol').value==='TM';$('guided').setAttribute('aria-pressed',!rad);$('rad').setAttribute('aria-pressed',rad);$('intro').textContent=rad?'Watch a pulse strike the slab from above. Where does it go after it crosses each white line?':'The middle layer is glass. Watch the pulse travel to the right while staying close to the glass.';build();render();start(true)}
+$('guided').onclick=()=>{rad=false;reset()};$('rad').onclick=()=>{rad=true;reset()};$('pol').onchange=reset;$('view').onclick=()=>{side=!side;$('view').textContent=side?'3D view':'Side view';render()};$('play').onclick=()=>{if(t>=end)t=0;start(!playing)};$('back').onclick=reset;$('time').oninput=()=>{start(false);t=end*$('time').value/1000;render()};
+function tick(now){if(now-prev>=32){if(playing){t=Math.min(end,t+Math.min(.09,(now-prev)/1000)*Number($('speed').value));render();if(t>=end)start(false)}prev=now}requestAnimationFrame(tick)}
+reset();requestAnimationFrame(tick)
+</script></html>

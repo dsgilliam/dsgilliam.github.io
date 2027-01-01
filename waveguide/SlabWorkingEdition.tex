@@ -1,0 +1,1335 @@
+\documentclass[12pt]{article}
+\synctex=1
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\la}{\Lambda}
+\newcommand{\x}{\xi}
+\newcommand{\z}{\zeta}
+\newcommand{\e}{\varepsilon}
+\newcommand{\s}{\Sigma}
+\newcommand{\p}{\partial}
+\newcommand{\bD}{\widetilde\Delta}
+\newcommand{\F}{\Phi}
+\newcommand{\tr}{{}^{t}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\eq}[2]{\begin{equation}\begin{gathered}#2\end{gathered}\tag{#1}\end{equation}}
+\allowdisplaybreaks
+\raggedbottom\setlength{\emergencystretch}{3em}
+\title{Electromagnetic Waves in a Three-Dimensional Asymmetric Dielectric Slab Waveguide}
+\author{D. S. Gilliam\\\small Department of Mathematics, Texas Tech University\\\small Lubbock, Texas 79409}
+\date{\small Submitted by C. L. Dolph\\Journal of Mathematical Analysis and Applications \textbf{109}, 31--73 (1985)}
+\newcommand{\src}[1]{\par\phantomsection\label{original#1}\marginpar{\raggedright\scriptsize JMAA\\#1}\ignorespaces}
+\newcommand{\dd}{\widetilde\Delta}
+\newcommand{\T}{\mathsf T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\nm}{\mathcal N}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{123B4B}
+\definecolor{sea}{HTML}{11695C}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Dielectric slab waveguide | Working edition and numerical supplement}}
+\begin{document}
+
+\pdfbookmark[0]{About this working edition}{about}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{sea} PROPOSED UPDATE\quad / \quad 1 JANUARY 2027}
+\par\bigskip\hrule\bigskip
+{\raggedright\color{ink}\LARGE Electromagnetic Waves in a Three-Dimensional\\Asymmetric Dielectric Slab Waveguide\par}
+\bigskip
+{\large D. S. Gilliam\par}
+\medskip
+\noindent Original article in \emph{Journal of Mathematical Analysis and Applications} \textbf{109} (1985), 31--73.\\
+\href{https://doi.org/10.1016/0022-247X(85)90175-1}{doi.org/10.1016/0022-247X(85)90175-1}
+\bigskip
+
+\noindent This working edition brings together an editable transcription of the article, proposed corrections, and a new numerical experiment. The published article remains the record of the 1985 work. The original author credits J. R. Schulenberger for the insight behind the reflection and transmission construction on pp.~43--44.
+
+\medskip
+\noindent ChatGPT prepared the transcription, editorial analysis and computations at the author's request. The new material has not been independently peer reviewed. A discrepancy could originate in the original printing, the transcription, or the new analysis. No journal correction or endorsement is implied.
+
+\subsection*{How to use this draft}
+\begin{enumerate}
+\item \hyperref[article]{Article.} Original journal page markers appear in the margin. The notation is consolidated and some corrections are incorporated. Consult the published article for exact quotations.
+\item \hyperref[edchecks]{Editorial notes.} The convergence issue on p.~71 concerns the last remark. The uniform norm convergence stated in Theorem 3.3 survives that correction.
+\item \hyperref[extraChecks]{Formulas under review.} The printed forms of (3.13)--(3.15), (3.34)--(3.36) and (3.49) are retained for comparison. Use the independent constructions in the supplement for computation.
+\item \hyperref[pulse]{One pulse, two ways to travel.} A finite-energy initial-value problem, numerical checks and a reproducible alternative to the expanded static projection.
+\end{enumerate}
+\medskip
+\noindent Readers are invited to identify a journal page and equation number when suggesting a correction.
+\clearpage
+\pdfbookmark[0]{Edited transcription}{transcript}\phantomsection\label{article}
+
+\maketitle
+\begin{center}\small Edited mathematical transcription with original page references\end{center}
+\noindent\textit{Editorial convention.} Margin numbers locate the journal pages. Prose has been lightly edited and notation regularized. Paired TE and TM formulas are sometimes printed once with $s=e,m$ and $w_{ej}=\mu_j$, $w_{mj}=\e_j$. Put $q=|\x|$, $w_j=w_{sj}$ when $s$ is fixed. Superscript $t$ means transpose, $*$ conjugate transpose or Hilbert space adjoint. Corrections and supplementary arguments are distinguished in the notes at the end. This is a working edition, not a diplomatic reproduction.
+
+\src{31}
+The propagation of guided electromagnetic waves in dielectric waveguides has received considerable attention in the engineering literature [1, 5--7, 13, 14]. The practical importance of these waves in both communications using optical fibers and in integrated optical circuitry using thin film technology is well known [5--7, 13]. The dielectric waveguides used in integrated optics are asymmetric slabs which constitute the simplest optical waveguides.
+
+The configuration for such a waveguide consists of three-dimensional Euclidean space decomposed into a horizontal dielectric slab of finite thickness sandwiched between two infinite half spaces; a true waveguide is formed when the ratios of the phase speeds of the half spaces to that of the slab are greater than one. These ratios are the reciprocals of the refractive indices found in [5].
+
+Besides the direct applications in integrated optics, the study of slab waveguides and their properties is often useful in gaining an understanding of the waveguiding properties of more complicated dielectric waveguides.
+
+The analysis of this problem is usually carried out using the methods of geometrical (ray) optics and/or a reduction, based on various simplifying assumptions, to finding solutions for the one-dimensional reduced wave equation [5, 6, 13]. This analysis yields the electromagnetic field as an orthogonal direct sum of TE (transverse electric) and TM (transverse magnetic) radiation modes and TM, TE guided modes which propagate in the slab and decay away from it.
+
+The complete set of generalized eigenfunctions obtained below from the spectral analysis of the Maxwell operator in an appropriate Hilbert space are of exactly this same type. This of course is to be expected.
+\src{32}
+The spectral analysis of a similar waveguide problem---electromagnetic waves over a dielectric clad perfect conductor---has been carried out in [10] and a scalar version of this problem in [15]. A major advantage of this type of analysis is the explicit representations of both the Parseval identity and the solution group delivering the electromagnetic field for arbitrary finite energy initial data.
+
+In the present paper we extend the techniques developed in [2, 3, 8--10] to obtain the spectral analysis of the Maxwell operator for the asymmetric waveguide problem. We obtain an explicit representation for the Green’s function and from it obtain a complete set of generalized eigenfunctions in the form of plane wave and trapped wave modes. These modes along with the projection onto the static subspace for the Maxwell operator are then used to obtain explicit representations of the Parseval identity and the solution group. The procedure used to carry out this program is more or less straightforward [2, 3, 8--12] but somewhat technical, in part owing to the vector nature of Maxwell’s equations. A major computational difficulty encountered in constructing the Green’s function is the computation of twelve $6\times6$ reflection and transmission matrices needed to satisfy interface conditions at the boundaries of the slab. The algebraic equations which these matrices are required to satisfy do not have unique solutions. In addition, a straightforward approach to obtaining solutions to these equations is a formidable task. One of the main contributions of the present work is the presentation of a very simple procedure for obtaining these matrices. By seeking them in a special form, motivated by physical considerations, and using three simple transformations which reflect the geometry of the waveguide and symmetries in the Maxwell operator, all these matrices can be computed by solving only three very simple $2\times2$ algebraic systems. These same techniques will be a major computational aid when applied to problems involving several dielectric (as well as conducting) layers.
+
+The content of the paper is outlined as follows. In Section 1 we present the appropriate Hilbert space formulation of the problem along with several results regarding the Maxwell operator in this setting. We then present a brief discussion of the more or less classical approach, via spectral theory, which will be used to obtain the generalized eigenfunctions and Parseval identity. Section 2 contains the construction of the Green’s function, requiring the computation of the reflection and transmission matrices, and a sketch of the proof that the resolvent kernel as constructed does, in fact, deliver the resolvent for the Maxwell operator. Finally in Section 3 we obtain the generalized eigenfunctions, Parseval identity and the representation of the solution groups in terms of the TM and TE plane wave and trapped wave and static modes.
+
+The proofs of most of the results are unavoidably extremely lengthy and technical. Many of the more technical proofs are almost identical to the corresponding proofs found in [2, 8]. For this reason and for the sake of brevity we have chosen to omit detailed proofs and give either a brief discussion enabling the reader to fill in the details or refer the reader to the more detailed discussions found in [2, 8].
+\section{Hilbert space formulation of the problem}
+\src{33}
+Let $\chi_j$, $j=0,1,2$, denote respectively the characteristic functions of the intervals $\R_0=(0,\infty)$, $\R_1=(-a,0)$, $\R_2=(-\infty,-a)$, where $a>0$, and assume that the regions $\R_j^3=\R^2\times\R_j$ are filled with a homogeneous, isotropic, dielectric medium characterized by electromagnetic constants $\e_j,\mu_j$. Define the constant $6\times6$ matrices $E_j$ and let
+\eq{1.1}{E_j=\operatorname{diag}(\e_j I_3,\mu_j I_3),\qquad E(x)=\sum_{j=0}^2\chi_j(x_3)E_j.}
+Maxwell's equations can then be written as
+\eq{1.2}{i\p_t u(x,t)=E^{-1}A(D)u(x,t)\equiv\la u(x,t),\quad x=(x',x_3).}
+where $x=(x',x_3)=(x_1,x_2,x_3)\in\R^3\setminus\{x_3=0\ \text{or}\ x_3=-a\}$, $t\in\R$,
+\[
+ u=\binom{u^1}{u^2},\quad u^1=\tr[u_1,u_2,u_3]\equiv E,\quad
+ u^2=\tr[u_4,u_5,u_6]\equiv H,
+\]
+$E$ is the electric field, $H$ is the magnetic field and
+\eq{1.3}{A(D)=\begin{pmatrix}0&i\operatorname{rot}\\-i\operatorname{rot}&0\end{pmatrix},\quad
+\operatorname{rot}=\begin{pmatrix}0&-\p_3&\p_2\\\p_3&0&-\p_1\\-\p_2&\p_1&0\end{pmatrix}.}
+Let $K,K_j,\HH$ denote the Hilbert space $L^2(\R^3,\C^6)$ with the respective inner products
+\[
+ \langle f,g\rangle=\int_{\R^3} f^*g\,dx,\qquad
+ \langle f,g\rangle_j=\langle f,E_jg\rangle,\qquad (f,g)=\langle f,Eg\rangle .
+\]
+We seek the solution to (1.2) satisfying
+\eq{1.4}{u(\cdot,t)\in\HH,\qquad u(x,0)=f(x)\in\HH.}
+\textbf{Definition 1.1.} (1) $A_w$ is the operator $A(D)$ with domain $\D(A_w)=\{f\in K:Af\in K\}$.
+
+(2) $A_s$ is the graph closure of $A$ on $\D(\R^3,\C^6)$, the space of smooth compactly supported functions from $\R^3$ to $\C^6$.
+
+The proofs of the next two theorems can be found in a variety of sources. For detailed discussions see, for example, [2, 4, 8, 10].
+\src{34}
+\textbf{Theorem 1.2.} $A_s=A_w\equiv A$ is a self-adjoint operator in $K$.
+
+\textbf{Definition 1.3.} Let $J:K\to\HH$ be the identification map $Jf=f$. Define $\D(\la)=J\D(A)$ and for $f\in\D(A)$, $\la Jf=E^{-1}Af$.
+
+\emph{Remark 1.4.} (1) From (1.3), $A(D)=\sum_{j=1}^3A_jD_j$ where for $\psi\in\C^6$, $A_3\psi=\tr(\psi_5,-\psi_4,0,-\psi_2,\psi_1,0)$.
+
+(2) For $f\in\D(A)$,
+\[
+ A_3D_3f=A(D)f-A_1D_1f-A_2D_2f\in L^2(\R,H^{-1}(\R^2,\C^6)),
+\]
+where $H^s$ is the usual Sobolev space (see [2, 8, 10]). Hence $A_3f\in C_b(\R,H^{-1/2}(\R^2,\C^6))$, the continuous bounded functions on $x_3\in\R$ with values in the Sobolev space $H^{-1/2}(\R^2,\C^6)$.
+
+\textbf{Theorem 1.5.} (1) The operator $\la$ in Definition 1.3 is self-adjoint in $\HH$.
+
+(2) $N(\la)=JN(A)$, where $N(\la)$, $N(A)$ are the null spaces of $\la$ and $A$.
+
+(3) The set $\{(\nabla\phi,\nabla\psi):\phi,\psi\in\D(\R^3,\C)\}\subset K$ is dense in $N(A)$. Here $\nabla=\tr(D_1,D_2,D_3)$ is the gradient with $D_j=-i\p_j$.
+
+(4) $f=\tr(f^1,f^2)\in N(\la)^\perp$ if and only if (a) $f\in\HH$, (b)
+\[
+ \operatorname{div} f^1=D_1f_1+D_2f_2+D_3f_3=0,\qquad
+ \operatorname{div} f^2=D_1f_4+D_2f_5+D_3f_6=0
+\]
+in $L^2(\R_j^3,\C)$, $j=0,1,2$, and (c)
+\begin{align*}
+0&=\e_0 f_3(\cdot,0+)-\e_1 f_3(\cdot,0-)=\e_1 f_3(\cdot,-a+)-\e_2 f_3(\cdot,-a-),\\
+0&=\mu_0 f_6(\cdot,0+)-\mu_1 f_6(\cdot,0-)=\mu_1 f_6(\cdot,-a+)-\mu_2 f_6(\cdot,-a-)
+\end{align*}
+in the sense of $H^{-1/2}(\R^2,\C)$.
+
+(5) For $f\in\D(\la)$,
+\eq{1.5}{Lf(\cdot,0+)=Lf(\cdot,0-),\quad Lf(\cdot,-a+)=Lf(\cdot,-a-).}
+in the trace sense, where $Lf=\tr(f_1,f_2,f_4,f_5)$.
+
+The proof of this theorem requires only very simple computations (see [2, 3, 8, 10]). Parts (1) and (2) follow from Definition 1.3 and Theorem 1.2. Part (3) is justified using the Fourier transform and simple vector identities. Part (4) is a consequence of parts (2) and (3). Finally, part (5) follows from Remark 1.4.
+
+The spectral theorem for unbounded self-adjoint operators on Hilbert space [11, 12] can thus be applied to $\la$ in $\HH$ to obtain the solution to the initial value problem (1.2), (1.4) for initial data $f\in\D(\la)$. This solution is given by $u(x,t)=U(t)f(x)$, where $U(t)=\exp(-i\la t)$ is a one-parameter group of unitary operators in $\HH$. This group will be constructed below, based on an explicit representation for the resolvent $R(\z)=(\la-\z I)^{-1}$, or more specifically of the resolvent kernel $G(x,y,\z)$ satisfying
+\src{35}
+\eq{1.6}{R(\z)f(x)=\int G(x,y,\z)f(y)\,dy\in\D(\la),\quad f\in\HH,\quad\Im\z\ne0,\\
+ (\la-\z I)G(x,y,\z)=\delta(x-y)I,\\
+ LG(x',0+,y,\z)=LG(x',0-,y,\z),\\
+ LG(x',-a+,y,\z)=LG(x',-a-,y,\z).}
+Here $\delta(\cdot)$ is the delta function and the last two conditions (interface conditions at $x_3=0,-a$) are required by (1.5) in order that $R(\z)f\in\D(\la)$.
+
+Before proceeding to Section 2 and the construction of $G(x,y,\z)$ we present a brief discussion of the procedure used in Section 3 (see [2, 3, 8, 10]) to obtain the generalized eigenfunctions and Parseval identity from $G(x,y,\z)$ and the spectral theorem.
+
+First, the physical interpretation of $G(x,y,\z)$ from (1.6) as the stationary field at the point $x$ resulting from a superposition (with coefficient $f(y)$) of unit point sources at $y\in\operatorname{supp}f$ suggests seeking $G(x,y,\z)$ in the form
+\eq{1.7}{G(x,y,\z)=\sum_{j=0}^2\chi_j(y_3)G(x,y,\z)=\sum_{j=0}^2G_j(x,y,\z).}
+Thus $G_j(x,y,\z)$ corresponds to the field at $x$ due to a unit point source in the layer $\R_j^3$.
+
+For $f\in\HH$ let $R(\z)f(\cdot)=\int G(\cdot,y,\z)f(y)\,dy$ and denote the Fourier transform with respect to $x\in\R^n$ by
+\[
+ \F_x f(\eta)=(2\pi)^{-n/2}\int_{\R^n}e^{-ix\cdot\eta}f(x)\,dx,\quad \eta\in\R^n,
+\]
+and its inverse by $\F_x^*f(x)=\F_x f(-x)$. Thus for any $\psi\in\D(\R^3,\C^6)$, with $\F=\F_x$, $n=3$,
+\begin{align*}
+\langle\F\psi,E_j\F\chi_jR(\bar\z)f\rangle
+ &=\langle\psi,E_j\chi_j R(\bar\z)f\rangle=(\chi_j\psi,R(\bar\z)f)\\
+ &=(R(\z)\chi_j\psi,f)=\left(\int G_j(\cdot,y,\z)\psi(y)\,dy,f\right)\\
+ &=\left(\int\F_y^*G_j(\cdot,\eta,\z)\F\psi(\eta)\,d\eta,f\right)\\
+ &=\left\langle\F\psi,E_j\int(\F_y^*G_j E_j^{-1})^*E(x)f(x)\,dx\right\rangle .
+\end{align*}
+\src{36}
+This implies
+\eq{1.8}{\F\chi_j R(\bar\z)f(\eta)=\int(\F_y^*G_j(x,\eta,\z)E_j^{-1})^*E(x)f(x)\,dx
+=\Psi_j f(\eta,\z).}
+Further, from the resolvent identity, the symmetry relation $R^*(\z)=R(\bar\z)$ and for $f\in\mathcal S(\R^3,\C^6)$ ($\mathcal S$ denotes the space of rapidly decreasing functions), and $0\ne\kappa\in\R$, $\lambda\in\R$, we have for $\z=\lambda+i\kappa$
+\eq{1.9}{(f,[R(\z)-R(\bar\z)]f)=2i\kappa(R(\bar\z)f,R(\bar\z)f)\\
+=2i\kappa\sum_{j=0}^2\langle\chi_jR(\bar\z)f,E_j\chi_jR(\bar\z)f\rangle\\
+=2i\kappa\sum_{j=0}^2\langle\Psi_j f(\cdot,\z),E_j\Psi_j f(\cdot,\z)\rangle
+=2i\kappa\sum_{j=0}^2\norm{\Psi_j f(\cdot,\z)}_j^2.}
+The spectral theorem thus implies
+\eq{1.10}{\norm f^2=(f,f)=\lim_{\kappa\downarrow0}(2\pi i)^{-1}
+\int_\R(f,[R(\lambda+i\kappa)-R(\lambda-i\kappa)]f)\,d\lambda\\
+=\lim_{\kappa\downarrow0}\sum_{j=0}^2\pi^{-1}\int_\R\kappa\norm{\Psi_j f(\cdot,\lambda+i\kappa)}_j^2\,d\lambda.}
+As will be seen later, the value $\z=0$ is an eigenvalue for $\la$ which is embedded in the continuous spectrum. In order to avoid technical difficulties in obtaining the Parseval identity from (1.10) (due to this embedded eigenvalue), we consider functions $f$ in that equation with the further properties $\F f\in\D(\R^3,\C^6)$ and $\operatorname{supp}\F f\cap\{|\x|=0\}=\varnothing$, where $\eta=(\x,\rho)$, $\x=(\x_1,\x_2)\in\R^2$, $\rho\in\R$. Then, as in Lemma 4.5 of [2], there exists a $\delta$ (depending on $f$) so that $R(\z)f$ is analytic in the punctured disk $\{|\z|<2\delta\}\setminus\{0\}$. Thus we can deform the $\z$ contour of integration to obtain
+\eq{1.11}{\norm f^2=\lim_{\kappa\downarrow0}\frac1{2\pi i}\left\{-\int_{c_\kappa}(f,R(\z)f)\,d\z
++\int_{|\lambda|>\delta}(f,[R(\z)-R(\bar\z)]f)\,d\lambda\right\}.}
+\src{37}
+where $c_\kappa$ is the positively oriented circle $\{|\z|=\kappa\}$. The projection $\Pi_0$ onto the null space $N(\la)$ of $\la$ in $\HH$ is computed in Section 3 from the formula
+\eq{1.12}{(f,\Pi_0 f)=-\operatorname*{Res}_{\z=0}(f,R(\z)f).}
+With this notation Eq.~(1.10) can be written as
+\eq{1.13}{\norm f^2=(f,\Pi_0f)+\lim_{\kappa\downarrow0}\sum_{j=0}^2\frac{\kappa}{\pi}
+\int_{|\lambda|>\delta}\norm{\Psi_j f(\cdot,\lambda+i\kappa)}_j^2\,d\lambda\\
+=(f,\Pi_0f)+\lim_{\kappa\downarrow0}\int_{\R^3}\sum_{j=0}^2\frac{\kappa}{\pi}
+\int_{|\lambda|>\delta}|\Psi_j f(\eta,\lambda+i\kappa)|_j^2\,d\lambda\,d\eta.}
+Just as in [2, 3, 8, 10] we obtain the Parseval identity from (1.13) using the classical formula
+\eq{1.14}{\lim_{\kappa\downarrow0}\frac{\kappa}{\pi}\int_a^b\frac{\phi(\lambda)}{(\lambda-k)^2+\kappa^2}\,d\lambda=\chi_{(a,b)}(k)\phi(k).}
+valid for continuous functions $\phi$ and $k\ne a,b$. Note, for example, for $k(\eta)$ (see the discussion preceding (1.15)) real we have
+\[
+\frac{\kappa}{\pi}\int_\delta^\infty|\Psi_j f(\eta,\lambda+i\kappa)|_j^2\,d\lambda
+=\frac{\kappa}{\pi}\int_\delta^\infty
+\frac{|(\lambda-k(\eta)-i\kappa)\Psi_j f(\eta,\lambda+i\kappa)|_j^2}{(\lambda-k(\eta))^2+\kappa^2}\,d\lambda .
+\]
+The essential ingredients needed to derive the desired expansion from (1.13), (1.14) are the justification of interchange of limit in $\kappa$ and integration with respect to $\eta$ in (1.13) and the computation of the generalized eigenfunctions obtained as the residues at the singularities in $\z$ of $\F_y^*G_j(x,\eta,\z)$.
+
+Justifying the interchange of limits is an extremely tedious computation showing that the integrands in (1.13) are integrable in $\eta$ uniformly in $\kappa\in(0,\kappa_0]$. The reader is referred to the appendices in [2, 8] for a more detailed discussion of the necessary estimates.
+\src{38}
+The generalized eigenfunctions are obtained as follows. In Section 2 we construct $\F_y^*G_j(x,\eta,\z)$ and observe that for each fixed $\eta=(\x,\rho)$, $|\x|\ne0$, $\rho\ne0$, this matrix valued function has a finite number of simple real singularities $\z=k(\eta)$ (the number of singularities increases with increasing $|\x|$). For each such singularity we compute the residue at $\z=k(\eta)\ne0$,
+\eq{1.15}{S_j(x,\eta,k)=\lim_{\z\to k+i0}(k-\z)\F_y^*G_j(x,\eta,\z)E_j^{-1}.}
+which satisfies
+\eq{1.16}{(\la-kI)S_j=0,\qquad [LS_j]_0=[LS_j]_{-a}=0.}
+Furthermore the columns of $S_j(x,\eta,k(\eta))$ satisfy the field conditions in the generalized sense. These kernels define bounded integral operators $\Psi_j^k:\HH\to K_j$ with adjoints $\Psi_j^{k*}:K_j\to\HH$,
+\eq{1.17}{\Psi_j^k f(\eta)=\int\tr\overline{S_j(x,\eta,k)}E(x)f(x)\,dx,\quad
+\Psi_j^{k*}g(x)=\int S_j(x,\eta,k)E_jg(\eta)\,d\eta.}
+With this notation, (1.13) with the aid of (1.14) becomes
+\eq{1.18}{\norm f^2=(f,\Pi_0 f)+\sum_k\sum_{j=0}^2\norm{\Psi_j^k f}_j^2
+=(f,\Pi_0 f)+\sum_k\sum_{j=0}^2(f,\Psi_j^{k*}\Psi_j^k f).}
+The sum on $k$ here is finite for the special functions $f$ satisfying $\F f\in\D(\R^3,\C^6)$, $\operatorname{supp}\F f\cap\{|\x|=0\}=\varnothing$. The notation $\sum_k$ is abusive but is intended to indicate the sum over the singularities $\z=k(\eta)$, $\eta\in\operatorname{supp}\F f$, of $\F_y^*G(x,\eta,\z)$. These singularities corresponding to the propagation speeds for the plane wave and trapped wave modes are described in Section 3.
+
+Equation (1.18) yields the Parseval identity obtained in (3.51) and as will be seen in Section 3, we obtain very simple expressions in terms of TM and TE modes for the generalized eigenfunctions
+\[
+ S(x,\eta,k(\eta))=\sum_{j=0}^2 S_j(x,\eta,k(\eta)).
+\]
+We now proceed to formalize the above discussion.
+\src{39}
+\section{The resolvent and resolvent kernel}
+Extending the procedure in [2, 3, 8--10] we seek $G=\sum_{j=0}^2G_j$ as in (1.7) with the terms sought in the form (arguments $x,y,\z$ suppressed)
+\eq{2.1$_0$}{G_0=\chi_0(y_3)\{\chi_0(x_3)[I_0-R_0]+\chi_1(x_3)S_{01}+\chi_2(x_3)T_{02}\},}
+\eq{2.1$_1$}{G_1=\chi_1(y_3)\{\chi_1(x_3)[I_1-R_1]+\chi_0(x_3)T_{10}+\chi_2(x_3)T_{12}\},}
+\eq{2.1$_2$}{G_2=\chi_2(y_3)\{\chi_2(x_3)[I_2-R_2]+\chi_1(x_3)S_{21}+\chi_0(x_3)T_{20}\}.}
+In the term $A_{ij}$, the $i$ indicates the medium of the source and the $j$ indicates the medium in which the wave exists.
+
+The expressions $I_j(x,y,\z)$ are the free space fundamental solutions for the operators $\la_j=E_j^{-1}A$. They are obtained explicitly in (2.6)--(2.14) from the defining equation
+\eq{2.2}{(\la_j-\z I)I_j=\delta(x-y)I,\qquad\la_j=E_j^{-1}A.}
+using the Fourier transform in $\mathcal S'$ (the space of tempered distributions) and the resolution of the identity for the symbol $\la_j(\eta)$.
+
+In order that $G$ satisfy the conditions in (1.6), the remaining terms in (2.1) are to be constructed so that (denoting by $A_{ij}$ any of the terms $R_j,S_{ij},T_{ij}$)
+\eq{2.3}{\chi_j(x_3)(\la_j-\z I)A_{ij}=0,}
+In addition, we require that the following interface and integrability conditions be satisfied, with only the normal argument displayed:
+\eq{2.4$_0$}{L[I_0-R_0](0+)=LS_{01}(0-),\quad LS_{01}(-a+)=LT_{02}(-a-),}
+\eq{2.4$_1$}{L[I_1-R_1](0-)=LT_{10}(0+),\quad L[I_1-R_1](-a+)=LT_{12}(-a-),}
+\eq{2.4$_2$}{L[I_2-R_2](-a-)=LS_{21}(-a+),\quad LS_{21}(0-)=LT_{20}(0+),}
+\eq{2.5}{\int_{\R_i^3}A_{ij}(x,y,\z)f(y)\,dy\in L^2(\R_j^3,\C^6),\quad f\in L^2(\R_i^3,\C^6).}
+\src{40}
+Expressions $A_{ij}$ satisfying (2.3), (2.5) are easily written down using information gained from explicit formulas for the traces of $\F_{x'}I_j(\x,x_3,y,\z)$ on the hyperplanes $x_3=0,x_3=-a$.
+
+These explicit formulas are obtained using the Fourier transform, the residue theorem and the resolution of the identity for the matrices $\la_j(\eta)$. For $\eta\in\R^3\setminus\{0\}$, the matrices $\la_j(\eta)$ are given by
+\eq{2.6}{\la_j(\eta)=\begin{pmatrix}0&-\e_j^{-1}\hat\eta\\\mu_j^{-1}\hat\eta&0\end{pmatrix},\quad
+\hat\eta=\begin{pmatrix}0&-\rho&\x_2\\\rho&0&-\x_1\\-\x_2&\x_1&0\end{pmatrix}.}
+with characteristic polynomial
+\eq{2.7}{\det(\la_j(\eta)-\z I)=\z^2(\z^2-c_j^2|\eta|^2)^2,\quad c_j^2=(\e_j\mu_j)^{-1}.}
+Thus $\la_j(\eta)$ has eigenvalues $\lambda_{kj}(\eta)=kc_j|\eta|$, $k=0,\pm1$, each of multiplicity two. The projection onto the zero eigenspace is given in terms of the orthonormal eigenvectors by
+\eq{2.8}{\eta_m=|\eta|^{-1}\binom{\eta}{0},\quad\eta_e=|\eta|^{-1}\binom{0}{\eta},\qquad P_{0j}=\eta_m\eta_m^t+\eta_e\eta_e^t.}
+Similarly, defining
+\eq{2.9}{m_j(h,b)=\tr[-h\x_1,-h\x_2,q^2,\e_j b\x_2,-\e_j b\x_1,0],\\
+e_j(h,b)=\tr[-\mu_j b\x_2,\mu_j b\x_1,0,-h\x_1,-h\x_2,q^2].}
+\eq{2.10}{N_{mj}(b)=(bq\sqrt{2\mu_j})^{-1},\quad N_{ej}(b)=(bq\sqrt{2\e_j})^{-1}.}
+we obtain the $E_j$-orthonormal eigenvectors and projections corresponding to the nonzero eigenvalues $\lambda_{kj}$, $k=\pm1$:
+\eq{2.11}{s_{kj}=w_{sj}^{-1}N_{sj}(\lambda_{kj})s_j(\rho,\lambda_{kj}),\quad
+P_{kj}=\sum_s s_{kj}s_{kj}^t E_j.}
+The vectors $m_{kj},e_{kj}$ satisfy the properties
+\eq{2.12}{s_{kj}^t E_j s'_{kj}=\delta_{ss'},\quad(\la_j(\eta)-\lambda_{kj}I)s_{kj}=0.}
+where $l,i,j=0,1,2$ and $k,p=\pm1$, $s,s'=m,e$.
+\src{41}
+\eq{2.13}{\sum_{k=-1}^1P_{kj}=I,\qquad(\la_j(\eta)-\z I)^{-1}=\sum_{k=-1}^1\frac{P_{kj}}{\lambda_{kj}-\z}.}
+Using the Fourier transform in (2.2), with (2.8)--(2.13) we obtain
+\eq{2.14}{I_j=(2\pi)^{-3}\int e^{i(x-y)\cdot\eta}(\la_j(\eta)-\z I)^{-1}d\eta.}
+or for our purposes the more useful expression
+\eq{2.15}{\F_{x'} I_j=(2\pi)^{-2}e^{-iy'\cdot\x}\int e^{i(x_3-y_3)\rho}(\la_j(\x,\rho)-\z I)^{-1}d\rho.}
+where $x'=(x_1,x_2)$, $\eta=(\x,\rho)$, $\x=(\x_1,\x_2)$.
+
+In order to satisfy the interface conditions in (2.4), we need explicit formulas for $\chi_0(y_3)\F_{x'}I_0(0+)$, $\chi_1(y_3)\F_{x'}I_1(0-)$, $\chi_1(y_3)\F_{x'}I_1(-a+)$ and $\chi_2(y_3)\F_{x'}I_2(-a-)$. These expressions are easily obtained from (2.15) using the residue theorem. For fixed $q\ne0$ and $\Im\z\ne0$, $(\la_j(\x,\rho)-\z I)^{-1}$ is an analytic function of $\rho$ with simple poles in the upper and lower $\rho$-half spaces at $\rho=\pm\tau_j$,
+\eq{2.16}{\tau_j=c_j^{-1}\sqrt{\z^2-c_j^2q^2},\qquad\Im\tau_j>0.}
+Here we have taken the branch cut for the function $\tau_j$ in the $\z$-complex plane to be the rays $(-\infty,-c_jq]$ and $[c_jq,\infty)$. The functions $\tau_j$ are thus analytic functions in $\z$ away from these cuts and are parameterized by $q>0$.
+
+Now recalling the definitions in (2.9), (2.10), let $N_{sj}=N_{sj}(\z)$,
+\eq{2.17}{s'_{\pm j}=s_j(\pm\tau_j,\z),\quad s_{\pm j}=w_{sj}^{-1}N_{sj}(\z)s'_{\pm j},\quad
+ P(\pm\tau_j)=\sum_s s_{\pm j}s_{\pm j}^t E_j.}
+Simple applications of the residue theorem in (2.15) with the notation in (2.16), (2.17) yield the following formulas.
+Write $P_j^\pm=P(\pm\tau_j)$ and $I_j^\wedge=\F_{x'}I_j$. Residues give, with source in layer $j$,
+\eq{2.18}{I_0^\wedge(0+)=\alpha_0P_0^-,\quad I_2^\wedge(-a-)=\alpha_2P_2^+,\\
+ I_1^\wedge(0-)=\alpha_1 e^{-i\tau_1(y_3+a)}P_1^+,\quad
+ I_1^\wedge(-a+)=\alpha_1e^{i\tau_1 y_3}P_1^-.}
+\src{42}
+Here
+\eq{2.19}{\alpha_j=\frac{i l_j}{2\pi}e^{-iy'\cdot\x}
+\begin{cases}e^{i\tau_0 y_3}&j=0\\e^{i\tau_1 a}&j=1\\e^{-i\tau_2(y_3+a)}&j=2,\end{cases}
+\qquad l_j=c_j^{-2}\z/\tau_j.}
+The vectors $m_{\pm j},e_{\pm j}$ satisfy the properties (see (2.12))
+\eq{2.20}{s_{\pm j}^t E_j v_{\pm j}=\delta_{sv}
+\quad\text{(both vectors normalized, polarization $v=m,e$)}.}
+\eq{2.21}{(\la_j-\z I)e^{ix'\cdot\x\pm i\tau_j x_3}s_{\pm j}=0.}
+\emph{Remark 2.1.} (1) The properties in (2.21), the fact that $\Im\tau_j\ge0$ and the definition of $P(\pm\tau_j)$ in (2.17) allow us to write down many functions $A_{ij}$ satisfying (2.3) and (2.5) with suitable integrability. For example, for any matrix valued function $M(\x,y,\z)$ we have
+\[
+ (\la_0-\z I)e^{ix'\cdot\x}e^{i\tau_0x_3}P(\tau_0)M(\x,y,\z)=0.
+\]
+
+(2) The use of the notation $m,e$ for vectors (here referred to as TM (transverse magnetic) and TE (transverse electric) vectors) of the basic form in (2.9) is motivated by the following. Let $n=(0,0,1)$, $v=(\x_1,\x_2,h)$ and define the plane of incidence to be the span of $n$ and $v$. Then
+\[
+ m_j(h,b)=\tr[E_{\parallel j},H_{\perp j}],\qquad
+ e_j(h,b)=\tr[E_{\perp j},H_{\parallel j}],
+\]
+where
+\begin{gather*}
+ H_{\perp j}=\e_j b[\x_2,-\x_1,0],\qquad E_{\perp j}=\mu_j b[-\x_2,\x_1,0],\\
+ E_{\parallel j}=[-h\x_1,-h\x_2,q^2]=H_{\parallel j},\\
+ v\cdot H_{\perp j}=n\cdot H_{\perp j}=v\cdot E_{\perp j}=n\cdot E_{\perp j}=0,
+\end{gather*}
+implying $H_{\perp j}$ and $E_{\perp j}$ are perpendicular to the plane of incidence. Whereas
+\[
+ E_{\parallel j}=-\e_j^{-1}b^{-1}v\times H_{\perp j},\qquad
+ H_{\parallel j}=\mu_j^{-1}b^{-1}v\times E_{\perp j},
+\]
+so that $E_{\parallel j}$ and $H_{\parallel j}$ lie in the plane of incidence.
+\src{43}
+We are now in a position to write down the desired functions $A_{ij}$ satisfying (2.3), (2.5). These functions will be determined modulo twelve $6\times6$ matrices needed to satisfy the interface conditions in (2.4). Let
+Set $X=x_3+a$, $b=\tau_1a$, $F_j^\pm(u)=e^{\pm i\tau_j u}P_j^\pm$. Hats denote tangential transforms.
+\eq{2.22}{\widehat R_0=\alpha_0 F_0^+(x_3)C_0,\quad
+\widehat S_{01}=\frac{c_0^2}{c_1^2}\alpha_0[F_1^-(X)-F_1^+(X)C_{01}]D_{01},\\
+\widehat T_{02}=\frac{c_0^2}{c_2^2}\alpha_0F_2^-(X)D_{02}D_{01},\\
+\widehat R_1=\alpha_1[F_1^-(X)C_{-y1}+F_1^+(X)C_{+y1}],\\
+\widehat T_{10}=\frac{c_1^2}{c_0^2}\alpha_1 F_0^+(x_3)D_{y10},\quad
+\widehat T_{12}=\frac{c_1^2}{c_2^2}\alpha_1 F_2^-(X)D_{y12},\\
+\widehat R_2=\alpha_2 F_2^-(X)C_2,\quad
+\widehat S_{21}=\frac{c_2^2}{c_1^2}\alpha_2[F_1^+(X)-F_1^-(X)C_{21}]D_{21},\\
+\widehat T_{20}=\frac{c_2^2}{c_0^2}\alpha_2 F_0^+(x_3)D_{20}D_{21}.}
+Here $C_0,C_{01},D_{01},D_{02}$ are $6\times6$ matrix functions of $(\x,\z)$ to be chosen to satisfy (2.4)$_0$. The matrices $C_{\pm y1},D_{y10},D_{y12}$ are functions of $(\x,\z,y_3)$ chosen to satisfy (2.4)$_1$, and $C_2,C_{21},D_{21},D_{20}$ are chosen to satisfy (2.4)$_2$.
+
+Inserting the expressions in (2.22) into Eqs.~(2.4) and simplifying we obtain the following systems of equations which deliver the reflection and transmission coefficients:
+\eq{2.23$_0$}{LP_1^-=L[P_1^+C_{01}+(c_1/c_2)^2P_2^-D_{02}],\\
+LP_0^-=L[P_0^+C_0+(c_0/c_1)^2(F_1^-(a)-F_1^+(a)C_{01})D_{01}].}
+\eq{2.23$_1$}{L[e^{-i\tau_1(y_3+a)}P_1^+]=L[e^{-ib}P_1^- C_{-y1}+e^{ib}P_1^+C_{+y1}
+ +(c_1/c_0)^2P_0^+D_{y10}],\\
+ L[e^{i\tau_1y_3}P_1^-]=L[P_1^-C_{-y1}+P_1^+C_{+y1}+(c_1/c_2)^2P_2^-D_{y12}],}
+\eq{2.23$_2$}{L[e^{ib}P_1^+]=L[e^{-ib}P_1^- C_{21}+(c_1/c_0)^2P_0^+D_{20}],\\
+ LP_2^+=L[P_2^-C_2+(c_2/c_1)^2(P_1^+-P_1^-C_{21})D_{21}].}
+The solution to these systems of equations is by no means unique and of course neither is the approach to solving them. The key idea in the procedure used here for constructing these matrices was suggested by J. R. Schulenberger---a fact which is herewith respectfully acknowledged.
+\src{44}
+His observation was that physically a reflection matrix should turn an incident TE (TM) wave of one layer into a reflected TE (TM) wave of the same layer and a transmission matrix should turn an incident TE (TM) wave of one layer into a TE (TM) wave of another layer. With this idea in mind we seek matrices that perform such reflections and transmissions and at the same time do not couple TM and TE terms. We shall then seek the reflection and transmission matrices as appropriate linear combinations of these matrices.
+
+The desired matrices are obtained as follows. Let
+\eq{2.24}{h(u,v)=\begin{pmatrix}u^2&uv\\uv&v^2\end{pmatrix},\quad
+h_\pm^1=\operatorname{diag}(\pm h(\x_1,\x_2),q^2),\quad h^2=\operatorname{diag}(h(\x_2,-\x_1),0).}
+\eq{2.25}{H_\pm^m=q^{-2}\operatorname{diag}(h_\pm^1,h^2),\quad H_\pm^e=q^{-2}\operatorname{diag}(h^2,h_\pm^1).}
+Suppress the argument $\z$ of $N$. Put $B_{sij}=(w_{si}/w_{sj})\operatorname{diag}((\tau_j/\tau_i)I_2,1)$.
+\eq{2.26}{M^m_{ij}=\frac{N_{mj}}{N_{mi}}\operatorname{diag}(B_{mij},I_3),\quad M^e_{ij}=\frac{N_{ej}}{N_{ei}}\operatorname{diag}(I_3,B_{eij}),\\
+H_{ij}^s=M_{ij}^sH_+^s,\qquad Q=\operatorname{diag}(1,1,-1,-1,-1,1).}
+The following properties are easily checked using (2.9), (2.10) and (2.17).
+For $\sigma,p=\pm1$,
+\eq{2.27}{Qm_{\sigma j}=-m_{-\sigma j},\quad Qe_{\sigma j}=e_{-\sigma j},\quad
+H_p^s s_{\sigma j}=s_{p\sigma j},\quad H_{ij}^s s_{\sigma i}=s_{\sigma j}.}
+\eq{2.28}{H_{ij}^m e_{\sigma i}=H_{ij}^e m_{\sigma i}=0,\quad H_p^mH_\sigma^e=H_\sigma^eH_p^m=0.}
+Also $H_p^m e_{\sigma j}=H_p^e m_{\sigma j}=0$ and $H_{ij}^mH_{ij}^e=H_{ij}^eH_{ij}^m=0$. A simple consequence of (2.27) is that
+\eq{2.29}{s_{\sigma i}^t E_i H_{ij}^s=s_{\sigma j}^t E_j E_i E_j^{-1}.}
+\src{45}
+The reflection and transmission coefficients are with one slight variation sought in the form
+\eq{2.30}{s_m H^m+s_e H^e.}
+where $H^m,H^e$ are composed of known scalar and matrix factors and $s_m,s_e$ are scalar factors to be determined. In general $s_e$ is obtained from $s_m$ by the following transformation. For $p=(\e_0,\mu_0,\e_1,\mu_1,\e_2,\mu_2)$ use
+\eq{2.31}{T(p)=(\mu_0,\e_0,\mu_1,\e_1,\mu_2,\e_2),}
+i.e., $s_e(p)=s_m(T(p))$. Two other transformations will be used to obtain the matrices $C_{21},D_{20},C_2,D_{21},D_{y12}$ from $C_{01},D_{02},C_0,D_{01},D_{y10}$:
+\eq{2.32}{R(p)=(\e_2,\mu_2,\e_1,\mu_1,\e_0,\mu_0),\quad x_3\mapsto-(x_3+a).}
+The first transformation simply interchanges $(\e_0,\mu_0)$ and $(\e_2,\mu_2)$ and the second sends $(0,\infty)$ to $(-\infty,-a)$, $(-a,0)$ to $(-a,0)$ and $(-\infty,-a)$ to $(0,\infty)$.
+
+The matrices $C_{01},D_{02}$ satisfying the first equation in (2.23)$_0$ are sought in the form
+Define $D(i,j;t)=(c_j/c_i)^2E_iE_j^{-1}\sum_s(N_{si}/N_{sj})t_s H^s_{ji}$.
+\eq{2.33}{C_{01}=\sum_s r_{s01}H_-^s,\qquad D_{02}=D(1,2;t_{\cdot02}).}
+where $r_{m01},r_{e01},t_{m02},t_{e02}$ are to be determined. Substituting (2.33) into (2.23)$_0$ yields the two systems
+\eq{2.34}{Ls_{-1}=L[r_{s01}s_{+1}+(N_{s1}/N_{s2})t_{s02}s_{-2}].}
+Recalling the definitions of $m_{\pm j},e_{\pm j}$ in (2.17) and $L$ in (1.5), the equations in (2.34) reduce to the two $2\times2$ systems
+\eq{2.35}{\tau_1/w_1=-(\tau_1/w_1)r_{s01}+(\tau_2/w_2)t_{s02},\qquad 1=r_{s01}+t_{s02}.}
+It is obvious from (2.31), (2.35) that
+\eq{2.36}{r_{e01}=r_{m01}(T(p)),\qquad t_{e02}=t_{m02}(T(p)).}
+\src{46}
+Defining
+\eq{2.37}{\Delta_{sij}=w_i\tau_j+w_j\tau_i,\qquad\bD_{sij}=w_i\tau_j-w_j\tau_i.}
+and applying Cramer's rule to (2.35) yields, for TM and then by (2.36) for TE,
+\eq{2.38--2.39}{r_{s01}=\bD_{s12}/\Delta_{s12},\quad t_{s02}=2w_2\tau_1/\Delta_{s12}.}
+The matrices $C_{01},D_{02}$ are now obtained by substituting (2.38), (2.39) into (2.33).
+
+The matrices $C_{21},D_{20}$ satisfying (2.23)$_2$ are obtained from $C_{01},D_{02}$ using the transformation $p\to R(p)$ in (2.23) as follows. Defining
+\eq{2.40}{C_{121}=e^{-2ib}C_{21},\qquad D_{120}=e^{-ib}D_{20},}
+the first equation in (2.23)$_2$ becomes
+\[
+ LP_1^+=L[P_1^-C_{121}+(c_1/c_0)^2 P_0^+D_{120}].
+\]
+Seeking the matrices $C_{121},D_{120}$ in the form
+\eq{2.41}{C_{121}=\sum_s r_{s21} H_-^s,\qquad D_{120}=D(1,0;t_{\cdot20}),}
+and comparing the resulting equations with (2.35) we obtain
+\eq{2.42}{C_{21}=e^{2ib}C_{01}(R(p)),\qquad D_{20}=e^{ib}D_{02}(R(p)).}
+With the definitions in (2.32), (2.37) we have $\Delta_{s10}=\Delta_{s12}(R(p))$, $\dd_{s10}=\dd_{s12}(R(p))$ and (2.42) becomes
+\eq{2.43}{C_{21}=e^{2ib}\sum_s\frac{\dd_{s10}}{\Delta_{s10}}H_-^s,\quad
+D_{20}=e^{ib}(c_0/c_1)^2E_1E_0^{-1}
+\sum_s\frac{2w_0\tau_1 N_{s1}}{\Delta_{s10} N_{s0}}H_{01}^s.}
+The following expressions and their properties are useful in obtaining the remaining reflection and transmission matrices. Define
+\src{47}
+With $\sigma_m=1,\sigma_e=-1$, $u_2=x_3+a,u_0=-x_3$, write
+\eq{2.44}{Q_{s1j}(x_3)=e^{-i\tau_1u_j}I+\sigma_s\frac{\bD_{s1j}}{\Delta_{s1j}}e^{i\tau_1u_j}Q,\qquad
+\alpha_{\pm s12}=e^{-ib}\pm r_{s01}e^{ib}.}
+Thus $Q_{s10}(x_3)=Q_{s12}(-(x_3+a),R(p))$ and $Q_{s12}=Q_{s12}(0)$. A simple computation using (2.33), (2.38), (2.39) shows that
+\eq{2.45}{(e^{-ib}I-e^{ib}C_{01})s_{-1}=Q_{s12}(0)s_{-1}.}
+With this notation and on seeking $C_0,D_{01}$ in (2.23)$_0$ in the form
+\eq{2.46}{C_0=\sum_s r_{s0}H_-^s,\quad D_{01}=D(0,1;t_{\cdot01}).}
+the second equation in (2.23)$_0$ becomes
+\eq{2.47}{Ls_{-0}=L[r_{s0}s_{+0}+Q_{s12}(0)(N_{s0}/N_{s1})t_{s01}s_{-1}].}
+Just as in (2.34), (2.35) we obtain two $2\times2$ systems for the unknowns $r_{m0},t_{m01}$, $r_{e0},t_{e01}$. The first system is given below with $s=m$, and the second is obtained using $p\to T(p)$:
+\eq{2.48}{\tau_0/w_0=-(\tau_0/w_0)r_{s0}+\alpha_{+s12}(\tau_1/w_1)t_{s01},\quad
+1=r_{s0}+\alpha_{-s12}t_{s01}.}
+The solutions are given by
+\eq{2.49}{r_{m0}=\dd_{m0}/\Delta_{m0},\qquad t_{m01}=2\e_1\tau_0/\Delta_{m0},}
+where
+\eq{2.50}{\Delta_{m0}=\e_0\tau_1\alpha_{+m12}+\e_1\tau_0\alpha_{-m12}
+=\Delta_{m10}e^{-ib}-\dd_{m10}r_{m01}e^{ib},\\
+\dd_{m0}=\e_0\tau_1\alpha_{+m12}-\e_1\tau_0\alpha_{-m12}
+=-\dd_{m10}e^{-ib}+\Delta_{m10}r_{m01}e^{ib},}
+and the solutions $r_{e0},t_{e01}$ for the second system are obtained as
+\eq{2.51}{r_{e0}=r_{m0}(T(p))=\dd_{e0}/\Delta_{e0},\quad t_{e01}=t_{m01}(T(p))=2\mu_1\tau_0/\Delta_{e0},}
+\src{48}
+where
+\eq{2.52}{\Delta_{e0}=\Delta_{e10}e^{-ib}-\dd_{e10}r_{e01}e^{ib},\quad
+\dd_{e0}=-\dd_{e10}e^{-ib}+\Delta_{e10}r_{e01}e^{ib}.}
+We obtain $C_2,D_{21}$ for (2.23)$_2$ from $C_0,D_{01}$ using $p\to R(p)$ as follows. Define
+\eq{2.53}{D_{121}=e^{ib}D_{21},}
+evaluate the second equation in (2.23)$_2$ at $R(p)$ and use (2.40) to obtain
+\[
+ LP_0^-=L[P_0^+C_2(R(p))+(c_0/c_1)^2(e^{-ib}P_1^- -e^{ib}P_1^+ C_{01})D_{121}(R(p))].
+\]
+Now comparing this equation with the corresponding equation in (2.23)$_0$ we see that $C_2,D_{21}$ can be written as
+\eq{2.54}{C_2=C_0(R(p)),\qquad D_{21}=e^{-ib}D_{01}(R(p)).}
+Hence we obtain
+\eq{2.55}{C_2=\sum_s r_{s2}H_-^s,\qquad D_{21}=e^{-ib}D(2,1;t_{\cdot21}),}
+where
+\eq{2.56}{r_{s2}=r_{s0}(R(p))=\dd_{s2}/\Delta_{s2},\qquad
+t_{s21}=t_{s01}(R(p))=2w_1\tau_2/\Delta_{s2},}
+and
+\eq{2.57}{\Delta_{s2}=\Delta_{s0}(R(p))=\Delta_{s12}\Delta_{s0}/\Delta_{s10},\quad
+\dd_{s2}=\dd_{s0}(R(p)).}
+Thus it remains to compute $C_{\pm y1},D_{y10},D_{y12}$ satisfying (2.23)$_1$. At first glance these equations appear considerably more complicated than (2.23)$_0$, (2.23)$_2$. Even so, with the aid of two symmetry relations which are consequences of the self-adjointness of $\la$, more specifically from the identity
+\eq{2.58}{E(x)G(x,y,\z)=[E(y)G(y,x,\bar\z)]^*.}
+and keeping in mind our basic philosophy that reflection and transmission matrices should reflect and transmit TM and TE waves without coupling them, we are able to obtain $D_{y10}$ from the previously computed matrices $D_{01},C_{01}$.
+\src{49}
+We may then obtain $D_{y12}$ from $D_{y10}$ using the transformations $p\to R(p)$ and $x_3\to-(x_3+a)$. The matrices $C_{\pm y1}$ are then obtained by solving one $2\times2$ algebraic system and using the transformation $p\to T(p)$. We now formalize this discussion.
+
+In terms of the Fourier transform in the tangential variables, (2.58) can be written as
+\eq{2.59}{E(x_3)\F_{x'}G(\x,x_3,y,\z)=e^{-i(x'+y')\cdot\x}
+[E(y_3)\F_{y'}G(\x,y_3,x,\bar\z)]^*.}
+On equating the terms involving $\chi_1(y_3)\chi_0(x_3)$ and $\chi_1(x_3)\chi_2(y_3)$ using (2.1), (2.22), we obtain the two relations (with the reflected normal direction in the second)
+\eq{2.60}{P_0^+D_{y10}=(c_0/c_1)^2(\tau_1/\tau_0)e^{-ib}E_0^{-1}E_1D_{01}P_1^+
+[e^{-i\tau_1(y_3+a)}I-e^{i\tau_1(y_3+a)}C_{01}].}
+\[
+P_2^-D_{y12}=(c_2/c_1)^2(\tau_1/\tau_2)e^{-ib}E_2^{-1}E_1D_{21}P_1^-
+[e^{i\tau_1(y_3+a)}I-e^{-i\tau_1(y_3+a)}C_{21}].
+\]
+The definitions of $Q_{s12}(y_3)$ in (2.44) and the expressions in (2.45) imply
+\[
+ P_1^+[e^{-i\tau_1(y_3+a)}I-C_{01}e^{i\tau_1(y_3+a)}]
+ =P_1^+\sum_s H_+^s Q_{s12}(y_3),
+\]
+which from (2.60) suggests we seek $D_{y10}$ in the form
+\eq{2.61}{D_{y10}=(\tau_1/\tau_0)e^{-ib}D_{110}\sum_s H_+^s Q_{s12}(y_3).}
+Substituting $D_{01}$ from (2.46), (2.49), (2.51) in (2.61) we have
+\[
+ P_0^+D_{110}=\left[\sum_s\frac{N_{s0}}{N_{s1}}t_{s01}H_{01}^s\right]P_1^+
+ =\sum_s\frac{N_{s0}}{N_{s1}}t_{s01}s_{+0}s_{+1}^t E_1 ,
+\]
+which clearly holds if we take
+\eq{2.62}{D_{110}=\left[\sum_s(N_{s0}/N_{s1})t_{s01}H_{01}^s\right]E_1E_0^{-1}.}
+Finally, combining (2.61), (2.62) we obtain
+\eq{2.63}{D_{y10}=2\tau_1 e^{-ib} E_1E_0^{-1}\sum_s
+\frac{N_{s0}w_1}{N_{s1}\Delta_{s0}}Q_{s12}(y_3)H_{01}^s.}
+Evaluating the first expression in (2.60) using $p\to R(p)$ and $x_3\to-(x_3+a)$ (recalling that $C_{01}(R(p))=e^{-2ib}C_{21}$ and $D_{01}(R(p))=e^{ib}D_{21}$) and comparing with the second expression in (2.60) show that we can take
+\src{50}
+\eq{2.64}{D_{y12}=D_{y10}(R(p),-(y_3+a)).}
+Finally the expression for $D_{y10}$ in (2.63) and the first equation in (2.23)$_1$ suggest seeking $C_{\pm y1}$ in the forms
+\eq{2.65}{C_{-y1}=\sum_s r_{-s1}H_-^sQ_{s12}(y_3),\\
+ C_{+y1}=e^{-2ib}\left[e^{-i\tau_1y_3}I+\sum_s r_{+s1}H_+^sQ_{s12}(y_3)\right].}
+The first equation in (2.23)$_1$ reduces to
+\eq{2.66}{L[r_{-s1}s_{-1}+r_{+s1}s_{+1}]=-L[(c_1/c_0)^2(\tau_1/\tau_0)(N_{s0}/N_{s1})t_{s01}s_{+0}].}
+As in the earlier cases these reduce to two $2\times2$ systems and the solutions of the second system are obtained from the solutions of the first using the transformation $p\to T(p)$. The first system ($s=m$) is
+\eq{2.67}{r_{-s1}-r_{+s1}=2w_1\tau_0/\Delta_{s0},\quad
+r_{-s1}+r_{+s1}=-2w_0\tau_1/\Delta_{s0}.}
+with solutions, including the second system ($s=e$),
+\eq{2.68--2.69}{r_{-s1}=\bD_{s10}/\Delta_{s0},\quad r_{+s1}=-\Delta_{s10}/\Delta_{s0}.}
+It can be shown directly that the matrices $C_{\pm y1}$ constructed above also satisfy the second equation in (2.23)$_1$. Evaluating this second equation at $(R(p),-(x_3+a))$ and comparing with the first yields the useful identities
+\eq{2.70}{C_{\pm y1}=e^{\mp ib}C_{\mp y1}(R(p),-(y_3+a)).}
+We have thus obtained an explicit representation for a candidate for the Green's function $G(x,y,\z)$. More specifically we have $\F_{x'}G(\x,x_3,y,\z)$, whereas recalling the discussion in (1.8)--(1.18) what we actually want is $\F_y^*G(x,\eta,\z)$. With respect to the tangential variables we obtain
+\eq{2.71}{\F_{y'}^*G(x,\x,y_3,\z)=e^{i(x'+y')\cdot\x}\F_{x'}G(\x,x_3,y,\z).}
+and we need only apply $\F_{y_3}^*$ to obtain the desired result.
+\src{51}
+First consider the terms $\chi_j(x_3)\chi_j(y_3)\F_{y'}^*I_j(x,\x,y_3,\z)$ from (2.15) with (2.1), (2.71). The difficulty encountered in performing the transform in the $x_3$ variable is the presence of the terms $\chi_j(y_3)$. In order to overcome this we add and subtract terms to obtain expressions which can be computed explicitly using the Fourier inversion formula in $\mathcal S'$ and the residue theorem. We have, writing $\chi_j=\chi_j(x_3)$ outside transforms,
+\eq{2.72}{\chi_j\F_y^*(\chi_j(y_3)I_j)=\chi_j\F_y^*I_j-\chi_j\F_y^*((1-\chi_j(y_3))I_j).}
+i.e., writing $B_j(\tau)=(\la_j(\x,\tau)-\z I)^{-1}$, the right hand side is
+\begin{align*}
+ &\chi_j\F_{y_3}^*\left[(2\pi)^{-2}e^{ix'\cdot\x}\int e^{i(x_3-y_3)\tau}B_j(\tau)\,d\tau\right]\\
+ &-\chi_j\F_{y_3}^*\left[(2\pi)^{-2}e^{ix'\cdot\x}\chi_{\R\setminus\R_j}(y_3)
+ \int e^{i(x_3-y_3)\tau}B_j(\tau)\,d\tau\right].
+\end{align*}
+The Fourier inversion formula applied to the first term yields $\chi_j$ times
+\eq{2.73}{\F_y^*I_j=(2\pi)^{-3/2}e^{ix\cdot\eta}(\la_j(\eta)-\z I)^{-1}.}
+and the second term can be evaluated explicitly by direct integration and application of the residue theorem. For example, in the case $j=0$, $x_3\in\R_0$, $y_3\in\R\setminus\R_0$ implies $(x_3-y_3)\in\R_0$, so the integral with respect to $\tau$ in (2.72) can be evaluated using the residue theorem as in (2.15)--(2.19). Once this has been done the $y_3$ integration due to $\F_{y_3}^*$ can be performed directly and we obtain, with $K=(2\pi)^{-3/2}e^{ix'\cdot\x}$, $J_j=\chi_j\F_y^*(\chi_j(y_3)I_j)$,
+\eq{2.74$_0$}{J_0=\chi_0\F_y^*I_0-K\chi_0 e^{i\tau_0 x_3}l_0(\rho-\tau_0)^{-1}P_0^+.}
+The other two cases $j=1,2$ are computed in the same way and we obtain
+\eq{2.74$_1$}{J_1=\chi_1\F_y^* I_1-K\chi_1 l_1
+ \left[\frac{e^{-ia\rho}e^{i\tau_1 X}}{\rho-\tau_1}P_1^+
+ -\frac{e^{-i\tau_1x_3}}{\rho+\tau_1}P_1^-\right],}
+\src{52}
+and
+\eq{2.74$_2$}{J_2=\chi_2\F_y^*I_2+K\chi_2 e^{-ia\rho}e^{-i\tau_2 X}l_2(\rho+\tau_2)^{-1}P_2^-.}
+The application of $\F_{y_3}^*$ to all remaining terms $A_{ij}$ provides only integrals that can be integrated directly. For example, one obtains integrals like
+\[
+ \int\chi_0(y_3)e^{iy_3(\rho+\tau_0)}\,dy_3=i(\rho+\tau_0)^{-1},
+\]
+where the integration is possible since $\Im\tau_0>0$. Performing all such integrations and collecting all the results of this section we finally obtain the desired expressions for $\F_y^*G_j(x,\eta,\z)$, $j=0,1,2$,
+\eq{2.75}{\F_y^*G_j=\chi_j\F_y^* I_j+(2\pi)^{-1}e^{ix'\cdot\x}\sum_s V_{sj}.}
+where the terms $V_{m0},V_{e0},V_{m1},V_{e1}$ are given by the following expressions. To display both polarizations together put $b_{\pm j}=s'_{\pm j}$, $B_{\pm j}=b_{\pm j}^t E_j$, $C_j=(2\pi)^{-1/2}(2q^2\tau_j\z)^{-1}$, $X=x_3+a$.
+\begin{align}
+ V_{s0}=C_0\Big\{&
+ -\frac{\chi_0 e^{i\tau_0x_3}}{(\rho-\tau_0)w_0} b_{+0}B_{+0}\notag\\
+ &+\frac1{(\rho+\tau_0)\Delta_{s0}}
+ \Big[\chi_0e^{i\tau_0x_3}\dd_{s0}w_0^{-1}b_{+0}\notag\\
+ &\quad -2\chi_1\tau_0 Q_{s12}(x_3)b_{-1}
+ -4\chi_2\frac{w_1\tau_0\tau_1}{\Delta_{s12}}e^{-i\tau_2 X}b_{-2}
+ \Big]B_{-0}\Big\},\tag{2.76$_{s0}$}\\
+ V_{s1}=C_1\Big\{&
+ \frac{\chi_1e^{-i\tau_1 x_3}}{(\rho+\tau_1)w_1}b_{-1}B_{-1}
+ -\frac{\chi_1 e^{-ia\rho}e^{i\tau_1 X}}{(\rho-\tau_1)w_1}b_{+1}B_{+1}\notag\\
+ &-\frac1{\Delta_{s0}}\Big[
+ \left(\dd_{s10}\chi_1 e^{-i\tau_1 x_3}w_1^{-1}b_{-1}
+ -2\chi_0\tau_1 e^{i\tau_0 x_3}b_{+0}\right)B_{+1}U_{s12}\notag\\
+ &+\frac{\Delta_{s10}}{\Delta_{s12}}
+ \left(\dd_{s12}\chi_1e^{i\tau_1 X}w_1^{-1}b_{+1}
+ -2\chi_2\tau_1 e^{-i\tau_2 X}b_{-2}\right)B_{-1}U_{s10}\Big]\Big\}.\tag{2.76$_{s1}$}
+\end{align}
+\src{53}
+Here
+\begin{align*}
+ U_{s12}&=v_-(\rho-\tau_1)^{-1}I+\dd_{s12}\Delta_{s12}^{-1}v_+(\rho+\tau_1)^{-1}Q,\\
+ U_{s10}&=e^{-ib}(\rho+\tau_1)^{-1}v_+ I+\dd_{s10}\Delta_{s10}^{-1}(\rho-\tau_1)^{-1}e^{ib}v_-Q,\\
+ v_\pm&=e^{\pm ib}-e^{-ia\rho},
+\end{align*}
+and finally the terms $V_{m2}$ and $V_{e2}$ are given by
+\begin{align}
+ V_{s2}=C_2e^{-ia\rho}\Big\{&
+ \frac{\chi_2 e^{-i\tau_2 X}}{(\rho+\tau_2)w_2} b_{-2}B_{-2}\notag\\
+ &+\frac1{(\rho-\tau_2)\Delta_{s2}}\Big[-\chi_2\dd_{s2}w_2^{-1}e^{-i\tau_2 X}b_{-2}\notag\\
+ &+2\chi_1\tau_2 Q_{s10}(x_3)b_{+1}
+ +4\chi_0 e^{i\tau_0x_3}\frac{w_1\tau_1\tau_2}{\Delta_{s10}}b_{+0}\Big]B_{+2}\Big\}.\tag{2.76$_{s2}$}
+\end{align}
+It will be seen below that the operator
+\eq{2.77}{R(\z)f(x)=\int\F_y^*G(x,\eta,\z)\F_y f(\eta)\,d\eta\\
+ =\sum_{j=0}^2\chi_j\F^*[(\la_j(\eta)-\z I)^{-1}\F f]+\F_{\x}^*V_mf+\F_{\x}^*V_ef,}
+\src{54}
+where
+\[
+ V_sf=\int(V_{s0}+V_{s1}+V_{s2})\F_x f(\eta)\,d\rho,\quad s=e,m,
+\]
+defined for $\Im\z\ne0$ and $f\in\HH$, is the resolvent for $\la$.
+
+\textbf{Theorem 2.1.} For $\Im\z\ne0$, the operator $R(\z)$ given in (2.77) is the resolvent for $\la$ in $\HH$, i.e., $R(\z)$ is bounded, $R(\z)f\in\D(\la)$ and $(\la-\z I)R(\z)f=f$.
+
+\emph{Sketch of proof.} For $f\in\HH$ and $\Im\z\ne0$, we must show that
+\[
+ \F_{x'}R(\z)f(\x,x_3)=\sum_{j=0}^2\chi_j\F_{x_3}^*
+ [(\la_j(\eta)-\z I)^{-1}\F f]+V_mf+V_ef
+\]
+is in the corresponding weighted $L^2$ space. In what follows we shall use $c(\z)$ to denote a generic constant depending only on $\z$. Standard hyperbolic estimates [2, 8, 10] which follow easily from (2.7), (2.13) yield
+\eq{2.78}{\norm{\sum_j\chi_j\F^*[(\la_j(\eta)-\z I)^{-1}\F f]}^2\le C(\z)^2\norm f^2.}
+and thus we need only show $\norm{V_s f}^2\le c^2(\z)\norm f^2$, $s=e,m$. To this end note that for $\Im\z\ne0$ and the definition of $\tau_j$ in (2.16), the expressions $|\tau_j|,|\rho\pm\tau_j|,|\Delta_{sij}|$, $s=e,m$, are all bounded away from zero in $0<q<\infty$. The denominators in these terms also contain $|\Delta_{s0}|$, $|\Delta_{s2}|=|\Delta_{s12}\Delta_{s10}^{-1}\Delta_{s0}|$. We must show that these terms are bounded away from zero. This is done by showing that $\Delta_{s0}(\x,\z)=0$ is only possible for $\Im\z=0$. From (2.50), (2.52) we see that $\Delta_{s0}=0$ if and only if $\dd_{s10}\dd_{s12}/(\Delta_{s10}\Delta_{s12})=e^{-2i\tau_1a}$, and hence
+\eq{2.79}{\left|\frac{\bD_{s10}\bD_{s12}}{\Delta_{s10}\Delta_{s12}}\right|=e^{2a\Im\tau_1}>1.}
+We note that the right side of (2.79) is greater than one for $\Im\z\ne0$ since $\Im\tau_1>0$. We now show that the left side is less than or equal to one. Consider, for example, the case $s=m$. Then
+\eq{2.80}{\left|\frac{\dd_{mij}}{\Delta_{mij}}\right|
+ =\left[\frac{(\e_i\Re\tau_j-\e_j\Re\tau_i)^2+(\e_i\Im\tau_j-\e_j\Im\tau_i)^2}
+ {(\e_i\Re\tau_j+\e_j\Re\tau_i)^2+(\e_i\Im\tau_j+\e_j\Im\tau_i)^2}\right]^{1/2}\le1}
+since $\Im\tau_{i,j}\ge0$ for all $\Im\z\ne0$ and $\Re\tau_i,\Re\tau_j$ are either both greater than or equal to zero or both less than or equal to zero.
+\src{55}
+Therefore the left side in (2.80) and hence in (2.79) is less than or equal to one for $\Im\z\ne0$. Because $\Delta_{s0}$ is an analytic function of $\z$ for $\Im\z\ne0$ and can only be zero for real $\z$ we have for fixed $\Im\z\ne0$ that $|\Delta_{s0}|$ is bounded away from zero (using also its large-$q$ behavior).
+
+The required estimates for $\norm{V_s f}^2$ reduce to comparing the powers of $q$ in the numerators and denominators of the various terms. The arguments sketched below are almost identical to those found in [2]. Consider the case $V_m f(\x,x_3)=\int(\sum_{j=0}^2V_{mj}(x_3,\x,\z))\F f(\eta)\,d\rho$. A straightforward computation shows that if $k,k'$ are any of the terms $m'_{\pm j}$, then
+\[
+ |\tau_j|^{-1}|k^t k'|\le c(\z)q^3,\qquad
+ |\tau_l\Delta_{mij}^{-1}|,\quad|\dd_{m0}\Delta_{m0}^{-1}|,\quad
+ |\dd_{mij}\Delta_{mij}^{-1}|\le c(\z)
+\]
+for large $q$. Defining $\widehat f_j(\x,\rho)=\F_x(\chi_j(x_3)f)(\eta)$, $\widehat f_\pm(\x,\rho)=\F_x(\chi_{\pm\R_+}(x_3)f)(\eta)$ we obtain the following expressions for the integrals involving $\rho$ by using the residue theorem and noting that $\widehat f_j,\widehat f_\pm$ are each contained in the appropriate Hardy class of functions in the upper or lower half-planes. Write $\mathcal I[g]=(2\pi)^{-1/2}\int g(\rho)\F_x f(\eta)\,d\rho$. Then
+\begin{align*}
+ \mathcal I[(\rho\pm\tau_0)^{-1}]&=\mp(2\pi)^{1/2}i\widehat f_\pm(\x,\mp\tau_0),\\
+ \mathcal I[(\rho+\tau_2)^{-1}e^{-ia\rho}]&=-(2\pi)^{1/2}ie^{i\tau_2a}
+ [\widehat f_1(\x,-\tau_2)+\widehat f_0(\x,-\tau_2)],\\
+ \mathcal I[(\rho-\tau_2)^{-1}e^{-ia\rho}]&=(2\pi)^{1/2}ie^{-i\tau_2a}\widehat f_2(\x,\tau_2),\\
+ \mathcal I[(\rho-\tau_1)^{-1}v_-]&=(2\pi)^{1/2}ie^{-ib}\widehat f_1(\x,\tau_1),\\
+ \mathcal I[(\rho+\tau_1)^{-1}v_+]&=(2\pi)^{1/2}ie^{ib}\widehat f_1(\x,-\tau_1).
+\end{align*}
+The square of the absolute value of each of these terms is bounded by
+\[
+ c(\z)^2(q+1)^{-1}\int_\R|\F_{x'}f(\x,x_3)|^2\,dx_3.
+\]
+Consider, for example,
+\src{56}
+\begin{align*}
+ |\widehat f_-(\x,\tau_0)|^2&=\frac1{2\pi}\left|\int_{-\infty}^0 e^{-i\tau_0x_3}\F_{x'}f(\x,x_3)\,dx_3\right|^2\\
+ &\le\left(\int_{-\infty}^0e^{2\Im\tau_0 x_3}\,dx_3\right)
+ \left(\int_{-\infty}^0|\F_{x'}f(\x,x_3)|^2\,dx_3\right)\\
+ &\le(2\Im\tau_0)^{-1}\int_\R|\F_{x'}f(\x,x_3)|^2\,dx_3\\
+ &\le c(\z)^2(q+1)^{-1}\int_\R|\F_{x'}f(\x,x_3)|^2\,dx_3.
+\end{align*}
+With the above estimates we can bound the $L^2$ norm of each term in $V_m f(\x,x_3)$ just as in the following example:
+\begin{align*}
+ &\int_{\R^2}\int_\R\left|\chi_0e^{i\tau_0 x_3}\e_0^{-1}m'_{+0}(m'_{+0})^t E_0
+ (2q^2\tau_0\z)^{-1}\widehat f_-(\x,\tau_0)\right|^2dx_3\,d\x\\
+ &\le c^2(\z)\int_{\R^2}d\x\int_0^\infty q^2 e^{-2\Im\tau_0 x_3}|\widehat f_-(\x,\tau_0)|^2\,dx_3\\
+ &=c^2(\z)\int_{\R^2} q^2(2\Im\tau_0)^{-1}|\widehat f_-(\x,\tau_0)|^2\,d\x\\
+ &\le c^2(\z)\int_{\R^2}\int_\R|\F_{x'}f(\x,x_3)|^2\,dx_3\,d\x\le c^2(\z)\norm f^2 .
+\end{align*}
+Let $\phi,\psi\in\D(\R^3,\C^6)$ so that $\F_{x'}\phi(\x,x_3)$ is rapidly decreasing in $\x$. Setting $\phi_j=\chi_j\phi$, integrating by parts and recalling that $G(x,y,\z)$ was constructed to satisfy the interface conditions, we have
+\[
+(\la\psi,R(\z)\phi)=(\psi,\phi+\z R(\z)\phi).
+\]
+Hence $AR(\z)\phi=E(x)[\phi+\z R(\z)\phi]$, i.e., $R(\z)\phi\in\D(\la)$ and $(\la-\z I)R(\z)\phi=\phi$. Therefore $R(\z)$ agrees with the resolvent for $\la$ on a dense set. Since they are both continuous they coincide everywhere.
+\section{Generalized eigenfunctions, representation of the solution group and Parseval identity}
+The continuous part of the spectrum of $\la$ consists of the entire real line $\Im\z=0$ with $\z=0$ as an embedded eigenvalue. The generalized eigenfunctions associated with the continuous spectrum are of two basic types, (1) plane wave modes due to the singularities $\z=\lambda_{kj}(\eta)$, $j=0,2$, $k=\pm1$ of $\F_y^*G(x,\eta,\z)$, and (2) trapped wave modes due to the zeros of $\Delta_{s0}$, $s=e,m$, occurring in the denominators of $\F_y^*G_j(x,\eta,\z)$.
+\src{57}
+As will be seen later the apparent singularities $\z=\lambda_{k1}(\eta)$, $k=\pm1$, do not contribute generalized eigenfunctions.
+
+The zeros $\z=\z(q)$ of $\Delta_{s0}(\x,\z)$ and their properties are presented in Theorem 3.1. We first observe that the equations $\Delta_{s0}=0$, $s=e,m$, respectively, can be written in the useful forms
+\eq{3.1}{i\tan(\tau_1a)=\frac{w_1\tau_1(w_0\tau_2+w_2\tau_0)}
+{w_0w_2\tau_1^2+w_1^2\tau_0\tau_2}.}
+Write $B=w_0w_2\tau_1^2+w_1^2\tau_0\tau_2$, $T=w_1\tau_1(w_0\tau_2+w_2\tau_0)$. Then
+\eq{3.2}{i\tan(\tau_1a/2)=\frac{B\pm\sqrt{(w_0^2\tau_1^2-w_1^2\tau_0^2)(w_2^2\tau_1^2-w_1^2\tau_2^2)}}{T}.}
+In the special case of a symmetric waveguide (i.e., $\mu_0=\mu_2$, $\e_0=\e_2$) the equations in (3.2) reduce to the following simple equations for the even and odd TM and TE trapped mode frequencies:
+\eq{3.3}{i\tan(\tau_1a/2)=
+\begin{cases}w_1\tau_2/(w_2\tau_1)&\text{even},\\
+-w_2\tau_1/(w_1\tau_2)&\text{odd}.\end{cases}}
+\subsection*{Theorem 3.1}
+(1) For $s=e,m$ the zeros $\z=k(\x)=k(|\x|)$ of $\Delta_{s0}$ corresponding to trapped waves are real. There are no such zeros unless $n_{01},n_{21}>1$, $n_{ij}=c_i c_j^{-1}$, and in this case the roots occur in pairs $k_+(\x)=-k_-(\x)$,
+\[
+ c_1|\x|<k_+(\x)<\min(c_0,c_2)|\x|.
+\]
+Without loss of generality take $n_{02}>1$ for the asymmetric case.
+
+(2) Define
+\[
+d_j=\frac{\e_1\mu_j}{\e_j\mu_1},\quad
+L_m=d_0\sqrt{\frac{n_{01}^2-n_{21}^2}{n_{21}^2-1}},\quad
+L_e=d_0^{-2}L_m,\quad r=\frac1{a\sqrt{n_{21}^2-1}}.
+\]
+For the ordering in the paper assume $d_0>1$. The roots form two sequences indexed by $p=e,o$, called even and odd, of TM ($s=m$) and TE ($s=e$) frequencies.
+\src{58}
+These functions satisfy the following properties:
+(i) $k_n^{ps}(\x)=-k_{-n}^{ps}(\x)$ (sign labels are understood separately also at $n=0$). For fixed polarization and $q>0$ the roots are distinct.
+
+(ii) $k_n^{es}$ is defined for $q>rr_n^{es}$, $r_n^{es}=\tan^{-1}L_s+2n\pi$, $n=0,1,\ldots$. It is positive and bounded away from zero except for the fundamental symmetric branch. There are exactly $N+1$ such roots for $rr_N^{es}<q<rr_{N+1}^{es}$.
+
+(iii) $k_n^{os}$ is defined for $q>rr_n^{os}$, $r_n^{os}=\tan^{-1}L_s+(2n+1)\pi$. The same count holds with $o$ in place of $e$.
+
+(iv) $k_n^{ps}\to c_2rr_n^{ps}$ as $q\downarrow rr_n^{ps}$, $\p_q k_n^{ps}>0$ and $\p_q k_n^{ps}\to c_2$ at cutoff. Thus a $C^1$ extension to the left is $c_2q$. For each fixed branch $k_n^{ps}=c_1q+o(1)$ as $q\to\infty$. At fixed $q$ the sequences are finite, strictly increasing and contained in $(c_1q,c_2q)$.
+
+(v) In the symmetric case $L_s=0$ and at least two trapped modes exist for all $q>0$, namely $k_0^{es}$. For $L_e<L_m$, new TE modes occur at lower frequencies than the corresponding TM modes.
+
+\emph{Remark 3.1.} (1) It has already been shown in the proof of Theorem 2.1 (see (2.79), (2.80)) that the roots of $\Delta_{s0}=0$ are all real. For $\Im\z=0$ each $\tau_j$ is either real or pure imaginary. By a simple process of elimination it can be shown that zeros for trapped waves can only occur in the case $c_1<\min(c_0,c_2)$ and that these roots must lie in the intervals $(-\min(c_0,c_2)q,-c_1q)$, $(c_1q,\min(c_0,c_2)q)$.
+
+(2) The definitions of the functions $\tau_j$ in (2.16) imply that $\tau_j(-\bar\z)=-\overline{\tau_j(\z)}$, which in turn implies $\overline{\Delta_{s0}(\x,-\bar\z)}=-\Delta_{s0}(\x,\z)$. Hence the real roots of $\Delta_{s0}=0$ must occur in pairs, $k_+^s(\x)=-k_-^s(\x)$.
+
+(3) Combining the results of (1) and (2) at a real root $k>0$ we have
+\[
+ \tau_1(\x,\pm k+i0)=\pm c_1^{-1}|k^2-c_1^2q^2|^{1/2}=\pm|\tau_1|,
+ \quad\tau_j(\x,k)=ic_j^{-1}(c_j^2q^2-k^2)^{1/2}=i|\tau_j|\quad(j=0,2).
+\]
+(4) The existence of the roots of the theorem is a simple geometric consequence of the equations (3.1) or (3.2). A very useful notation in which to analyze these equations and obtain many of the properties in the theorem is to introduce the real variable $z$ and define $z_j$ and $V_j$ for $j=0,2$ as follows:
+\[
+ z=a\tau_1,\quad z_j^2=a^2(n_{j1}^2-1)q^2,\quad
+ a\tau_j=i n_{j1}^{-1}\sqrt{z_j^2-z^2},\quad V_j=d_j\sqrt{z_j^2-z^2}.
+\]
+Then (3.1) becomes
+\eq{3.4$_m$}{\tan z=\frac{z(V_2+V_0)}{z^2-V_0V_2}=\frac{T_m}{B_m},}
+\eq{3.4$_e$}{\tan z=\frac{z(d_2^{-2}V_2+d_0^{-2}V_0)}{z^2-d_0^{-2}d_2^{-2}V_0V_2}=\frac{T_e}{B_e}.}
+\src{59}
+Therefore Eqs.~(3.2) become
+\eq{3.5}{\tan(z/2)=-B_s/T_s\pm\sqrt{(B_s/T_s)^2+1},\quad 0<z<z_2.}
+In terms of these roots, the roots $k$ of $\Delta_{s0}=0$ are given by
+\eq{3.6}{k^2=c_1^2(a^{-2}z^2+q^2)=c_2^2(q^2-a^{-2}n_{21}^{-2}(z_2^2-z^2)).}
+\emph{Sketch of the proof.} Part (1) follows from the remark as does the first part of (2)(i). Parts (2)(ii) and (iii) are simple geometric consequences of (3.4) or (3.5), and (3.6). Simplicity is obtained by showing that $\p_\z\Delta_{s0}$ at a zero $k$ is not zero. We consider only the case $s=m$, the case $s=e$ is almost identical. It is easy to see that
+\[
+ \p_\z\Delta_{mij}=\e_i\e_j\z(\tau_i\tau_j)^{-1}\Delta_{eij},\qquad
+ \p_\z\dd_{mij}=-\e_i\e_j\z(\tau_i\tau_j)^{-1}\dd_{eij}.
+\]
+Hence, abbreviating $D_j=\Delta_{m1j}$, $\widetilde D_j=\dd_{m1j}$, $F_j=\Delta_{e1j}$, $\widetilde F_j=\dd_{e1j}$, $b=\tau_1a$,
+\begin{align*}
+ \p_\z\Delta_{m0}
+ &=\p_\z(D_0D_2e^{-ib}-\widetilde D_0\widetilde D_2 e^{ib})D_2^{-1}
+ +(D_0D_2e^{-ib}-\widetilde D_0\widetilde D_2e^{ib})\p_\z D_2^{-1}\\
+ &=\e_1\z\tau_1^{-1}\big[-ia\mu_1(D_0D_2e^{-ib}+\widetilde D_0\widetilde D_2e^{ib})\\
+ &\quad+(\tau_0\tau_2)^{-1}e^{-ib}(\e_0\tau_2 F_0D_2+\e_2\tau_0 F_2D_0)\\
+ &\quad+(\tau_0\tau_2)^{-1}e^{ib}(\e_0\tau_2 \widetilde F_0\widetilde D_2+
+ \e_2\tau_0\widetilde F_2\widetilde D_0)\big]D_2^{-1}\\
+ &\quad+(\p_\z D_2^{-1})(D_0D_2e^{-ib}-\widetilde D_0\widetilde D_2e^{ib}).
+\end{align*}
+At a zero $k$ of $\Delta_{m0}$ this can be written as
+\[
+ \p_\z\Delta_{m0}(\x,k)=\frac{\e_1 k}{\tau_1}D_0e^{-ib}
+ \left[-2ia\mu_1+\sum_{j=0,2}\frac{\e_j}{\tau_j}
+ \left(\frac{F_j}{D_j}+\frac{\widetilde F_j}{\widetilde D_j}\right)\right].
+\]
+Using the identity
+\[
+ \Delta_{mij}\dd_{eij}+\dd_{mij}\Delta_{eij}=2(c_j^{-2}-c_i^{-2})q^2
+\]
+we obtain
+\[
+ \p_\z\Delta_{m0}(\x,k)=-\frac{2\e_1 kD_0 e^{-ib}}{\tau_0\tau_1\tau_2}
+ \left[ia\mu_1\tau_0\tau_2+
+ \frac{\e_0\tau_2 q^2(c_1^{-2}-c_0^{-2})}{D_0\widetilde D_0}
+ +\frac{\e_2\tau_0 q^2(c_1^{-2}-c_2^{-2})}{D_2\widetilde D_2}\right].
+\]
+Substituting the expressions for $\tau_j$ in part (3) of Remark 3.1 at $k>0$, we have
+\src{60}
+\begin{align*}
+ \p_\z\Delta_{m0}(\x,k)&=\frac{-2i\e_1 k e^{-ib}D_0}{|\tau_1||\tau_2||\tau_0|}
+ \left[a\mu_1|\tau_0||\tau_2|+
+ \frac{\e_0|\tau_2|q^2 c_0^{-2}(n_{01}^2-1)}
+ {\e_1^2|\tau_0|^2+\e_0^2\tau_1^2}\right.\\
+ &\hspace{35mm}\left.+\frac{\e_2|\tau_0|q^2 c_2^{-2}(n_{21}^2-1)}
+ {\e_1^2|\tau_2|^2+\e_2^2\tau_1^2}\right]\ne0
+\end{align*}
+and hence the zeros are simple.
+
+The first result of (2)(iv) is a consequence of (3.6) and the fact that $k_n^{ps}$ occurs when $z\to z_2$ and $q\to rr_n^{ps}$, and the fact that $k_n^{ps}(\x)=c_1q+o(1)$ as $q\to\infty$ follows from (3.6) and the fact that $2n\pi<z<2(n+1)\pi$ for the pair of branches. The remaining results follow from an explicit computation of $\p_q\Delta_{s0}(\x,k(\x))=0$ where $k(\x)$ is a zero of $\Delta_{s0}$. This computation is somewhat lengthy and we shall only present the final result in the case $s=m$. From (3.4)$_m$ and recalling that at a root of this equation $z,V_j$ and $k$ are all functions of $q$ we have
+\eq{3.7}{\dot z=\p_q z=\frac{zq\{V_2 d_0^2 a^2(n_{01}^2-1)(z^2+V_2^2)
+ +V_0d_2^2a^2(n_{21}^2-1)(z^2+V_0^2)\}}{D},\\
+ D=V_0V_2[(z^2+V_0^2)(z^2+V_2^2)+(V_0+V_2)(z^2+V_0V_2)]\\
+ \qquad+z^2[V_2d_0^2(z^2+V_2^2)+V_0d_2^2(z^2+V_0^2)],}
+which is positive for $0<z<z_2$. Now from (3.6) we have
+\eq{3.8}{k\dot k=c_1^2(a^{-2}z\dot z+q).}
+and hence $\dot k(\x)>0$ for $q>0$ on the branch. Finally since $k_n^{ps}$ occurs for $z\to z_2$ and $q\to rr_n^{ps}$ we obtain from (3.6) that $k_n^{ps}\to c_2 q$ as $q\downarrow rr_n^{ps}$ and also using (3.7), (3.8), $(k_n^{ps})^\cdot\to c_2$ as $q\downarrow rr_n^{ps}$. This completes the proof of Theorem 3.1.
+Following the discussion in Section 1, we need to compute the residues of $\F_y^*G_j(x,\eta,\z)E_j^{-1}$ at the singularities $\{\lambda_{kj}(\eta)\},\{k_{\pm n}^{ps}\}$. The computation of these residues using the explicit expressions for $\F_y^*G_j(x,\eta,\z)$ in (2.75), (2.76), $j=0,1,2$, is straightforward. The following limits and notation are useful in recording the generalized eigenfunctions corresponding to the singularities $\z=\lambda_{kj}+i0$ (see (2.7), (2.16)):
+Let $k=\pm1$ now label the sign, and $\chi_\pm$ the half-line indicators. At $\z\to\lambda_{kj}+i0$,
+\eq{3.9}{\frac{\lambda_{kj}-\z}{\rho\pm\tau_j}\longrightarrow
+\mp\chi_{\mp k}(\rho)/l_j(\lambda_{kj}+i0),\qquad
+\frac{\lambda_{kj}-\z}{\rho\pm\tau_i}\longrightarrow0\quad(c_i\ne c_j).}
+Here $l_j(\z)=c_j^{-2}\z/\tau_j$, $\chi_{-k}(\rho)\tau_j(\x,\lambda_{kj}+i0)=-\chi_{-k}(\rho)\rho$ and $\chi_k(\rho)\tau_j(\x,\lambda_{kj}+i0)=\chi_k(\rho)\rho$.
+\src{61}
+For $\omega'=\x/|\eta|$, define
+\eq{3.10}{\alpha_{kj}=\tau_1(\x,\lambda_{kj}+i0),\quad
+\beta_{k2}=\tau_2(\x,\lambda_{k0}+i0),\quad\beta_{k0}=\tau_0(\x,\lambda_{k2}+i0),\\
+\tau_i(\x,\lambda_{kj}+i0)=|\eta|
+\begin{cases}k\sqrt{n_{ji}^2-|\omega'|^2}& n_{ji}\ge|\omega'|,\\
+i\sqrt{|\omega'|^2-n_{ji}^2}&n_{ji}<|\omega'|.\end{cases}}
+Here $\omega_3=\rho/|\eta|$, $\eta=(\x,\rho)\in\R^3$, $n_{02}>1$. With this notation we define the further expressions, writing $[A]_{kj}=A(\x,\lambda_{kj}+i0)$,
+\eq{3.11}{\Delta_{ksj12}=[\Delta_{s12}]_{kj},\quad
+ \dd_{ksj12}=[\dd_{s12}]_{kj},\quad
+ \Delta_{ksj10}=[\Delta_{s10}]_{kj},\quad \dd_{ksj10}=[\dd_{s10}]_{kj},\\
+ \Delta_{ksj}=[\Delta_{s0}]_{kj},\quad \dd_{ksj}=[\dd_{s0}]_{kj},\quad
+ \Delta'_{ksj}=[\Delta_{s2}]_{kj},\quad \dd'_{ksj}=[\dd_{s2}]_{kj},\\
+ s=e,m,\quad j=0,1,2,\quad k=\pm1.}
+Further, define the TM and TE plane wave vectors using (2.9),
+\eq{3.12}{s_{\pm kjl}=s_l(\pm\tau_l(\x,\lambda_{kj}+i0),\lambda_{kj}),\qquad s=m,e.}
+Now define the matrices (see the editorial note on (3.13) for the printed reflection factors)
+\eq{3.13$_0$}{Q_{km00}(x_3)=e^{ix_3\rho}I+e^{-ix_3\rho}\dd_{km012}\Delta_{km012}^{-1}Q,\\
+ Q_{km01}(x_3)=\frac{2\e_0|\rho|}{\Delta_{km0}}
+ (e^{-i\alpha_{k0}X}I+\dd_{km012}\Delta_{km012}^{-1}e^{i\alpha_{k0}X}Q),\\
+ Q_{km02}(x_3)=4\e_0\e_1|\rho|\alpha_{k0}(\Delta_{km012}\Delta_{km0})^{-1}e^{-i\beta_{k2}X},\\
+ Q_{ke0l}(x_3)=Q_{km0l}(x_3)(T(p)),\quad l=0,1,2,}
+and the matrices
+\eq{3.13$_2$}{Q_{km22}(x_3)=e^{i\rho X}I+e^{-i\rho X}\dd_{km210}\Delta_{km210}^{-1}Q,\\
+ Q_{km21}(x_3)=Q_{km01}(-X,R(p)),\qquad
+ Q_{km20}(x_3)=Q_{km02}(-X,R(p)),\\
+ Q_{ke2l}(x_3)=Q_{km2l}(x_3)(T(p)).}
+\src{62}
+Finally, using the above notations we define, with $A_{sj}=(\sqrt{2w_j}\,q|\eta|)^{-1}$ and $K=(2\pi)^{-3/2}e^{ix'\cdot\x}$,
+\eq{3.14$_0$}{\s_{ks0}(x,\eta)=K\chi_{-k}(\rho)A_{s0}
+ [\chi_0 Q_{ks00}s_{+k00}+\chi_1 Q_{ks01}s_{-k01}+\chi_2 Q_{ks02}s_{-k02}].}
+We also define
+\eq{3.14$_2$}{\s_{ks2}(x,\eta)=K\chi_k(\rho)A_{s2}
+ [\chi_2 Q_{ks22}s_{+k22}+\chi_1 Q_{ks21}s_{+k21}+\chi_0 Q_{ks20}s_{+k20}].}
+The generalized eigenfunction plane wave modes are given by
+\eq{3.15$_0$}{\Psi_{k0}(x,\eta)=\lim_{\z\to\lambda_{k0}+i0}(\lambda_{k0}-\z)\F_y^*G_0(x,\eta,\z)E_0^{-1}
+ =\sum_{s=m,e}\s_{ks0}(x,\eta)A_{s0}s_{+k00}^t,}
+\eq{3.15$_2$}{e^{ia\rho}\Psi_{k2}(x,\eta)=e^{ia\rho}\lim_{\z\to\lambda_{k2}+i0}
+ (\lambda_{k2}-\z)\F_y^*G_2(x,\eta,\z)E_2^{-1}\\
+ =\sum_{s=m,e}\s_{ks2}(x,\eta)A_{s2}s_{+k22}^t.}
+The vectors $\s_{kmj}(x,\eta),\s_{kej}(x,\eta)$ satisfy
+\eq{3.16}{(\la-\lambda_{kj}(\eta)I)\s_{kmj}(x,\eta)=0,\qquad
+ (\la-\lambda_{kj}(\eta)I)\s_{kej}(x,\eta)=0,}
+the conditions in Theorem 1.5, and the interface conditions in (1.5) so that an appropriate superposition on $\eta$ of these vectors satisfies the necessary conditions for residence in $\D(\la)\cap N(\la)^\perp$. Furthermore we have the relations
+\eq{3.17}{\s_{kmj}(x,\eta)^*\s_{kej}(x,\eta)=0,\quad
+ m_{\pm kjj}^* E_j m_{\pm kjj}=2\e_j q^2|\eta|^2,\quad
+ e_{\pm kjj}^* E_j e_{\pm kjj}=2\mu_j q^2|\eta|^2.}
+\src{63}
+It can be shown, either by direct estimation or as a consequence of the spectral theorem from (1.13), that the maps
+\eq{3.18}{\Psi_{kj}f(\eta)=\int\Psi_{kj}(x,\eta)^*E(x)f(x)\,dx}
+define bounded maps $\Psi_{kj}:\HH\to K_j$ with adjoints
+\eq{3.19}{\Psi_{kj}^*g(x)=\int\Psi_{kj}(x,\eta)E_jg(\eta)\,d\eta.}
+Using (3.15)$_j$, $j=0,2$, and (3.17), the transform pairs in (3.18), (3.19) combine to obtain bounded operators $\Pi_{kj}:\HH\to\HH$ given by
+\eq{3.20}{\Pi_{kj}=\Psi_{kj}^*\Psi_{kj}=\sum_s\s_{ksj}^*\s_{ksj}=\sum_s\Pi_{ksj}.}
+where
+\eq{3.21}{\s_{ksj}f(\eta)=\int\s_{ksj}(x,\eta)^*E(x)f(x)\,dx,\quad
+\s_{ksj}^*g(x)=\int\s_{ksj}(x,\eta)g(\eta)\,d\eta.}
+are bounded operators for $k=\pm1$, $s=e,m$. Again, using (3.17), the operators $\Pi_{ksj}$, $j=0,2$, $k=\pm1$, $s=e,m$, are orthogonal in $\HH$. It will be seen below that they are in fact orthogonal projections onto the TM and TE plane wave data in $\HH$.
+
+A relatively simple computation shows that
+\[
+ \Psi_{k1}(x,\eta)=\lim_{\z\to\lambda_{k1}+i0}(\lambda_{k1}-\z)\F_y^*G_1(x,\eta,\z)E_1^{-1}\equiv0 .
+\]
+Namely, from (2.76) we have, as $\z\to\lambda_{k1}+i0$,
+\begin{gather*}
+ \lim(\lambda_{k1}-\z)v_\pm=0,\qquad \lim(\lambda_{k1}-\z)U_{s1j}=0,\\
+ \lim\Big\{(\lambda_{k1}-\z)(\la_1(\eta)-\z I)^{-1}
+ +\frac{\lambda_{k1}-\z}{2\z q^2\tau_1}
+ \sum_{s=m,e}\left[\frac{s'_{-1}(s'_{-1})^t E_1}{w_1(\rho+\tau_1)}
+ -\frac{s'_{+1}(s'_{+1})^t E_1}{w_1(\rho-\tau_1)}\right]\Big\}=0,
+\end{gather*}
+hence $\Psi_{k1}(x,\eta)\equiv0$. Physically this result is altogether reasonable. No plane wave modes with the phase speed $c_1$ of the layer are to be expected.
+\src{64}
+The computation of the generalized eigenfunctions corresponding to the trapped modes and the projections onto their respective subspaces in $\HH$ proceeds, initially, in much the same way as the plane wave case. The final results are remarkably simple although the intermediate computations are a bit messy. The final results are contained in (3.36), (3.39), (3.40), (3.41), (3.42). Intended as a road map to the final results, we present a sketch of the intermediate steps in the case $s=m$ for the reader interested in working through all the details. The general program proceeds as follows.
+
+At a zero $l\equiv l(\x)=\z$ of $\Delta_{s0}$, $s=e,m$, we compute the residues, $j=0,1,2$,
+\eq{3.23}{\s'_{sj}(x,\eta,l)=\lim_{\z\to l+i0}(l-\z)\F_y^*G_j(x,\eta,\z)E_j^{-1}.}
+Just as in (3.18), (3.19) we obtain the bounded maps $\s'_{sj}(l):\HH\to K_j$ with adjoints
+\eq{3.24--3.25}{\s'_{sj}(l)f(\eta)=\int\s'_{sj}(x,\eta,l)^*E(x)f(x)\,dx,\\
+\s'_{sj}(l)^*g(x)=\int\s'_{sj}(x,\eta,l)E_jg(\eta)\,d\eta.}
+Combining these transform pairs we obtain the operators on $\HH$
+\eq{3.26}{\Pi_s(l)f=\sum_{j=0}^2(\s'_{sj}(l)^*\s'_{sj}(l))f.}
+A straightforward but lengthy simplification then yields the factorization
+\eq{3.27}{\Pi_s(l)f=\F_{x'}^*\left[\sigma_s(\x,x_3,l)\int_\R\sigma_s(\x,y_3,l)^*
+ E(y_3)\F_{x'} f(\x,y_3)\,dy_3\right]\\
+ =\s_s(l)^*\s_s(l)f,}
+where
+\begin{gather*}
+ \s_s(l)f=\int_\R\sigma_s(\x,y_3,l)^*E(y_3)\F_{x'}f(\x,y_3)\,dy_3,
+ \qquad \s_s(l):\HH\to L^2(\R^2,\C),\\
+ \s_s(l)^*g(x)=\F_{x'}^*(\sigma_s(\x,x_3,l)g(\x))(x').
+\end{gather*}
+As will be seen below the vectors $\sigma_s(\x,x_3,l)$ have a very simple form. From Theorem 3.1, the zeros $l\equiv k_{\pm n}^{ps}$ of $\Delta_{s0}$ occur for $q>rr_n^{ps}$.
+\src{65}
+For such an $l$ define $\chi_{r(l)}(q)$ to be the characteristic function of the interval $(rr_n^{ps},\infty)$. Let
+\eq{3.28}{\Delta_{sij}(l)=\Delta_{sij}(\x,l),\quad \dd_{sij}(l)=\dd_{sij}(\x,l),\\
+ \Delta_s(l)=\lim_{\z\to l+i0}\frac{\Delta_{s0}}{l-\z}=-\p_\z\Delta_{s0}\big|_{\z=l}
+ \quad\text{(see the proof of Theorem 3.1)},}
+\eq{3.29}{i|\tau_j(l)|=\tau_j(\x,l),\quad j=0,2,\qquad\tau_1(l)=\tau_1(\x,l),}
+\eq{3.30}{m_{\pm j}(l)=m_j(\pm\tau_j(\x,l),l),\qquad e_{\pm j}(l)=e_j(\pm\tau_j(\x,l),l).}
+We also obtain several useful relations as consequences of $\Delta_{s0}(\x,l)=0$. In the following displays all factors are evaluated at $l$, $b=\tau_1(l)a$.
+\eq{3.31}{\frac{\bD_{s10}}{\Delta_{s10}}e^{ib}=\frac{\Delta_{s12}}{\bD_{s12}}e^{-ib}.}
+The expressions for $\alpha_{+s12},\alpha_{+s10}$ from (2.44) become
+\eq{3.32}{\alpha_{+m12}=2\e_1\tau_0 e^{-ib}(\dd_{m10})^{-1},\qquad
+ \alpha_{+m10}=2\e_1\tau_2 e^{-ib}(\dd_{m12})^{-1}.}
+From (2.52), (2.57)
+\eq{3.33}{\dd_{m0}=4\e_0\e_1 i|\tau_0|\tau_1e^{-ib}(\dd_{m10})^{-1},\quad
+ \dd_{m2}=4\e_2\e_1 i|\tau_2|\tau_1e^{-ib}(\dd_{m12})^{-1},}
+with corresponding expressions obtained for $\alpha_{+e12},\alpha_{+e10},\dd_{e0},\dd_{e2}$ by using the transformation $p\to T(p)$. \emph{[Editorial caution. See the \hyperref[extraChecks]{residue checks} before using (3.34)--(3.36).]} Finally from (2.76)$_{s1}$, (2.44) we have, in the notation of the original,
+\eq{3.34}{U_{m10}=e^{-ib}\Delta_{m12}(\dd_{m12})^{-1}Q U_{m12},\\
+ Q'_{m10}(x_3)=\Delta_{m10}(\Delta_{m10})^{-1}e^{ib} Q'_{m12}(x_3)Q,\\
+ U_{e10}=e^{-ib}\Delta_{e12}(\dd_{e12})^{-1}Q U_{e12},\\
+ Q'_{e10}(x_3)=-\dd_{e10}(\Delta_{e10})^{-1}e^{ib}Q'_{e12}(x_3)Q.}
+With these observations we easily compute the expressions in (3.23) from (2.76)$_{sj}$. We shall present these intermediate formulas in the case $s=m$. Set $K=(2\pi)^{-3/2}e^{ix'\cdot\x}$.
+\eq{3.35$_0$}{\s'_{m0}(x,\eta,l)=\frac{K\,2\e_1\tau_1 e^{-ib}}{lq^2(\rho+i|\tau_0|)\Delta_m(l)\dd_{m10}}
+ \sigma'_m(\x,x_3,l)m_{-0}^t,}
+\eq{3.35$_1$}{\s'_{m1}(x,\eta,l)=\frac{-K}{lq^2\Delta_m(l)}\sigma'_m(\x,x_3,l)m_{+1}^t U_{m12},}
+\src{66}
+\eq{3.35$_2$}{\s'_{m2}(x,\eta,l)=\frac{-2K e^{-ia\rho}2\e_1\tau_1}{lq^2(\rho-i|\tau_2|)\Delta_m(l)\Delta_{m12}}
+ \sigma'_m(\x,x_3,l)m_{+2}^t,}
+where
+\eq{3.36}{\sigma'_m(\x,x_3,l)=\chi_{r(l)}(q)\Big\{\chi_0 e^{-|\tau_0|x_3}m_{+0}
+ -\chi_1\frac{e^{ib}\dd_{m10}}{2\e_1\tau_1}Q'_{m12}(x_3)m_{-1}\\
+ \hspace{22mm}-\chi_2e^{ib}\frac{\dd_{m10}}{\Delta_{m12}}e^{|\tau_2|(x_3+a)}m_{-2}\Big\}.}
+In order to obtain the desired factorization in (3.27), we use the explicit formulas in (3.35) and (3.36) to compute (3.26). The resulting expression in (3.26) simplifies considerably with the aid of the following results obtained by direct computation and use of the residue theorem:
+\begin{align}
+ m_{\pm j}^*E_jm_{\pm j}&=2\e_j q^4,\qquad j=0,2,\notag\\
+ m_{+1}^*E_1m_{+1}&=2\e_1^2\mu_1 l^2q^2,\qquad m_{+1}^* E_1 m_{-1}=2\e_1q^4,\notag\\
+ |v_\pm|^2&=4\sin^2(a(\rho\pm\tau_1)/2),\notag\\
+ \bar v_+v_-&=e^{-2ib}-e^{-ia(\tau_1-\rho)}-e^{-ia(\rho+\tau_1)}+1,\notag\\
+ \int(\rho^2+|\tau_j|^2)^{-1}\,d\rho&=\pi|\tau_j|^{-1},\quad
+ \int |v_\pm|^2(\rho\pm\tau_1)^{-2}\,d\rho=2\pi a,\notag\\
+ \int\frac{v_-\bar v_+}{\rho^2-\tau_1^2}\,d\rho&=2\pi a e^{-ib}b^{-1}\sin b.\tag{3.37}
+\end{align}
+Also, with $R_{sj}=\dd_{s1j}/\Delta_{s1j}$,
+\eq{3.38}{\int m_{+1}^t U_{m12} E_1 U_{m12}^*\overline{m_{+1}}\,d\rho
+ =8\pi a\e_1 q^2\left\{\e_1\mu_1 l^2-q^2e^{ib}(R_{m2}+R_{m0})\frac{\sin b}{2b}\right\}\\
+ \equiv8\pi a\e_1 q^2\gamma_m(l).}
+For any $f\in\HH$ (in the sense of $L^2$) we have
+\src{67}
+\eq{3.39}{\F_{x'}\Pi_m(l)f(\x,x_3)=\F_{x'}\sum_{j=0}^2(\s'_{mj}(l)^*\s'_{mj}(l)f)(\x,x_3)\\
+ =\frac{\alpha_m^2(l)}{l^2 q^2|\Delta_m(l)|^2}\sigma'_m(\x,x_3,l)
+ \int_\R\sigma'_m(\x,y_3,l)^*E(y)\F_{y'}f(\x,y_3)\,dy_3\\
+ \equiv\F_{x'}\s_m(l)^*\s_m(l)f(\x,x_3),}
+where
+\begin{gather*}
+ \alpha_m^2(l)=4\e_1^2\tau_1^2 q^2
+ \left(\frac{\e_0}{|\tau_0||\Delta_{m10}|^2}+
+ \frac{\e_2}{|\tau_2||\Delta_{m12}|^2}\right)+4a\e_1\gamma_m(l),\\
+ \gamma_m(l)=\e_1\mu_1 l^2-q^2 e^{ib}(R_{m2}+R_{m0})(2b)^{-1}\sin b .
+\end{gather*}
+On defining
+\eq{3.40}{\sigma_m(\x,x_3,l)=\alpha_m(l)(lq|\Delta_m(l)|)^{-1}\sigma'_m(\x,x_3,l)}
+we obtain the desired result in (3.27) for the case $s=m$. In exactly the same way we obtain the following expressions for the case $s=e$. Let
+\begin{align}
+ \alpha_e^2(l)&=4\mu_1^2\tau_1^2 q^2
+ \left(\frac{\mu_0}{|\tau_0||\Delta_{e10}|^2}+
+ \frac{\mu_2}{|\tau_2||\Delta_{e12}|^2}\right)+4a\mu_1\gamma_e(l),\notag\\
+ \gamma_e(l)&=\e_1\mu_1 l^2-q^2 e^{ib}(R_{e2}+R_{e0})(2b)^{-1}\sin b,\notag\\
+ \sigma_e(\x,x_3,l)&=\frac{\alpha_e(l)\chi_{r(l)}(q)}{lq|\Delta_e(l)|}\Big\{\chi_0e^{-|\tau_0|x_3}e_{+0}
+ -e^{ib}\chi_1\frac{\dd_{e10}}{2\mu_1\tau_1}Q'_{e12}(x_3)e_{-1}\notag\\
+ &\hspace{40mm}-\frac{\dd_{e10}}{\Delta_{e12}}e^{ib}\chi_2e^{|\tau_2|(x_3+a)}e_{-2}\Big\},\tag{3.41}
+\end{align}
+and for $f\in\HH$ define
+\eq{3.42}{\F_{x'}\Pi_e(l)f(\x,x_3)=\sigma_e(\x,x_3,l)
+ \int_\R\sigma_e(\x,y_3,l)^*E(y)\F_{x'}f(\x,y_3)\,dy_3\\
+ =\F_{x'}\s_e(l)^*\s_e(l)f(\x,x_3).}
+\src{68}
+It can be verified directly as in [2, 3] that the operators $\Pi_s(l)$ given in (3.39), (3.42) satisfy the following properties.
+
+\textbf{Theorem 3.2.} The operators $\Pi_s(k_{\pm n}^{ps})$, $p=e,o$, $s=e,m$, $n\in\mathbb Z_+$, are mutually orthogonal orthoprojectors in $\HH$, i.e.,
+\[
+ \Pi_s(l)\Pi_{s'}(l')=\delta_{ll'}\delta_{ss'}\Pi_s(l),\qquad
+ \Pi_s(l)^*=\Pi_s(l)
+\]
+(here $\delta_{ij}$ is the Kronecker delta).
+
+Indirect proofs of these results are available (see [2, 8]) but because of the particularly simple form of the vectors $\sigma_s(\x,x_3,l)$ these properties can also be verified directly. Direct verification, besides being an interesting exercise in freshman algebra, is useful as a check on all the previous computations. The only difficult parts of the proof are the proofs of the orthogonality relations and the fact that these operators are indeed projections. That $\Pi_s(l)^2=\Pi_s(l)$ requires establishing that, on the branch domain,
+\eq{3.43}{\int_\R \sigma_s(\x,u,l)^* E(u)\sigma_s(\x,u,l)\,du=1.}
+That $\Pi_s(l)\Pi_{s'}(l')=0$ for $s\ne s'$ is obvious since all TM and TE vectors ($m_\pm(l),e_\pm(l')$) are orthogonal. In order to show that $\Pi_s(l)\Pi_s(l')=0$ for $l\ne l'$ one must consider the two cases $l=-l'$ (which implies $\tau_1(l)=-\tau_1(l')$) and $l\ne-l'$ (which implies $\tau_1(l)\ne-\tau_1(l')$) and show that for fixed $\x\ne0$
+\eq{3.44}{\int_\R \sigma_s(\x,u,l)^* E(u)\sigma_s(\x,u,l')\,du=0\qquad(l\ne l').}
+The verifications of (3.43), (3.44) are straightforward and somewhat lengthy and will not be included.
+
+The trapped mode generalized eigenvectors $e^{ix'\cdot\x}\sigma_s(\x,x_3,l)$ in (3.40) and (3.41) satisfy the eigenvalue equation
+\eq{3.45}{(\la-lI)e^{ix'\cdot\x}\sigma_s(\x,x_3,l)=0.}
+the interface conditions in (1.5), and the conditions in Theorem 1.5(4) for residence in $N(\la)^\perp$. Thus appropriate superpositions of these vectors on $\x\in\R^2$ lie in $\D(\la)\cap N(\la)^\perp$.
+
+The final singularity of $\F_y^*G(x,\eta,\z)$ is the embedded eigenvalue $\z=0$. As indicated in the discussion at the end of Section 1, the residue for this singularity gives the projection $\Pi_0$ onto the null space of $\la$ in $\HH$.
+
+In particular, from (1.12) for $f$ satisfying $\F f\in\D(\R^3,\C^6)$ and $\operatorname{supp}\F f\cap\{|\x|=0\}=\varnothing$ it is the case that
+\[
+ (f,\Pi_0f)=-\operatorname*{Res}_{\z=0}(f,R(\z)f).
+\]
+\src{69}
+Hence we must compute
+\eq{3.46}{\lim_{\z\to0}(-\z\F_y^*G(x,\eta,\z)).}
+The computation of this residue is relatively easy using the expressions in (2.76)$_{sj}$. There does not appear to be as simple a factorization for the resulting expression as there was in the cases of the plane wave and trapped wave modes. For the sake of completeness we shall list the final results. Although the formulas are a bit messy, a check on the validity of these expressions has been carried out as in the case of the trapped mode projections, by directly verifying that $\Pi_0^2=\Pi_0$.
+
+We have
+\eq{3.47}{\Pi_0=\Pi_{m0}+\Pi_{e0},\qquad\Pi_{s0}=\sum_{j=0}^2\Pi_{sj0}.}
+$s=e,m$ where $\Pi_{m0},\Pi_{e0}$ are orthogonal projections in $\HH$. The terms $\Pi_{sj0}$ are not projections but this decomposition of $\Pi_{s0}$ is useful in recording the final results. Let
+\begin{gather*}
+ d_m=(d,\mathbf0),\quad d_e=(\mathbf0,d),\quad \mathbf0=(0,0,0),\quad d=(\x_1,\x_2,iq),\\
+ \eta_m=(\eta,\mathbf0),\quad\eta_e=(\mathbf0,\eta),\quad\eta=(\x_1,\x_2,\rho)\in\R^3.
+\end{gather*}
+Let $r_j=(\e_1-\e_j)/(\e_1+\e_j)$ for $j=0,2$. Then
+\begin{align}
+ \Delta_m&=(\e_0+\e_1)e^{qa}-(\e_1-\e_0)r_2 e^{-qa},\notag\\
+ \dd_m&=-(\e_1-\e_0)e^{qa}+(\e_1+\e_0)r_2 e^{-qa},\notag\\
+ \Delta'_m&=(\e_1+\e_2)e^{qa}-(\e_1-\e_2)r_0 e^{-qa},\notag\\
+ \dd'_m&=-(\e_1-\e_2)e^{qa}+(\e_1+\e_2)r_0 e^{-qa}.\tag{3.48}
+\end{align}
+These are the zero-frequency limits of $\Delta_{m0},\dd_{m0},\Delta_{m2},\dd_{m2}$ divided by $iq$ with the branch in (2.16). Now let
+\begin{align*}
+ f_j(x)&=\chi_j(x_3)f(x),\quad
+ \widetilde f_\pm(\x)=\int_{-a}^0 e^{\mp q(x_3+a)}\F_{x'}f(\x,x_3)\,dx_3,\\
+ \widetilde f_a(\x)&=\int_{-a}^0Q_{m12}(x_3)\F_{x'}f(\x,x_3)\,dx_3
+ =\widetilde f_-+r_2 Q\widetilde f_+,\\
+ \widetilde f(\x)&=\int_{-a}^0 Q_{m10}(x_3)\F_{x'}f(\x,x_3)\,dx_3
+ =e^{qa}\widetilde f_++r_0e^{-qa}Q\widetilde f_-,\\
+ \widetilde f_0(\x)&=\int_0^\infty e^{-qx_3}\F_{x'}f(\x,x_3)\,dx_3,\quad
+ \widetilde f_2(\x)=\int_{-\infty}^{-a}e^{q(x_3+a)}\F_{x'}f(\x,x_3)\,dx_3 .
+\end{align*}
+\src{70}
+\emph{[Editorial caution. For computation see the \hyperref[pulse]{supplement} and its independent static projection.]} With this notation the terms $\F_{x'}\Pi_{mj0}f(\x,x_3)$ are given by the following formulas. Set $P_j=\chi_j\F_{x_3}^*[|\eta|^{-2}\eta_m^t\eta_m\F_x f_j]$ with $\eta_m$ a row vector, and $X=x_3+a$.
+\begin{align}
+ \F_{x'}\Pi_{m00}f&=P_0+(2q\Delta_m)^{-1}
+ \{\chi_0 e^{-qx_3}\dd_m d_m^t+2\e_0\chi_1Q_{m12}(x_3)d_m^t\notag\\
+ &\hspace{25mm}+4\e_0\e_1(\e_1+\e_2)^{-1}\chi_2 e^{qX}\bar d_m^t\}d_m\widetilde f_0,\tag{3.49$_{m0}$}\\
+ \F_{x'}\Pi_{m10}f&=P_1+(2q\Delta_m)^{-1}
+ \{\chi_1 e^{qx_3}(\e_1-\e_0)\bar d_m^t+2\e_1\chi_0e^{-qx_3}d_m^t\}d_m\widetilde f_a\notag\\
+ &\quad+\frac{\e_1+\e_0}{2q\Delta_m(\e_1+\e_2)}
+ \{\chi_1 e^{-qX}(\e_1-\e_2)d_m^t+2\e_1\chi_2e^{qX}\bar d_m^t\}\bar d_m\widetilde f,\tag{3.49$_{m1}$}\\
+ \F_{x'}\Pi_{m20}f&=P_2+\frac{\e_1+\e_0}{2q\Delta_m(\e_1+\e_2)}
+ \{\chi_2 e^{qX}\dd'_m\bar d_m^t+2\e_2\chi_1 Q_{m10}(x_3)d_m^t\notag\\
+ &\hspace{25mm}+4\e_1\e_2(\e_1+\e_2)^{-1}\chi_0e^{-qx_3}d_m^t\}\bar d_m\widetilde f_2.\tag{3.49$_{m2}$}
+\end{align}
+The terms $\F_{x'}\Pi_{ej0}f(\x,x_3)$ are obtained from (3.49)$_{mj}$ using the transformation $p\to T(p)$ and interchanging the field blocks. For $j=0,1,2$ we have in this notation
+\eq{3.49$_{ej}$}{\F_{x'}\Pi_{ej0} f(\x,x_3)=\F_{x'}\Pi_{mj0} f(\x,x_3)(T(p)).}
+\subsection*{Theorem 3.3}
+The operators $\Pi_{s0},\Pi_{ksj},\Pi_s(l)$, $j=0,2$, $k=\pm1$, $s=e,m$, $l\in M_s=\{k_{\pm n}^{ps}:p=o,e,\ n=0,1,\ldots\}$, are mutually orthogonal orthoprojectors in $\HH$. Denoting their ranges by the corresponding calligraphic spaces, we have the orthogonal direct sum decomposition
+\eq{3.50}{\HH=\bigoplus_{s=e,m}\left\{\bigoplus_{k=\pm1,\ j=0,2}\HH_{ksj}
+\oplus\bigoplus_{l\in M_s}\HH_s(l)\oplus\HH_{s0}\right\}}
+and the Parseval identity for $\la$,
+\eq{3.51}{I_{\HH}=\sum_{s=e,m}\left\{\sum_{k=\pm1,\ j=0,2}\Pi_{ksj}
++\sum_{l\in M_s}\Pi_s(l)+\Pi_{s0}\right\}.}
+\src{71}
+The solution group $U(t)=\exp(-i\la t)$ has the representation for $f\in\HH$
+\eq{3.52}{U(t)f=\sum_{s=e,m}\left\{\sum_{k=\pm1,\ j=0,2}U_{ksj}(t)f+
+\sum_{l\in M_s}U_s(l)(t)f+\Pi_{s0}f\right\},}
+where
+\eq{3.53}{U_{ksj}(t)f=\s_{ksj}^*e^{-it\lambda_{kj}(\cdot)}\s_{ksj}f,\qquad
+ U_s(l)(t)f=\s_s(l)^*e^{-itl(\cdot)}\s_s(l)f.}
+The decomposition reduces $U(t)$ via these operators. The series indexed on $l$ converges in the norm of $\HH$ uniformly for $t\in\R$.
+
+\emph{Remark 3.1 (second occurrence).} 1. The decompositions in (3.50), (3.51), (3.52) for $s=e,m$ reflect the fact that data $f$ in $\HH$ as well as the solutions to (1.2), (1.4) decompose in pure TM and TE parts.
+
+2. $\Pi_0=\Pi_{e0}+\Pi_{m0}$ is the projection onto the null space of $\la$ and in (3.52) represents the static part of the solution.
+
+3. For $f\in\HH$ such that $\F f\in\D(\R^3,\C^6)$ the sum on $l\in M_s$ is finite. For general $f\in\HH$ the sum converges unconditionally in the norm of $\HH$. \emph{[The printing reads “absolutely”. See the convergence note.]}
+
+4. The proof of the orthogonality relations for the various operators can be proved indirectly as in [2, 3, 8]. This proof is based on the fact that for $f\in\D(\la)$, $s=e,m$, $l\in M_s$, $k=\pm1$, $j=0,2$,
+\[
+ \s_{ksj}\la f(\eta)=\lambda_{kj}(\eta)\s_{ksj}f(\eta),\qquad
+ \s_s(l)\la f(\x)=l(\x)\s_s(l)f(\x),\qquad \Pi_{s0}\la f=0 .
+\]
+These equations are also needed to verify that $u(x,t)=U(t)f(x)$, given in (3.52), is the solution to (1.2), (1.4). The reader is again referred to [2] for the proof of these relations.
+
+5. As indicated earlier one can show directly that the operators $\Pi_{s0},\Pi_s(l)$ are projections. We have not been able to find such a direct proof for the operators $\Pi_{ksj}$ but a very simple indirect proof using the orthogonality relations and Parseval identity is available. In particular for $f\in\HH$ we have by the Parseval identity (3.51)
+\[
+ \Pi_{ksj}f=\Pi_{ksj}\sum_{s'=e,m}\left\{\sum_{k'=\pm1,j'=0,2}\Pi_{k's'j'}f+
+ \sum_{l\in M_{s'}}\Pi_{s'}(l)f+\Pi_{s'0}f\right\}=\Pi_{ksj}^2 f,
+\]
+where the second equality follows from the orthogonality relations.
+\src{72}
+6. The proof of the Parseval identity consists of justifying the interchange of limit and integration in (1.13) and using the formula (1.14). For a complete description of the details involved in obtaining these results see [2, 8].
+
+7. The solution $u(x,t)=U(t)f(x)$ of (1.2), (1.4) consists of orthogonal TM and TE parts and each of these parts further decomposes into a static part, superpositions of reflected plane-wave modes, and superpositions of trapped wave modes. These terms are all mutually orthogonal.
+
+8. We anticipate that the techniques used here when applied in the case of an arbitrary number of dielectric layers can be adapted to provide a fairly simple procedure for computing the reflection and transmission coefficients and hence the Green's functions. Furthermore the reflection and transmission coefficients and Green's function have already been constructed using these techniques in the case of a dielectric layer sandwiched between a dielectric half space and a conducting half space. This problem is maximal dissipative but not self-adjoint, hence there is a unique $(C_0)$ contraction semigroup delivering solutions to the Cauchy problem. Combining the results of the present paper and the results of [3] it is expected that the solution semigroup for this problem can be obtained as in [3] where now there will be trapped waves from the layer with complex propagation speeds and also, possibly, surface waves and nonwaves. The counterpart of $\Delta_{s0}$ in this case is considerably more difficult to analyze. We have already shown that the problem in [10] can be obtained as a special case of this problem by allowing the conductivity of the lower half space to become infinite.
+\section*{Acknowledgments}
+This work was in part supported by the ANAH Corporation. I would like to express my gratitude to J. R. Schulenberger (President, ANAH Corporation) for his support in this endeavor.
+\section*{References}\begin{enumerate}\small\sloppy  
+\item L. M. BREKHOVSKIKH, “Waves in Layered Media,” Academic Press, New York, 1960. 
+\item D. S. GILLIAM AND J. R. SCHULENBERGER, Electromagnetic waves in a three-dimensional half space with a dissipative boundary, J. Math. Anal. Appl. 89 (1982), 129-185. 
+\item D. S. GILLIAM AND J. R. SCHULENBERGER, “The Propagation of Electromagnetic Waves through, along, and over a Conducting Half Space,” Res. Rep. No. 5, ANAH Corp., 1983. 
+\item J. L. LIONS AND E. MAGENES, “Non-homogeneous Boundary Value Problems and Applications,” Vol. 1, Springer-Verlag, New York, 1972. 
+\item D. MARCUSE, “Theory of Dielectric Optical Waveguides,” Academic Press, New York, 1974. 
+\src{73}
+\item D. MARCUSE, “Light Transmission Optics,” Van Nostrand-Reinhold, New York, 1972. 
+\item D. MARCUSE, “Integrated Optics,” IEEE Press, New York, 1973. 
+\item J. R. SCHULENBERGER, Boundary waves on perfect conductors, J. Math. Anal. Appl. 66 (1978), 514-549. 
+\item V. R. SCHULENBERGER, Elastic waves in $\R^2_+$, J. Differential Equations 29 (1978), 405--438. 
+\item V. R. SCHULENBERGER, “Electromagnetic Waves over a Dielectric-Clad Perfect Conductor in Three Dimensions,” Res. Rep. No. 2, ANAH Corp., 1980. 
+\item M. H. STONE, “Linear Transformations in Hilbert Space,” Amer. Math. Soc., Providence, R. I., 1932. 
+\item E. C. TITCHMARSH, “Eigenfunction Expansions Associated with Second-Order Differential Equations,” Oxford Univ. Press, London, 1946. 
+\item H. G. UNGER, “Planar Optical Waveguides and Fibres,” Oxford Univ. Press (Clarendon), London, 1977. 
+\item J. R. WAIT, “Electromagnetic Waves in Stratified Media,” Pergamon, Oxford, 1970. 
+\item C. H. WILCOX, Transient electromagnetic wave propagation in a dielectric waveguide, in “Symposia Mathematica, Vol. XVIII,” 1976.  \end{enumerate}
+\clearpage
+\phantomsection\label{edchecks}\pdfbookmark[1]{Editorial checks}{checks}\section*{Editorial checks against the 1985 printing}
+These are independent reading notes. Page numbers refer to the journal. The checks do not constitute a verification of every matrix entry or of completeness.
+
+\paragraph{Page 37, (1.14).} At $k=a$ or $b$ the limiting weight is $1/2$, as follows by integrating the Poisson kernel. This has no effect on an almost-everywhere statement away from threshold sets.
+
+\paragraph{Page 38, after (1.18).} Replace $\ne\varnothing$ by $=\varnothing$ in the support condition, consistently with pages 36 and 68. Avoiding the axis permits the contour argument around zero. Compact support alone gives the finite branch count.
+
+\paragraph{Page 56, end of Theorem 2.1.} Replace $(\la-\z I)R(\z)\phi=0$ by $(\la-\z I)R(\z)\phi=\phi$. This follows immediately from $AR(\z)\phi=E(\phi+\z R(\z)\phi)$ on the same line.
+
+\paragraph{Pages 57--58, Theorem 3.1.} The inequality $d_0>1$ needs a material assumption if intended as a consequence of the speed ordering. For example take $\e_j=1$ and $(\mu_0,\mu_1,\mu_2)=(1,4,2)$. Then $c_0>c_2>c_1$ but $d_0=1/4$, and $L_m<L_e$. Equal permeabilities give the printed ordering. Also, even and odd describe branch labels in the asymmetric case. Exact reflection parity requires symmetry.
+
+\paragraph{Page 58, before (3.4).} The formula for $a\tau_j$ needs $i$ for $j=0,2$. Squaring gives $a^2\tau_j^2=(z^2-z_j^2)/n_{j1}^2<0$. The displayed real equations (3.4) already agree with the decaying choice.
+
+\paragraph{Page 59, proof.} The bound $2n\pi<z<2(n+1)\pi$ covers both branches of index $n$. The narrower bound ending at $(2n+1)\pi$ is for the even branch only.
+
+\paragraph{Page 71, last display.} The right side of the first equality as printed sums all components and consequently equals $f$. Apply the fixed projection $\Pi_{ksj}$ to the sum, using distinct dummy indices, to obtain the indicated idempotence.
+\clearpage
+\pdfbookmark[1]{Convergence}{convergence}\section*{Convergence on page 71}
+The most substantive qualification concerns item 3 of the final remark. For arbitrary finite-energy data the assertion of absolute convergence in norm is too strong in its customary meaning. The uniform-in-time assertion of Theorem 3.3 itself follows from orthogonality.
+
+Fix one polarization. Enumerate infinitely many nonzero guided projections as $P_j$, $j\ge1$. Such a family exists since each branch is present on an open set above its cutoff, even though only finitely many occur at any particular $\x$. Choose unit vectors $g_j\in\operatorname{ran}P_j$. Then
+\[
+ f=\sum_{j\ge1}j^{-1}g_j\in\HH,\qquad
+ \norm f^2=\sum_{j\ge1}j^{-2}=\pi^2/6 .
+\]
+But $\sum_j\norm{P_jf}=\sum_j1/j=\infty$, already at $t=0$. For every $f\in\HH$, since $U(t)$ is unitary and preserves each modal subspace,
+\[
+ \sup_{t\in\R}\left\|\sum_{j>N}U(t)P_jf\right\|^2
+ =\sum_{j>N}\norm{P_j f}^2\longrightarrow0 .
+\]
+The same argument works for tails outside arbitrary finite sets. Thus the series converges unconditionally in $\HH$, uniformly for real $t$.
+
+\paragraph{A useful stronger hypothesis.}
+For $f\in\D(\la)$, number the branches by $M$ as above, fixing sign and polarization. Since $|l|>c_1M\pi/a$ on branch $M\ge1$, Cauchy--Schwarz and the reducing property give
+\[
+ \sum_{M\ge1}\norm{P_M f}
+ \le\frac{a}{\pi c_1}\left(\sum_{M\ge1}M^{-2}\right)^{1/2}
+ \left(\sum_{M\ge1}\norm{P_M\la f}^2\right)^{1/2}
+ \le\frac{a}{\sqrt6 c_1}\norm{\la f}.
+\]
+The fundamental branch is a single additional term. Thus the stronger claim does hold for classical initial data.
+\clearpage
+\phantomsection\label{extraChecks}\pdfbookmark[1]{Additional checks}{extra}\section*{Additional checks on the printed formulas}
+The editorial notes above and below belong to this edition. The arguments in the paper remain in their original order. In particular, the formulas reproduced in (3.13)--(3.15), (3.34)--(3.36) and (3.49) should be read with the cautions below. These are checks on the printing, not a claim about the origin of a typesetting error.
+
+\paragraph{Transform conventions.}
+The transform in (1.8) uses the adjoint of the kernel, consistently with (1.17). Brackets in (1.11) use the convention conjugate linear in the first argument. In (2.74)$_2$ the lower half-line integration produces $e^{-ia\rho}$, since
+\[
+ \int_{-\infty}^{-a}e^{iy_3\rho}e^{-i\tau_2(y_3+a)}\,dy_3
+ =\frac{e^{-ia\rho}}{i(\rho-\tau_2)}.
+\]
+For the complement of that half-line in (2.72), the corresponding denominator is $\rho+\tau_2$ and the same translation factor occurs. The phase is retained here, as in (2.76)$_{s2}$. In (2.76) the paired notation restores the $\z$ in the common normalizing factor and uses the same material indexing in the two polarizations. In (3.10) the condition for a real lower-incidence upper wavenumber is $|\omega'|<n_{20}$, equivalently $\omega_3^2>(n_{02}^2-1)|\omega'|^2$. This follows by squaring $\tau_0$. The opposite inequality gives evanescence.
+
+\paragraph{Plane waves, pp.~61--62.}
+The printed $Q_{km00}$ contains the ratio for a single interface. A slab of variable thickness cannot in general have a reflected amplitude independent of thickness. For a direct check take $k>0$ here to be angular frequency, $u=x_3$, $h_j=\sqrt{k^2/c_j^2-q^2}$, $Y_j=h_j/w_j$ and $r_{ij}=(Y_i-Y_j)/(Y_i+Y_j)$. With unit incidence from above the scalar tangential field ($E_2$ for TE or $H_2$ for TM, $\x=(q,0)$) is
+\[
+ F(u)=\begin{cases}
+ e^{-ih_0u}+R e^{ih_0u},&u>0,\\
+ B e^{-ih_1u}+C e^{ih_1u},&-a<u<0,\\
+ T e^{-ih_2(u+a)},&u<-a,
+ \end{cases}
+\]
+where, on putting $b=h_1a$,
+\[
+ B=\frac{1+r_{01}}{1+r_{01}r_{12}e^{2ib}},\quad
+ C=B r_{12}e^{2ib},\quad R=B+C-1,\quad T=B(1+r_{12})e^{ib}.
+\]
+These follow from the four matching equations for $F,F'/w$. In particular
+\[
+ R=\frac{r_{01}+r_{12}e^{2ib}}{1+r_{01}r_{12}e^{2ib}}.
+\]
+For propagating exterior waves $|R|^2+(Y_2/Y_0)|T|^2=1$. Interchanging the half spaces gives incidence from below. In (3.14)$_0$ the incident vector must correspond to $\rho=-\tau_0$ on the indicated support. The leading plus index as printed merits rechecking, as do the signs of $Q$ under polarization interchange. The simulation uses the four matching equations, independently of these printed matrix entries.
+
+\paragraph{Trapped residues, pp.~65--66.}
+Equation (3.31) gives $R_{s0}R_{s2}e^{2ib}=1$ with $R_{sj}=\dd_{s1j}/\Delta_{s1j}$. Thus $e^{-ib}+R_{m2}e^{ib}=2\e_1\tau_0 e^{-ib}/\dd_{m10}$, as used in (3.32). The tilde on the denominator matters. In (3.34) the ratio in the second line appears as unity in the scan. If the primed $Q$ matrices mean the values of (2.44) at the root, substitution gives instead
+\[
+ Q_{s10}(x_3)=\sigma_s R_{s0}e^{ib}Q_{s12}(x_3)Q,\quad
+ \sigma_m=1,\quad\sigma_e=-1
+\]
+where the two signs here are unrelated to the eigenfunctions. Indeed the coefficient of $I$ on the right is $R_{s0}R_{s2}e^{2ib}e^{i\tau_1x_3}$.
+
+There is also a factor to check in (3.35)$_2$. Using the $\chi_0$ term of (2.76)$_{m2}$ and $\Delta_{m2}\Delta_{m10}=\Delta_{m12}\Delta_{m0}$ gives the scalar multiplier of $K e^{-ia\rho}\sigma'_m m_{+2}^t$ as
+\[
+ \frac{2\e_1\tau_1}{lq^2(\rho-i|\tau_2|)\Delta_m(l)\Delta_{m12}}.
+\]
+The printed expression retained in (3.35)$_2$ has an extra $-2$. This comparison uses the unit upper coefficient of (3.36). In (3.37), expanding $\bar v_+v_-$ gives a final $+1$ as used here. The product must vanish for $\rho=\tau_1$. Equation (3.38) here explicitly includes the energy weight $E_1$ from the adjoint (3.25). It is not visible in the printed integral. The $E_1$-weighted products in (3.37) are the ones used for its evaluation.
+
+\paragraph{Static part.}
+The normalization in (3.48) uses $\tau_j(\x,0)=iq$. In (3.49)$_{m2}$ the cross-layer coefficient is worth checking by reciprocity. In particular the factor $4\e_1\e_2/(\e_1+\e_2)$ inside the braces would become $4\e_1\e_2/(\e_1+\e_0)$ by reflecting the upper-source formula. A useful independent definition, avoiding the expanded static matrices, is as follows.
+For each source layer $j$ solve for a potential $p_j$ modulo constants in the homogeneous energy space.
+\[
+ \int_{\R^3} w\nabla p_j\cdot\overline{\nabla v}\,dx
+ =\int_{\R_j^3} w f^b\cdot\overline{\nabla v}\,dx
+ \quad(v\in\dot H^1),\qquad
+ (w,b)=(\e,1)\ \text{or}\ (\mu,2).
+\]
+Insert $\nabla p_j$ in block $b$, zero in the other block. Summing over $j$ gives the weighted projection onto gradients by Theorem 1.5.
+\clearpage
+\pdfbookmark[1]{Numerical checks}{num}\section*{Independent construction used for the guided packet}
+Take $W_j=V_j$ for TM and $W_j=d_j^{-2}V_j$ for TE.
+Define $b_j=w_1/(w_j n_{j1})$, so $W_j=b_j\sqrt{z_j^2-z^2}$. The continuous phase equation is
+\[
+ F(z,q)=z-\arctan(W_0/z)-\arctan(W_2/z)=M\pi,\qquad M=0,1,\ldots
+\]
+It follows directly by matching the sine and cosine solutions, including points where (3.4) has a pole. The endpoint values are $-\pi$ and $z_2-\arctan L_s$. Each summand $\arctan(W_j/z)$ decreases strictly, with strictly negative derivative. Each admitted root is therefore simple and unique. Even and odd $M$ give (ii) and (iii). For $A_j=b_j z_j^2/[(z^2+W_j^2)\sqrt{z_j^2-z^2}]$ implicit differentiation gives
+\[
+ \dot z=\frac{z}{q}\frac{A_0+A_2}{1+A_0+A_2},\qquad
+ k\dot k=c_1^2(a^{-2}z\dot z+q).
+\]
+At a positive cutoff $A_2\to\infty$, hence $\dot z\to a\sqrt{n_{21}^2-1}$. For the symmetric fundamental at zero, $z/q\to a\sqrt{n_{21}^2-1}$ follows from $W_2/z=\tan(z/2)$ and again $A_2\to\infty$. Finally $M\pi<z<(M+1)\pi$ implies $k-c_1q=O(q^{-1})$.
+Take the decaying solution with unit value at the upper interface. Put
+\[u=x_3,\qquad h=\sqrt{l^2/c_1^2-q^2},\qquad P(u)=\cos(hu)-\frac{w_1\gamma_0}{w_0h}\sin(hu).\]
+Here $\gamma_j=\sqrt{q^2-l^2/c_j^2}$ for $j=0,2$. The scalar profile is
+\[
+ F(u)=\begin{cases}e^{-\gamma_0 u}&u>0,\\P(u)&-a\le u\le0,\\
+ P(-a)e^{\gamma_2(u+a)}&u<-a.\end{cases}
+\]
+Both $F$ and $F'/w$ match. Let $\mathbf t=(\x_1,\x_2,0)/q$, $\mathbf n=(0,0,1)$ and $\mathbf v=\mathbf n\times\mathbf t$. For the convention $e^{ix'\cdot\x-ilt}$ the two fields are
+\[
+ B_e=\binom{F\mathbf v}{(iF'\mathbf t+qF\mathbf n)/(\mu l)},\qquad
+ B_m=\binom{-(iF'\mathbf t+qF\mathbf n)/(\e l)}{F\mathbf v}.
+\]
+The scalar boundary problem has a one-dimensional solution space for each polarization, since decay fixes the data at the upper interface up to scale. Thus the orthogonal projection onto this line is given by
+\[
+ \sigma_s=B_s\left(\int_\R B_s^*E B_s\,du\right)^{-1/2},\qquad
+ \F_{x'}\Pi_s(l)f=\sigma_s\,\s_s(l)f .
+\]
+This fixes a convenient phase independently of the residue normalization.
+
+\paragraph{Numerical comparison with (3.39)--(3.43).}
+For the independent check set $a=1$, $\mu_j=1$, $(\e_0,\e_1,\e_2)=(1,4,2.25)$. Before normalization the upper tangential magnitude in the paper is $w_0|l|q$. Integration of the scalar equation gives equal electric and magnetic energies. The predicted unit norm can therefore be tested from
+\[
+ \frac{\alpha_s^2}{l^2q^2|\Delta_s(l)|^2}\,2w_0^2l^2q^2
+ \left(\frac{c_0^{-2}}{2\gamma_0w_0}+
+ \frac{c_1^{-2}}{w_1}\int_{-1}^0 P(u)^2\,du+
+ \frac{c_2^{-2}P(-1)^2}{2\gamma_2w_2}\right).
+\]
+The table uses a centered difference with step $10^{-6}$ for the derivative of (2.50) or (2.52). The comparison checks the normalization constants with the matched profile, independently of the intermediate residue manipulations.
+\begin{center}
+\begin{tabular}{rcrrr}
+$q$&Mode&Order&$l$&Squared norm\\\hline
+1 & TE & 0 & 0.6609683 & 0.999999995\\
+2 & TE & 0 & 1.2166924 & 1.000000000\\
+2 & TM & 0 & 1.3080988 & 1.000000000\\
+5 & TE & 0 & 2.7054511 & 1.000000000\\
+5 & TE & 1 & 3.2482241 & 1.000000000\\
+5 & TM & 0 & 2.7977374 & 1.000000000\\
+8 & TE & 0 & 4.1711429 & 1.000000000\\
+8 & TE & 1 & 4.6560606 & 1.000000000\\
+8 & TM & 0 & 4.2274013 & 1.000000000\\
+8 & TM & 1 & 4.8141307 & 1.000000000\\
+
+\end{tabular}
+\end{center}
+
+\clearpage\pdfbookmark[0]{Computational supplement}{supp}\phantomsection\label{pulse}
+\section*{One pulse, two ways to travel}
+\noindent\textit{Computational supplement to D. S. Gilliam, J. Math. Anal. Appl. \textbf{109} (1985), 31--73. Working notes prepared with ChatGPT, 1 January 2027.}
+
+\paragraph{What is being tested?}
+Theorem 3.3 asserts that a single initial state has orthogonal components which evolve separately. It would be easy to choose two wave packets and add them. Here we start instead with one prescribed electric field supported in the glass. We calculate the projections onto the trapped and continuous spectra independently. The middle panel of the movie is computed by a radiation integral. No subtraction from the total field is used.
+
+\paragraph{Initial data.}
+Take $a=1$, $z=x_3$, $\mu_j=1$ and $\e_j=N_j^2$ with $(N_0,N_1,N_2)=(1,2,1.5)$. The letter $N$ here denotes an optical index, distinct from the speed ratios $n_{ij}$ of the article. In cylindrical coordinates $r=\sqrt{x_1^2+x_2^2}$, let $\mathbf e_\theta$ denote the azimuthal unit vector. For $s=0.27$ put
+\[
+ E(r,z,0)=\mathbf e_\theta\,\frac r s e^{-r^2/(2s^2)}g(z),\quad H(r,z,0)=0,\qquad
+ g(z)=\begin{cases}\cos^4(\pi(z+1/2))&-1<z<0,\\0&\text{elsewhere}.\end{cases}
+\]
+This is a finite-energy three-dimensional field. It vanishes on the axis and has no singularity there since $r\mathbf e_\theta=(-x_2,x_1,0)$. The electric displacement has zero divergence, including across the interfaces, and the magnetic field vanishes initially. Thus the static projection is zero by Theorem 1.5. This is a pure TE example. A static contribution, if desired, can be added as $(\nabla\phi,0)$ with $\phi$ smooth and compactly supported. Its energy adds by orthogonality and its field is independent of time.
+
+\paragraph{Reading the picture.}
+The movie shows $E_2$ on $x_2=0$. On the right this is $E_\theta$, on the left $-E_\theta$. Two visible lobes are opposite sections of a single ring. At $t=0$ each spectral component has exterior tails, which cancel in the sum. Later the radiation spreads into both half-spaces. The glass is lossless. A decrease in brightness at a fixed point is consistent with conservation of total energy. The same nonlinear contrast scale is used for all three panels, after addition of the signed fields.
+
+\clearpage
+\section*{Reduction and spectral coefficients}
+The azimuthal equation obtained by eliminating $H$ is
+\[
+ \e(z)E_{\theta,tt}=(\p_r^2+r^{-1}\p_r-r^{-2}+\p_z^2)E_\theta .
+\]
+Tangential continuity requires $E_\theta$ and $\p_z E_\theta$ to match for the present equal permeabilities. The order-one Hankel transform, with forward measure $r\,dr$ and inverse measure $q\,dq$, turns the initial radial factor into $A(q)=s^3q\exp(-s^2q^2/2)$. At fixed $q$ the vertical operator is
+\[
+ L_q=\e^{-1}(-\p_z^2+q^2),\qquad (f,g)_\e=\int_\R\overline f g\,\e\,dz.
+\]
+Both signs of the frequency in (3.52) combine to give $\cos(t\sqrt{L_q})$, since the initial magnetic field is zero. The inverse transform of the scalar solution $u$ is $\int_0^\infty J_1(qr)A(q)u(q,z,t)q\,dq$.
+
+\paragraph{Guided part.}
+For $q/2<k<q/1.5$ write $h=\sqrt{4k^2-q^2}$, $\gamma_j=\sqrt{q^2-N_j^2k^2}$, $\delta_j=\arctan(\gamma_j/h)$, $j=0,2$. Solve $h=m\pi+\delta_0+\delta_2$ by bisection or a bracketed root solver for each admissible $m\ge0$. Use
+\[
+ F_m(z)=\begin{cases}
+ \cos\delta_0\,e^{-\gamma_0z}&z>0,\\
+ \cos(hz+\delta_0)&-1\le z\le0,\\
+ \cos(\delta_0-h)e^{\gamma_2(z+1)}&z<-1 .
+ \end{cases}
+\]
+Then $u_g=\sum_m F_m(F_m,g)_\e\cos(k_m t)/\|F_m\|_\e^2$. The exact norm is
+\[
+ \frac{\cos^2\delta_0}{2\gamma_0}
+ +4\left(\frac12+\frac{\sin(2\delta_0)-\sin(2\delta_0-2h)}{4h}\right)
+ +\frac{2.25\cos^2(\delta_0-h)}{2\gamma_2}.
+\]
+There is no endpoint mode at cutoff. In computing the integrals over $q$, split at each $q_m=3(m\pi+\arctan\sqrt{5/7})/\sqrt7$. Without these splits a small error in the total can conceal appreciably larger and opposite errors in the individual shares.
+
+\clearpage
+\section*{Radiation and the interface equations}
+For incidence from $j=0$ take depth $y=-z$. For $j=2$ take $y=z+1$. Write $i=2-j$ for the other exterior. For positive incident normal wavenumber $p$ set
+\[
+ k=\sqrt{q^2+p^2}/N_j,\quad h=\sqrt{4k^2-q^2},\quad
+ v=\sqrt{N_i^2k^2-q^2},\qquad\Im v\ge0.
+\]
+Use the positive root for real $v$. The scattering state is
+\[
+ S_{jp}(y)=\begin{cases}
+ e^{ipy}+R e^{-ipy}&y<0,\\
+ B e^{ihy}+C e^{-ihy}&0\le y\le1,\\
+ T e^{iv(y-1)}&y>1 .
+ \end{cases}
+\]
+In general let $w=\mu$ for TE and $w=\e$ for TM. For the corresponding transverse scalar field, put $a_0=p/w_j$, $b=h/w_1$, $d=v/w_i$, $Z=e^{ih}$. Matching the field and its derivative divided by $w$ gives
+\[
+ \begin{pmatrix}
+ 1&-1&-1&0\\-a_0&-b&b&0\\0&Z&1/Z&-1\\0&bZ&-b/Z&-d
+ \end{pmatrix}
+ \begin{pmatrix}R\\B\\C\\T\end{pmatrix}
+ =\begin{pmatrix}-1\\-a_0\\0\\0\end{pmatrix}.
+\]
+With $r_0=(a_0-b)/(a_0+b)$, $r_2=(b-d)/(b+d)$ the solution is
+\[
+ B=\frac{1+r_0}{1+r_0r_2Z^2},\quad C=Br_2Z^2,\quad
+ R=B+C-1,\quad T=B(1+r_2)Z .
+\]
+Thus $R=-\widetilde\Delta_{s0}/\Delta_{s0}$ for upper incidence in (2.50), (2.52), with $s$ now a polarization label. This follows by dividing each interface determinant by the product of its two material weights. Reverse the exterior indices for lower incidence. The flux test is $|R|^2+(\Re d/a_0)|T|^2=1$. With an evanescent exit wave this gives $|R|=1$.
+
+For the TE data of the experiment, the continuous part is
+\[
+ u_c=\Re\sum_{j=0,2}\int_0^\infty
+ S_{jp}(z)(S_{jp},g)_\e\cos(kt)\,\frac{dp}{2\pi\e_j},
+\]
+where $S_{jp}(z)$ denotes composition with the appropriate depth coordinate. Both incidence channels are needed wherever both exterior waves propagate. Their individual weights are not outgoing energy fractions.
+
+\clearpage
+\section*{Normalization and independent checks}
+For fixed $q$, unit incident amplitude and integration in $p$ give normalization $2\pi\e_j$. Indeed the delta terms from the incident and reflected half-line waves have weight $\pi\e_j(1+|R|^2)$. When the other side is open it contributes $\pi\e_i|T|^2/|dv/dp|$. Since $dv/dp=\e_i p/(\e_j v)$ here, the flux identity makes the sum $2\pi\e_j$. This argument checks the diagonal coefficient. It does not prove spectral completeness.
+
+The core overlap can be integrated exactly. Define $\operatorname{sinc}(u)=\sin(\pi u)/(\pi u)$ with its continuous value at zero. For $x=h/(2\pi)$ put
+\[
+ I(h)=\frac{6\operatorname{sinc}(x)+4\sum_{\pm}\operatorname{sinc}(x\pm1)
+ +\sum_{\pm}\operatorname{sinc}(x\pm2)}{16}.
+\]
+Thus $(F_m,g)_\e=4I(h)\cos(\delta_0-h/2)$ and $(S_{jp},g)_\e=4I(h)\overline{(B e^{ih/2}+C e^{-ih/2})}$. The squared energy norm divided by $2\pi$ is
+\[
+ D=\frac{s^2}{2}\cdot4\frac{35}{128}.
+\]
+Integrate the following quantities against $|A(q)|^2q\,dq/D$:
+\[
+ \sum_m\frac{|(F_m,g)_\e|^2}{\|F_m\|_\e^2},\qquad
+ \sum_{j=0,2}\int_0^\infty |(S_{jp},g)_\e|^2\frac{dp}{2\pi\e_j}.
+\]
+The table reports separate calculations, with $q\le24$. The last column is the absolute deviation of their sum from one. The common quadrature order and the $p$ limit are both varied.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+Order&$p_{\max}$&Guided&Radiating&Deviation\\\hline
+6&24&0.62539625&0.37460374&$9.7\,10^{-9}$\\
+10&36&0.62537881&0.37462121&$2.2\,10^{-8}$\\
+14&48&0.62537825&0.37462175&$7.6\,10^{-10}$\\
+20&60&0.62537823&0.37462177&$3.3\,10^{-12}$
+\end{tabular}
+\end{center}
+The movie uses the second row. Its $t=0$ reconstruction on the plotted grid has maximum error $1.74\,10^{-5}$ relative to the peak. This error, evaluated before color mapping, is distinct from the integrated energy deviation.
+
+\clearpage
+\section*{Conservation and the static space}
+The electric field alone need not have constant norm. For a term $F(z)\cos(kt)$ of the transformed electric field, Faraday's law gives the radial and vertical magnetic coefficients $F'(z)\sin(kt)/k$ and $-qF(z)\sin(kt)/k$, respectively. The vertical field uses order zero for Hankel inversion. Add the components before squaring. Hankel Parseval then leaves a physical-depth integral of
+$\e|E_\theta|^2+|H_r|^2+|H_z|^2$. The following check integrates over $-13\le z\le12$ at four times. It uses a separate quadrature with $p\le30$ and no normalization to the computed total.
+\begin{center}
+\begin{tabular}{rrrr}
+$t$&Electric&Magnetic&Sum relative to $D$\\\hline
+0 & 1.000000095 & 0.000000000 & 1.000000095\\
+3 & 0.499543522 & 0.500456573 & 1.000000095\\
+6 & 0.499998876 & 0.500001218 & 1.000000095\\
+10 & 0.500000624 & 0.499999471 & 1.000000095\\
+\end{tabular}
+\end{center}
+
+\paragraph{Independent static projection.}
+For a horizontal Fourier variable $\x$ with $q>0$ let $G=(i\x_1,i\x_2,\p_z)^t$. Use $w=\e$ in the electric block and $w=\mu$ in the magnetic block. The unique potential solves
+\[
+ \int w(Gv)^*Gp\,dz=\int w(Gv)^*f\,dz,\quad v\in H^1(\R).
+\]
+Coercivity follows from $q>0$ and the positive lower bound for $w$. Thus $P=G(G^*wG)^{-1}G^*w$ in the form sense. The residual is weighted orthogonal to every gradient, and potential data are fixed. These facts give both idempotence and weighted self-adjointness. The fiber $q=0$ has measure zero. This provides a direct implementation independent of the expanded matrices in (3.49).
+
+\paragraph{Scope of the tests.}
+The accompanying script checks the static formula in two finite-dimensional examples and tests the interface system with 1,200 combinations of incidence side, polarization, wavenumber and material constants. The largest absolute coefficient discrepancy was below $2\,10^{-15}$, the largest matching residual below $1.1\,10^{-14}$, and the largest flux discrepancy below $1.2\,10^{-15}$. These are numerical checks of these formulas. They do not verify each entry of the printed Green kernel, the limit interchanges, or completeness for arbitrary initial data.
+\end{document}

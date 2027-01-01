@@ -1,0 +1,57 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Guided waves • D. S. Gilliam</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f3ea;color:#112e40;font:17px/1.5 system-ui;margin:auto;padding:3vw;max-width:1110px}h1,h2{font:normal clamp(32px,5vw,55px)/1.1 Georgia;margin:12px 0}h2{font-size:26px}header,small{font:600 13px system-ui;letter-spacing:.1em;color:#17685e}section,nav{display:flex;flex-wrap:wrap;gap:16px;align-items:center}nav{margin:20px 0}label{font-size:15px;font-weight:600}input{vertical-align:middle;accent-color:#11746c;width:160px}button,select{font:inherit;color:inherit;border:1px solid #95aaa9;border-radius:6px;background:white;padding:6px 9px}button{cursor:pointer;background:#123447;color:white;min-width:90px}canvas{width:100%;display:block;border-radius:9px}article{flex:1 1 345px;min-width:0}#read{padding:13px 0;font-variant-numeric:tabular-nums;font-weight:600}details{padding:15px 0;border-top:1px solid #94aba9;margin-top:18px}summary{cursor:pointer;font-weight:bold}p{max-width:880px}output{font-variant-numeric:tabular-nums}#key{font-size:14px}b{color:#086961}
+</style>
+<p><a style="color:#125d56" href="index.html">← Waveguide companion</a></p><header>D. S. GILLIAM &nbsp; / &nbsp; 1985 &nbsp; • &nbsp; THEOREM 3.1</header>
+<h1>Waves in a dielectric slab</h1>
+<p>Increase the horizontal wavenumber to admit more guided waves. Select a higher order to see the extra nodes across the slab. Near cutoff, the field extends deep into the lower half-space.</p>
+<nav><label>Polarization <select id=pol><option>TE</option><option>TM</option></select></label><label>Order <select id=order aria-label="Mode order"></select></label><label>q = |ξ| &nbsp;<input id=q type=range min=.1 max=12 step=.01 value=5.5> <output id=val></output></label><label><input style="width:auto" id=sym type=checkbox> Symmetric</label><button id=play>Pause</button><button id=reset>Reset</button></nav>
+<canvas id=field width=1560 height=564 aria-label="Animated signed field and depth profile"></canvas>
+<div id=read aria-live=polite></div>
+<section><article><h2>Guided frequencies</h2><canvas width=840 height=520 id=plot aria-label="Dispersion curves between the core and lower light lines"></canvas><div id=key>Dashed lines bound the guided band. The gold dot marks your wave.</div></article>
+<article><h2>Cutoff comparison</h2><div id=cuts></div><p id=guide></p></article></section>
+<details><summary>Equations and numerical method</summary>
+<p>Normalized units with a = 1, μ = 1 throughout. The refractive indices N = 1/c are 1 above, 2 inside, and 1.5 below (1 below for symmetry). Here N is distinct from the paper’s speed ratios nᵢⱼ. The slab occupies −1 &lt; x₃ &lt; 0. The display is a section with propagation along x₁ and no x₂ dependence.</p>
+<p>Write F = E₂ for TE or H₂ for TM. Put w = μ for TE or ε = N² for TM. Inside, h² = N₁²k² − q². Outside, γⱼ² = q² − Nⱼ²k². Continuity of F and F′/w gives δⱼ = atan2(w₁γⱼ, wⱼh). Bisection solves h = mπ + δ₀ + δ₂ in 0 &lt; h &lt; q√((N₁/N₂)² − 1). A root at the upper endpoint is excluded.</p>
+<p>The field is cos(hx₃ + δ₀) cos(qx₁ − kt) inside. Outside, the boundary values continue as exp(−γ₀x₃) above and exp(γ₂(x₃+1)) below. The right trace shows the spatial amplitude at unit core peak. Time runs at a fixed fraction of a period per second. The horizontal view spans 0 ≤ x₁ ≤ 9. This single generalized mode illustrates the trapped component of Theorem 3.3. A finite-energy solution requires superposition.</p><div id=err></div></details>
+<footer><p>D. S. Gilliam, <i>Electromagnetic Waves in a Three-Dimensional Asymmetric Dielectric Slab Waveguide</i>, J. Math. Anal. Appl. 109 (1985), 31–73.</p></footer>
+<script>
+const $=s=>document.getElementById(s),pi=Math.PI,ctx=id=>$(id).getContext('2d'),f=ctx('field'),g=ctx('plot'),fmt=x=>x.toFixed(4);
+let N=1.5,Q=5.5,m=0,T=false,r,phase=0,run=true,last=0;
+function cut(j,t){return (j*pi+Math.atan((t?4:1)*Math.sqrt((N*N-1)/(4-N*N))))/Math.sqrt(4/N/N-1)}
+function solve(q,j,t){
+if(q<=cut(j,t))return null;
+let a=0,b=q*Math.sqrt(4/N/N-1),h,k,u,v,d,e,R;
+for(let i=0;i<60;i++){h=(a+b)/2;k=Math.hypot(q,h)/2;u=Math.sqrt(Math.max(0,q*q-k*k));v=Math.sqrt(Math.max(0,q*q-N*N*k*k));d=Math.atan2((t?4:1)*u,h);e=Math.atan2((t?4/N/N:1)*v,h);R=h-j*pi-d-e;if(R>0)b=h;else a=h}
+return {h,k,u,v,d,R,F:z=>z>0?Math.cos(d)*Math.exp(-u*z):z< -1?Math.cos(d-h)*Math.exp(v*(z+1)):Math.cos(h*z+d)}}
+function line(c,a,b,x,y,col,w=2){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(a,b);c.lineTo(x,y);c.stroke()}
+function txt(c,s,x,y,col='#17394a',size=25){c.fillStyle=col;c.font=size+'px system-ui';c.fillText(s,x,y)}
+function chart(){
+g.clearRect(0,0,840,520);let X=q=>70+60*q,Y=k=>452-34*k;
+for(let i=0;i<=12;i+=2){line(g,70,Y(i),790,Y(i),'#d7dfdb');txt(g,i,27,Y(i)+8);txt(g,i,X(i)-8,486)}
+txt(g,'k',23,28);txt(g,'q',810,484);g.setLineDash([8,6]);for(let n of [2,N])line(g,70,452,790,Y(12/n),'#506670',3);g.setLineDash([]);
+for(let j=0;cut(j,T)<12;j++){let a=cut(j,T),b=a/N;for(let i=1;i<=250;i++){let x=cut(j,T)+(12-cut(j,T))*i/250,y=solve(x,j,T).k;line(g,X(a),Y(b),X(x),Y(y),j===m?'#00685f':'#6aa39d',j===m?6:3);a=x;b=y}}
+line(g,X(Q),39,X(Q),452,'#bd7b18',2);if(r){g.beginPath();g.arc(X(Q),Y(r.k),10,0,7);g.fillStyle='#df901a';g.fill()}
+}
+function update(){
+N=$('sym').checked?1:1.5;T=$('pol').value==='TM';Q=+$('q').value;$('val').value=Q.toFixed(2);
+let n=0;while(cut(n,T)<Q)n++;m=Math.min(m,Math.max(0,n-1));$('order').innerHTML=n?Array.from({length:n},(_,j)=>'<option value="'+j+'">'+j+' · '+(j%2?'odd':'even')+'</option>').join(''):'<option>None</option>';$('order').disabled=!n;$('order').selectedIndex=m;r=solve(Q,m,T);
+$('read').textContent=r?n+' guided '+(n===1?'order':'orders')+'   ·   k = '+fmt(r.k)+'   ·   k/q = '+fmt(r.k/Q)+'   ·   decay lengths above / below = '+fmt(1/r.u)+' / '+fmt(1/r.v):'Below cutoff. Increase q above '+fmt(cut(0,T))+' for this polarization.';
+$('err').textContent=r?'Absolute phase residual = '+Math.abs(r.R).toExponential(2)+' radians.':'No root in the guided band.';
+$('cuts').innerHTML='<table style="width:100%;text-align:left;font-variant-numeric:tabular-nums"><tr><th>Order</th><th>TE cutoff q</th><th>TM cutoff q</th></tr>'+Array.from({length:Math.max(4,n+1)},(_,j)=>'<tr><td>'+j+'</td>'+[false,true].map(t=>'<td>'+(cut(j,t)<Q?'<b>● '+fmt(cut(j,t))+'</b>':'○ '+fmt(cut(j,t)))+'</td>').join('')+'</tr>').join('')+'</table>';
+$('guide').textContent='Filled circles indicate guided orders. '+(N===1?'The two cutoffs coincide at each order. Both fundamental modes exist for every q > 0.':'Try q = 1.00 and switch from TE to TM. Only TE is guided there. Even and odd label the branches by their symmetric limits.');chart();draw()}
+let buf=document.createElement('canvas');buf.width=700;buf.height=282;let bc=buf.getContext('2d'),im=bc.createImageData(700,282),waves=new Float64Array(700);
+function draw(){
+f.fillStyle='#0d2234';f.fillRect(0,0,1560,564);
+if(r){for(let i=0;i<700;i++)waves[i]=Math.cos(Q*9*i/700-phase);
+for(let y=0;y<282;y++){let A=r.F(1-y/94);for(let i=0;i<700;i++){let v=A*waves[i],p=4*(700*y+i),l=Math.abs(v);im.data[p]=13+(v>0?236:35)*l;im.data[p+1]=34+(v>0?151:174)*l;im.data[p+2]=52+(v>0?28:181)*l;im.data[p+3]=255}}
+bc.putImageData(im,0,0);f.drawImage(buf,0,0,1210,564);line(f,1385,0,1385,564,'#607381');for(let y=0;y<564;y++)line(f,1385+140*r.F(1-y/188),y,1385+140*r.F(1-(y+1)/188),y+1,'#ffe6a4',4)}
+else txt(f,'No decaying solution for this selection',300,280,'white',34);
+for(let y of [188,376])line(f,0,y,1560,y,'#eff7ff99');
+for(let [s,y] of [['Upper   N = 1',42],['Slab   N = 2',230],['Lower   N = '+N,418],[(T?'H₂':'E₂')+'     − cyan    + gold',545]]){f.fillStyle='#0d2234dd';f.fillRect(12,y-30,Math.ceil(s.length*15),40);txt(f,s,21,y,'white',24)}
+txt(f,'Profile',1230,36,'white',23)}
+function tick(t){if(run&&r){phase+=Math.min(60,t-last)*.003;draw()}last=t;requestAnimationFrame(tick)}
+for(let id of ['q','pol','sym','order'])$(id).oninput=()=>{if(id==='order')m=+$('order').value;update()};
+$('play').onclick=()=>{run=!run;$('play').textContent=run?'Pause':'Play'};
+$('reset').onclick=()=>{$('q').value=5.5;$('sym').checked=false;$('pol').selectedIndex=0;m=phase=0;update()};update();requestAnimationFrame(tick)
+</script></html>
